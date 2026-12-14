@@ -10,9 +10,9 @@ VERSION = "7.5.2.dev1"
 with open(join(dirname(abspath(__file__)), "README.rst")) as f:
     LONG_DESCRIPTION = f.read()
     base_url = "https://github.com/robotframework/robotframework/blob/master"
-    for text in ("INSTALL", "CONTRIBUTING"):
-        search = f"`<{text}.rst>`__"
-        replace = f"`{text}.rst <{base_url}/{text}.rst>`__"
+    for text in ("INSTALL.md", "CONTRIBUTING.rst"):
+        search = f"`<{text}>`__"
+        replace = f"`{text} <{base_url}/{text}>`__"
         if search not in LONG_DESCRIPTION:
             raise RuntimeError(f"{search} not found from README.rst")
         LONG_DESCRIPTION = LONG_DESCRIPTION.replace(search, replace)
