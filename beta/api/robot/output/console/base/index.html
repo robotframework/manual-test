@@ -87,6 +87,31 @@
     <script>__md_scope=new URL("/manual-test/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
+  
+
+
+  
+
+  <script defer data-domain="robotframework.org" src="https://plausible.io/js/plausible.js"></script>
+  <script>
+    window.plausible = window.plausible || function () {
+      (window.plausible.q = window.plausible.q || []).push(arguments);
+    };
+    window.rfAnchorClick = (hash) => {
+      let to = hash;
+      try {
+        to = decodeURIComponent(hash);
+      } catch {}
+      if (to.length > 1) {
+        plausible("Anchor click", {props: {page: location.pathname, to}});
+      }
+    };
+    addEventListener("hashchange", () => rfAnchorClick(location.hash));
+  </script>
+
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
 
     
     
@@ -158,10 +183,28 @@
           <aside class="md-banner md-banner--warning">
             <div class="md-banner__inner md-grid md-typeset">
               
-  You are not viewing documentation of the latest release.
-  <a href="../../../../../..">
-    <strong>Click here to open it.</strong>
+  <button class="md-banner__button md-icon rf-outdated__close" type="button"
+          aria-label="Hide for this session" title="Hide for this session">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  </button>
+  <a class="rf-outdated" href="../../../../../..">
+    <span class="rf-outdated__mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2 1 21h22M12 6l7.53 13H4.47M11 10v4h2v-4m-2 6v2h2v-2"/></svg></span>
+    <span class="rf-outdated__text">Not the latest release<span class="rf-outdated__more"> of the Manual</span>.</span>
+    <strong class="rf-outdated__link">Go to latest &rarr;</strong>
   </a>
+  <script>
+    (() => {
+      const outdated = document.querySelector('[data-md-component="outdated"]');
+      const key = `rf-outdated:${new URL("../../../../..", location).pathname}`;
+      if (sessionStorage.getItem(key)) {
+        outdated.classList.add("rf-outdated--hidden");
+      }
+      outdated.querySelector(".rf-outdated__close").addEventListener("click", () => {
+        sessionStorage.setItem(key, "1");
+        outdated.classList.add("rf-outdated--hidden");
+      });
+    })();
+  </script>
 
             </div>
             
@@ -11753,6 +11796,8 @@ if path is <code>None</code>.</p>
   
 
 
+
+  
 
 
 
