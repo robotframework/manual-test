@@ -9,6 +9,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://robotframework.org/manual-test/latest/legacy_library/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://robotframework.org/manual-test/latest/legacy_user_guide/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -1122,6 +1126,46 @@
     </url>
     <url>
          <loc>https://robotframework.org/manual-test/latest/libraries/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://robotframework.org/manual-test/latest/libraries/BuiltIn/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://robotframework.org/manual-test/latest/libraries/Collections/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://robotframework.org/manual-test/latest/libraries/DateTime/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://robotframework.org/manual-test/latest/libraries/Dialogs/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://robotframework.org/manual-test/latest/libraries/OperatingSystem/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://robotframework.org/manual-test/latest/libraries/Process/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://robotframework.org/manual-test/latest/libraries/Screenshot/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://robotframework.org/manual-test/latest/libraries/String/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://robotframework.org/manual-test/latest/libraries/Telnet/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://robotframework.org/manual-test/latest/libraries/XML/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
