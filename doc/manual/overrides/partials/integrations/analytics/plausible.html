@@ -1,0 +1,29 @@
+{#-
+  Plausible (https://plausible.io), the analytics of robotframework.org.
+  Configured by `extra.analytics` in properdocs.yml; without a `domain`
+  (PLAUSIBLE_DOMAIN unset, as in local builds) nothing is loaded. The script
+  counts the pages of instant navigation itself and ignores localhost.
+
+  A changed fragment is sent as the event "Anchor click" with the page and the
+  anchor, as the old User Guide did. `rfAnchorClick` is also called by
+  frame_shell.html for anchors followed in a framed User Guide or library.
+-#}
+{% set domain = config.extra.analytics.domain %}
+{% if domain %}
+  <script defer data-domain="{{ domain }}" src="https://plausible.io/js/plausible.js"></script>
+  <script>
+    window.plausible = window.plausible || function () {
+      (window.plausible.q = window.plausible.q || []).push(arguments);
+    };
+    window.rfAnchorClick = (hash) => {
+      let to = hash;
+      try {
+        to = decodeURIComponent(hash);
+      } catch {}
+      if (to.length > 1) {
+        plausible("Anchor click", {props: {page: location.pathname, to}});
+      }
+    };
+    addEventListener("hashchange", () => rfAnchorClick(location.hash));
+  </script>
+{% endif %}

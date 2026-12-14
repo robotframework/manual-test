@@ -250,6 +250,12 @@ plugins:
 
 extra:
   homepage: https://robotframework.org/
+  # Plausible, the analytics of robotframework.org: the deploy workflows set
+  # PLAUSIBLE_DOMAIN, so local builds count nothing. See
+  # overrides/partials/integrations/analytics/plausible.html.
+  analytics:
+    provider: plausible
+    domain: !ENV [PLAUSIBLE_DOMAIN, ""]
   # Beta release: keeps search engines out (noindex), marks the header with
   # "Beta" and shows an announcement bar with a feedback link. The version
   # `beta` is deployed by .github/workflows/beta-docs.yml. Remove the whole

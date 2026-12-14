@@ -219,7 +219,12 @@
         const shown = () => frameLocation()?.pathname === source.pathname;
         const follow = () => {
           if (active() && shown()) {
-            history.replaceState(history.state, "", location.pathname + frame.contentWindow.location.hash);
+            const hash = frame.contentWindow.location.hash;
+            // A fragment set in the frame, not one the window passed on.
+            if (hash !== location.hash) {
+              window.rfAnchorClick?.(hash);
+            }
+            history.replaceState(history.state, "", location.pathname + hash);
           }
         };
         // Libdoc pages take their theme from `data-theme`, set from

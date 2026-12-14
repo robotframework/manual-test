@@ -17,6 +17,10 @@ concurrency:
   group: gh-pages
   cancel-in-progress: false
 
+# Count the visits in robotframework.org's Plausible (extra.analytics).
+env:
+  PLAUSIBLE_DOMAIN: robotframework.org
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
