@@ -1,0 +1,73 @@
+name: Generate release docs
+on:
+  push:
+    # Match stable versions (e.g. v7.1, v7.1.1) but not pre-releases (e.g. v7.2rc1).
+    # https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions#filter-pattern-cheat-sheet
+    tags:
+      - 'v[0-9]*.*[0-9]'
+      - '!v*[abc]*'
+
+permissions:
+  contents: write
+
+# Both docs workflows push to gh-pages; run them one at a time.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0    # Fetch all commits/branches.
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: 3.x
+
+      - name: Install dependencies
+        run: pip install -r doc/manual/requirements.txt
+
+      - name: Cache
+        uses: actions/cache@v6.1.0
+        with:
+          key: ${{ github.ref }}
+          path: .cache
+
+      - name: Get version
+        # Turn tag names like 'v7.1' and 'v7.1.1' into two component version numbers like '7.1'.
+        run: echo "VERSION=$(echo $GITHUB_REF_NAME | cut -c 2- | cut -d . -f 1,2 )" >> $GITHUB_ENV
+
+      # gh-pages also holds the old User Guide of each release (7.5/, 7.4.2/,
+      # ...), which mike would delete when deploying a version of the same name.
+      # A mike build has a search index; an old User Guide folder does not.
+      - name: Refuse to overwrite an old User Guide
+        run: |
+          if git cat-file -e "origin/gh-pages:${{ env.VERSION }}" 2>/dev/null &&
+             ! git cat-file -e "origin/gh-pages:${{ env.VERSION }}/search/search_index.json" 2>/dev/null; then
+            echo "::error::gh-pages has the old User Guide in ${{ env.VERSION }}/; deploying would delete it."
+            exit 1
+          fi
+
+      - name: Deploy
+        run: |
+          git config user.name Documentation Bot
+          git config user.email doc-bot@robotframework.org
+          mike deploy --config-file doc/manual/properdocs.yml --push --update-aliases ${{ env.VERSION }} latest
+
+      # llms.txt is looked up at the site root. Publish the latest release there;
+      # its links point to the pages of that version. A separate push, so that
+      # a failure here leaves the deployed release in place.
+      - name: Copy llms.txt to the site root
+        run: |
+          git worktree add ../gh-pages gh-pages
+          cp ../gh-pages/${{ env.VERSION }}/llms.txt ../gh-pages/${{ env.VERSION }}/llms-full.txt ../gh-pages/
+          git -C ../gh-pages add llms.txt llms-full.txt
+          if ! git -C ../gh-pages diff --cached --quiet; then
+            git -C ../gh-pages commit -m "Copy llms.txt of ${{ env.VERSION }} to the root"
+            git -C ../gh-pages push origin gh-pages
+          fi

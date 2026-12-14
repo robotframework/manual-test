@@ -1,0 +1,42 @@
+name: Generate dev docs
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: write
+
+# Both docs workflows push to gh-pages; run them one at a time.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0  # fetch all commits/branches
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: 3.x
+
+      - name: Install dependencies
+        run: pip install -r doc/manual/requirements.txt
+
+      - name: Cache
+        uses: actions/cache@v6.1.0
+        with:
+          key: ${{ github.ref }}
+          path: .cache
+
+      - name: Deploy
+        run: |
+          git config user.name Documentation Bot
+          git config user.email doc-bot@robotframework.org
+          mike deploy --config-file doc/manual/properdocs.yml --push dev
