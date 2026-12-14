@@ -10295,7 +10295,7 @@
   <div class="md-content rf-user-guide-shell" data-md-component="content"
        style="position: fixed; inset: 0; z-index: 1">
     <iframe id="rf-user-guide" title="Robot Framework User Guide"
-            style="display: block; width: 100%; height: 100%; border: 0; color-scheme: light"></iframe>
+            style="display: block; width: 100%; height: 100%; border: 0; background-color: Canvas"></iframe>
   </div>
 
           
@@ -10354,6 +10354,9 @@
         return;
       }
       const frame = document.getElementById("rf-user-guide");
+      if (frame.dataset.colorScheme) {
+        frame.style.colorScheme = frame.dataset.colorScheme;
+      }
       const folder = new URL(".", location.href).href;
       const version = decodeURIComponent(folder.split("/").at(-2));
       document.title = `Robot Framework User Guide ${version}`;
@@ -10380,7 +10383,19 @@
           history.replaceState(null, "", location.pathname + frame.contentWindow.location.hash);
         }
       };
+      // Libdoc pages take their theme from `data-theme`, set from
+      // `prefers-color-scheme` when they load. Set it from the Manual's palette.
+      const scheme = () => (frame.dataset.colorScheme
+        || (document.body.dataset.mdColorScheme === "slate" ? "dark" : "light"));
+      const theme = () => {
+        const root = frame.contentDocument?.documentElement;
+        if (root?.hasAttribute("data-theme")) {
+          root.setAttribute("data-theme", scheme());
+        }
+      };
+      new MutationObserver(theme).observe(document.body, {attributeFilter: ["data-md-color-scheme"]});
       frame.addEventListener("load", () => {
+        theme();
         const doc = frame.contentDocument;
         for (const link of doc.querySelectorAll("a[href]")) {
           if (!new URL(link.href, doc.baseURI).href.startsWith(folder)) {
