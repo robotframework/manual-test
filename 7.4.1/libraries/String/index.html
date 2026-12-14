@@ -264,31 +264,40 @@
       margin-inline-start: 0;
     }
     @media screen and (min-width: 76.25em) {
-      .rf-frame-drawer .md-header__button[data-rf-nav-control="__drawer"] {
+      .rf-library-drawer .md-header__button[data-rf-nav-control="__drawer"] {
         display: inline-block;
       }
-      .rf-frame-drawer .md-main .md-sidebar--primary {
+      .rf-library-drawer .md-main .md-sidebar--primary {
         visibility: hidden;
       }
-      .rf-frame-drawer [data-md-toggle="drawer"]:checked ~ .md-container .md-main .md-sidebar--primary {
+      .rf-library-drawer [data-md-toggle="drawer"]:checked ~ .md-container .md-main .md-sidebar--primary {
         visibility: visible;
         position: fixed;
-        top: var(--rf-frame-top) !important;
+        top: var(--rf-library-top) !important;
         left: 0;
-        z-index: 2;
-        height: calc(100vh - var(--rf-frame-top)) !important;
+        z-index: 3;
+        height: calc(100vh - var(--rf-library-top)) !important;
         padding-inline-end: 0.6rem;
         background-color: var(--md-default-bg-color);
         box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.3);
       }
-      .rf-frame-drawer [data-md-toggle="drawer"]:checked ~ .md-container .md-main .md-sidebar--primary .md-sidebar__scrollwrap {
+      .rf-library-drawer [data-md-toggle="drawer"]:checked ~ .md-container .md-main .md-sidebar--primary .md-sidebar__scrollwrap {
         height: 100% !important;
         max-height: none;
+      }
+      /* A click beside the navigation closes it, as in the drawer layout. */
+      .rf-library-drawer [data-md-toggle="drawer"]:checked ~ .md-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        background-color: rgb(0 0 0 / 0.54);
+        opacity: 1;
       }
     }
   </style>
   <div class="md-content rf-frame-shell" data-md-component="content">
-    <div class="rf-frame-shell__space"></div>
     <div style="position: fixed; inset: 0; z-index: 1">
       <iframe id="rf-frame" title="Standard library" data-kind="library"
               style="display: block; width: 100%; height: 100%; border: 0; background-color: Canvas"></iframe>
@@ -334,25 +343,32 @@
           frame.style.colorScheme = frame.dataset.colorScheme;
         }
 
-        // Everything below stops once instant navigation has left the page.
-        const stop = new AbortController();
+        // One page's script runs at a time: a page reached by instant
+        // navigation stops the previous one's listeners and observers, which
+        // would otherwise undo this page's state. Leaving for another page
+        // stops it at the next event, and only then cleans up the body.
+        window.rfFrameShell?.abort();
+        const stop = window.rfFrameShell = new AbortController();
+        const signal = stop.signal;
         const observers = [];
+        signal.addEventListener("abort", () => observers.forEach(observer => observer.disconnect()));
         const active = () => {
+          if (signal.aborted) {
+            return false;
+          }
           if (!frame.isConnected) {
             stop.abort();
-            document.body.classList.remove("rf-frame-drawer");
-            document.body.style.removeProperty("--rf-frame-top");
-            observers.forEach(observer => observer.disconnect());
+            document.body.classList.remove("rf-library-drawer");
+            document.body.style.removeProperty("--rf-library-top");
             return false;
           }
           return true;
         };
 
         // Under the header and the banners above it, right of the navigation
-        // where it is beside the content. The outdated-version banner appears
+        // where it fits beside the frame. The outdated-version banner appears
         // once versions.json has loaded; the beta notice can be dismissed.
         const box = frame.parentElement;
-        const space = box.previousElementSibling;
         const header = document.querySelector(".md-header");
         const sidebar = document.querySelector(".md-main .md-sidebar--primary");
         const wide = matchMedia("(min-width: 76.25em)");
@@ -363,17 +379,17 @@
           }
           const top = header.getBoundingClientRect().bottom;
           box.style.top = `${top}px`;
-          document.body.style.setProperty("--rf-frame-top", `${top}px`);
+          document.body.style.setProperty("--rf-library-top", `${top}px`);
           // Libdoc pages take up to about 1580px: the navigation stays beside
           // the frame only if that leaves the frame as wide.
           const right = sidebar && wide.matches ? sidebar.getBoundingClientRect().right : 0;
           const beside = right > 0 && innerWidth - right >= FRAME_WIDTH;
-          document.body.classList.toggle("rf-frame-drawer", right > 0 && !beside);
+          const drawerLayout = right > 0 && !beside;
+          if (!drawerLayout && drawer?.checked && wide.matches) {
+            drawer.click();    // Close the navigation shown over the frame.
+          }
+          document.body.classList.toggle("rf-library-drawer", drawerLayout);
           box.style.left = beside ? `${right}px` : "0";
-          // Down to the window's bottom edge, which leaves the page nothing to scroll.
-          space.style.height = "0";
-          const below = document.documentElement.scrollHeight - (space.getBoundingClientRect().top + scrollY);
-          space.style.height = `${Math.max(0, innerHeight - (space.getBoundingClientRect().top + scrollY) - below)}px`;
         };
         const resized = new ResizeObserver(fit);
         observers.push(resized);
@@ -381,19 +397,20 @@
             '[data-md-component="announce"], [data-md-component="outdated"], .md-header')) {
           resized.observe(element);
         }
-        addEventListener("resize", fit, {signal: stop.signal});
-        // A click into the frame closes the navigation shown over it.
-        addEventListener("blur", () => {
-          if (active() && drawer && wide.matches && drawer.checked) {
-            drawer.checked = false;
-            drawer.dispatchEvent(new Event("change", {bubbles: true}));
-          }
-        }, {signal: stop.signal});
+        addEventListener("resize", fit, {signal});
         fit();
 
+        // The frame's location, unless it shows a page of another origin.
+        const frameLocation = () => {
+          try {
+            return frame.contentWindow.location.pathname && frame.contentWindow.location;
+          } catch {
+            return null;
+          }
+        };
         // In the frame, other pages keep their URL. In the window, the
         // document's fragment is the window's fragment.
-        const shown = () => frame.contentWindow.location.pathname === source.pathname;
+        const shown = () => frameLocation()?.pathname === source.pathname;
         const follow = () => {
           if (active() && shown()) {
             history.replaceState(history.state, "", location.pathname + frame.contentWindow.location.hash);
@@ -404,7 +421,7 @@
         const scheme = () => (frame.dataset.colorScheme
           || (document.body.dataset.mdColorScheme === "slate" ? "dark" : "light"));
         const theme = () => {
-          const root = frame.contentDocument?.documentElement;
+          const root = frameLocation() && frame.contentDocument?.documentElement;
           if (active() && root?.hasAttribute("data-theme")) {
             root.setAttribute("data-theme", scheme());
           }
@@ -412,25 +429,39 @@
         const palette = new MutationObserver(theme);
         observers.push(palette);
         palette.observe(document.body, {attributeFilter: ["data-md-color-scheme"]});
-        const sibling = /^([^/]+)\.html$/;
+
+        // Where a link opens, decided when it is followed: Libdoc renders its
+        // keywords again on search, tag filters and language changes. Links to
+        // another Libdoc page beside a library's open that library's page here;
+        // other links out of the document's folder open in the window.
+        const library = url => kind === "library" && url.origin === scope.origin
+          && url.pathname.startsWith(scope.pathname)
+          && /^([A-Za-z]+)\.html$/.exec(url.pathname.slice(scope.pathname.length))?.[1];
+        const route = event => {
+          const link = event.target.closest?.("a[href]");
+          if (!link || !active()) {
+            return;
+          }
+          const url = new URL(link.href, link.ownerDocument.baseURI);
+          const name = library(url);
+          if (name && url.pathname !== source.pathname) {
+            link.href = new URL(`${name}/${url.hash}`, scope).href;
+            link.target = "_top";
+          } else if (!url.href.startsWith(scope.href)) {
+            link.target = "_top";
+          }
+        };
         frame.addEventListener("load", () => {
+          if (!active() || !frameLocation()) {
+            return;
+          }
           theme();
           const doc = frame.contentDocument;
-          for (const link of doc.querySelectorAll("a[href]")) {
-            const url = new URL(link.href, doc.baseURI);
-            const library = kind === "library" && url.pathname !== source.pathname
-              && url.pathname.startsWith(scope.pathname)
-              && sibling.exec(url.pathname.slice(scope.pathname.length));
-            if (library) {
-              link.href = new URL(`${library[1]}/${url.hash}`, scope).href;
-            }
-            if (library || !url.href.startsWith(scope.href)) {
-              link.target = "_top";
-            }
-          }
+          doc.addEventListener("click", route, true);
+          doc.addEventListener("auxclick", route, true);
           frame.contentWindow.addEventListener("hashchange", follow);
           follow();
-        });
+        }, {signal});
         addEventListener("hashchange", () => {
           if (!active()) {
             return;
@@ -440,7 +471,13 @@
           } else {
             frame.src = source.href + location.hash;
           }
-        }, {signal: stop.signal});
+        }, {signal});
+        // A click into the frame closes the navigation shown over it.
+        addEventListener("blur", () => {
+          if (active() && drawer?.checked && document.body.classList.contains("rf-library-drawer")) {
+            drawer.click();
+          }
+        }, {signal});
         frame.src = source.href + location.hash;
       };
       if (document.readyState === "loading") {
