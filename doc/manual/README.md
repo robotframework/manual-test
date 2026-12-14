@@ -39,7 +39,7 @@ the Manual's header, beside the navigation
 ([`overrides/frame_shell.html`](overrides/frame_shell.html)). The frame keeps
 its fragment in the URL (`libraries/BuiltIn/#Log`), follows the colour scheme
 and opens links to another library's Libdoc page on that library's page. The
-pages are listed under "Standard libraries" in `nav`; a library added to the
+pages follow the overview page under "Libraries" in `nav`; a library added to the
 script needs an entry there too. They are not printed and not in `llms.txt`
 (`print-site` `exclude`).
 
