@@ -38,9 +38,13 @@ and the page `libraries/BuiltIn/`, which shows the Libdoc page in a frame below
 the Manual's header, beside the navigation
 ([`overrides/frame_shell.html`](overrides/frame_shell.html)). The frame keeps
 its fragment in the URL (`libraries/BuiltIn/#Log`), follows the colour scheme
-and opens links to another library's Libdoc page on that library's page. The
-pages follow the overview page under "Libraries" in `nav`; a library added to the
-script needs an entry there too. They are not printed and not in `llms.txt`
+and opens relative links to another library's Libdoc page on that library's
+page. Libdoc writes links to other libraries as absolute robotframework.org
+URLs, which open in the window. Libdoc pages take up to about 1580px: the
+navigation stays beside the frame only where the window has room for both, and
+is shown over the frame by the menu button elsewhere, handled like the drawer.
+The pages follow the overview page under "Libraries" in `nav`; a library added
+to the script needs an entry there too. They are not printed and not in `llms.txt`
 (`print-site` `exclude`).
 
 The standard library docstrings are written for Libdoc, which renders a
