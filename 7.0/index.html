@@ -255,12 +255,201 @@
       <main class="md-main" data-md-component="main">
         <div class="md-main__inner md-grid">
           
+
           
-  <div class="md-content rf-user-guide-shell" data-md-component="content"
-       style="position: fixed; inset: 0; z-index: 1">
-    <iframe id="rf-user-guide" title="Robot Framework User Guide"
-            style="display: block; width: 100%; height: 100%; border: 0; background-color: Canvas"></iframe>
+  <style>
+    /* The navigation at the left edge, not centred with the frame's width:
+       the frame takes the rest of the window. */
+    .md-main__inner.md-grid:has(.rf-frame-shell) {
+      margin-inline-start: 0;
+    }
+    @media screen and (min-width: 76.25em) {
+      .rf-frame-drawer .md-header__button[data-rf-nav-control="__drawer"] {
+        display: inline-block;
+      }
+      .rf-frame-drawer .md-main .md-sidebar--primary {
+        visibility: hidden;
+      }
+      .rf-frame-drawer [data-md-toggle="drawer"]:checked ~ .md-container .md-main .md-sidebar--primary {
+        visibility: visible;
+        position: fixed;
+        top: var(--rf-frame-top) !important;
+        left: 0;
+        z-index: 2;
+        height: calc(100vh - var(--rf-frame-top)) !important;
+        padding-inline-end: 0.6rem;
+        background-color: var(--md-default-bg-color);
+        box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.3);
+      }
+      .rf-frame-drawer [data-md-toggle="drawer"]:checked ~ .md-container .md-main .md-sidebar--primary .md-sidebar__scrollwrap {
+        height: 100% !important;
+        max-height: none;
+      }
+    }
+  </style>
+  <div class="md-content rf-frame-shell" data-md-component="content">
+    <div class="rf-frame-shell__space"></div>
+    <div style="position: fixed; inset: 0; z-index: 1">
+      <iframe id="rf-frame" title="User Guide" data-kind="user-guide"
+              style="display: block; width: 100%; height: 100%; border: 0; background-color: Canvas"></iframe>
+    </div>
   </div>
+  <script>
+    (() => {
+      // After the page has loaded: Material's configuration comes after the container.
+      const FRAME_WIDTH = 1580;
+      const start = () => {
+        const legacy = true;
+        const frame = document.getElementById("rf-frame");
+        const kind = frame.dataset.kind;
+        const folders = new URL(".", location.href).pathname.split("/");
+        let source, scope, title;
+        if (kind === "library") {
+          // In libraries/<name>/. The template page legacy_library/ leads to the libraries.
+          if (folders.at(-3) !== "libraries") {
+            location.replace("../libraries/");
+            return;
+          }
+          const name = decodeURIComponent(folders.at(-2));
+          source = new URL(`../${encodeURIComponent(name)}.html`, location.href);
+          scope = new URL("../", location.href);
+          if (legacy) {
+            title = `${name} – Robot Framework ${decodeURIComponent(folders.at(-4))}`;
+          }
+        } else {
+          // Only the copies in the releases' folders, which have the folder as
+          // base, are pages to read. The template itself leads to the Manual.
+          if (JSON.parse(document.getElementById("__config").textContent).base !== ".") {
+            location.replace("../");
+            return;
+          }
+          source = new URL("RobotFrameworkUserGuide.html", location.href);
+          scope = new URL(".", location.href);
+          title = `Robot Framework User Guide ${decodeURIComponent(folders.at(-2))}`;
+        }
+        if (title) {
+          document.title = title;
+        }
+        if (frame.dataset.colorScheme) {
+          frame.style.colorScheme = frame.dataset.colorScheme;
+        }
+
+        // Everything below stops once instant navigation has left the page.
+        const stop = new AbortController();
+        const observers = [];
+        const active = () => {
+          if (!frame.isConnected) {
+            stop.abort();
+            document.body.classList.remove("rf-frame-drawer");
+            document.body.style.removeProperty("--rf-frame-top");
+            observers.forEach(observer => observer.disconnect());
+            return false;
+          }
+          return true;
+        };
+
+        // Under the header and the banners above it, right of the navigation
+        // where it is beside the content. The outdated-version banner appears
+        // once versions.json has loaded; the beta notice can be dismissed.
+        const box = frame.parentElement;
+        const space = box.previousElementSibling;
+        const header = document.querySelector(".md-header");
+        const sidebar = document.querySelector(".md-main .md-sidebar--primary");
+        const wide = matchMedia("(min-width: 76.25em)");
+        const drawer = document.getElementById("__drawer");
+        const fit = () => {
+          if (!active()) {
+            return;
+          }
+          const top = header.getBoundingClientRect().bottom;
+          box.style.top = `${top}px`;
+          document.body.style.setProperty("--rf-frame-top", `${top}px`);
+          // Libdoc pages take up to about 1580px: the navigation stays beside
+          // the frame only if that leaves the frame as wide.
+          const right = sidebar && wide.matches ? sidebar.getBoundingClientRect().right : 0;
+          const beside = right > 0 && innerWidth - right >= FRAME_WIDTH;
+          document.body.classList.toggle("rf-frame-drawer", right > 0 && !beside);
+          box.style.left = beside ? `${right}px` : "0";
+          // Down to the window's bottom edge, which leaves the page nothing to scroll.
+          space.style.height = "0";
+          const below = document.documentElement.scrollHeight - (space.getBoundingClientRect().top + scrollY);
+          space.style.height = `${Math.max(0, innerHeight - (space.getBoundingClientRect().top + scrollY) - below)}px`;
+        };
+        const resized = new ResizeObserver(fit);
+        observers.push(resized);
+        for (const element of document.querySelectorAll(
+            '[data-md-component="announce"], [data-md-component="outdated"], .md-header')) {
+          resized.observe(element);
+        }
+        addEventListener("resize", fit, {signal: stop.signal});
+        // A click into the frame closes the navigation shown over it.
+        addEventListener("blur", () => {
+          if (active() && drawer && wide.matches && drawer.checked) {
+            drawer.checked = false;
+            drawer.dispatchEvent(new Event("change", {bubbles: true}));
+          }
+        }, {signal: stop.signal});
+        fit();
+
+        // In the frame, other pages keep their URL. In the window, the
+        // document's fragment is the window's fragment.
+        const shown = () => frame.contentWindow.location.pathname === source.pathname;
+        const follow = () => {
+          if (active() && shown()) {
+            history.replaceState(history.state, "", location.pathname + frame.contentWindow.location.hash);
+          }
+        };
+        // Libdoc pages take their theme from `data-theme`, set from
+        // `prefers-color-scheme` when they load. Set it from the Manual's palette.
+        const scheme = () => (frame.dataset.colorScheme
+          || (document.body.dataset.mdColorScheme === "slate" ? "dark" : "light"));
+        const theme = () => {
+          const root = frame.contentDocument?.documentElement;
+          if (active() && root?.hasAttribute("data-theme")) {
+            root.setAttribute("data-theme", scheme());
+          }
+        };
+        const palette = new MutationObserver(theme);
+        observers.push(palette);
+        palette.observe(document.body, {attributeFilter: ["data-md-color-scheme"]});
+        const sibling = /^([^/]+)\.html$/;
+        frame.addEventListener("load", () => {
+          theme();
+          const doc = frame.contentDocument;
+          for (const link of doc.querySelectorAll("a[href]")) {
+            const url = new URL(link.href, doc.baseURI);
+            const library = kind === "library" && url.pathname !== source.pathname
+              && url.pathname.startsWith(scope.pathname)
+              && sibling.exec(url.pathname.slice(scope.pathname.length));
+            if (library) {
+              link.href = new URL(`${library[1]}/${url.hash}`, scope).href;
+            }
+            if (library || !url.href.startsWith(scope.href)) {
+              link.target = "_top";
+            }
+          }
+          frame.contentWindow.addEventListener("hashchange", follow);
+          follow();
+        });
+        addEventListener("hashchange", () => {
+          if (!active()) {
+            return;
+          }
+          if (shown()) {
+            frame.contentWindow.location.hash = location.hash;
+          } else {
+            frame.src = source.href + location.hash;
+          }
+        }, {signal: stop.signal});
+        frame.src = source.href + location.hash;
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start, {once: true});
+      } else {
+        start();
+      }
+    })();
+  </script>
 
           
   <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
@@ -290,7 +479,6 @@
       <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["announce.dismiss", "content.action.edit", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.suggest", "toc.follow"], "search": "../beta/assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest", "dev"], "provider": "mike"}}</script>
     
     
-  
   <template id="rf-external-link">
     <span class="rf-external-link" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span>
   </template>
@@ -308,77 +496,6 @@
         <script src="../beta/assets/print-page.js"></script>
       
     
-
-  <script>
-    (() => {
-      // Only the copies in the releases' folders, which have the folder as
-      // base, are pages to read. The template itself leads to the Manual.
-      if (JSON.parse(document.getElementById("__config").textContent).base !== ".") {
-        location.replace("../");
-        return;
-      }
-      const frame = document.getElementById("rf-user-guide");
-      if (frame.dataset.colorScheme) {
-        frame.style.colorScheme = frame.dataset.colorScheme;
-      }
-      const folder = new URL(".", location.href).href;
-      const version = decodeURIComponent(folder.split("/").at(-2));
-      document.title = `Robot Framework User Guide ${version}`;
-
-      // Under the header and the banners above it. The outdated-version banner
-      // appears once versions.json has loaded; the beta notice can be dismissed.
-      const header = document.querySelector(".md-header");
-      const fit = () => {
-        frame.parentElement.style.top = `${header.getBoundingClientRect().bottom}px`;
-      };
-      const above = new ResizeObserver(fit);
-      for (const element of document.querySelectorAll(
-          '[data-md-component="announce"], [data-md-component="outdated"], .md-header')) {
-        above.observe(element);
-      }
-      addEventListener("resize", fit);
-      fit();
-
-      // In the frame, a page of the release keeps its URL. In the window, the
-      // User Guide's fragment is the window's fragment.
-      const guide = () => frame.contentWindow.location.pathname.endsWith("/RobotFrameworkUserGuide.html");
-      const follow = () => {
-        if (guide()) {
-          history.replaceState(null, "", location.pathname + frame.contentWindow.location.hash);
-        }
-      };
-      // Libdoc pages take their theme from `data-theme`, set from
-      // `prefers-color-scheme` when they load. Set it from the Manual's palette.
-      const scheme = () => (frame.dataset.colorScheme
-        || (document.body.dataset.mdColorScheme === "slate" ? "dark" : "light"));
-      const theme = () => {
-        const root = frame.contentDocument?.documentElement;
-        if (root?.hasAttribute("data-theme")) {
-          root.setAttribute("data-theme", scheme());
-        }
-      };
-      new MutationObserver(theme).observe(document.body, {attributeFilter: ["data-md-color-scheme"]});
-      frame.addEventListener("load", () => {
-        theme();
-        const doc = frame.contentDocument;
-        for (const link of doc.querySelectorAll("a[href]")) {
-          if (!new URL(link.href, doc.baseURI).href.startsWith(folder)) {
-            link.target = "_top";
-          }
-        }
-        frame.contentWindow.addEventListener("hashchange", follow);
-        follow();
-      });
-      addEventListener("hashchange", () => {
-        if (guide()) {
-          frame.contentWindow.location.hash = location.hash;
-        } else {
-          frame.src = "RobotFrameworkUserGuide.html" + location.hash;
-        }
-      });
-      frame.src = "RobotFrameworkUserGuide.html" + location.hash;
-    })();
-  </script>
 
   </body>
 </html>

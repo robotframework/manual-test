@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url><loc>https://robotframework.org/manual-test/7.5/</loc></url>
+    <url><loc>https://robotframework.org/manual-test/7.5/libraries/BuiltIn/</loc></url>
+    <url><loc>https://robotframework.org/manual-test/7.5/libraries/Collections/</loc></url>
+    <url><loc>https://robotframework.org/manual-test/7.5/libraries/DateTime/</loc></url>
+    <url><loc>https://robotframework.org/manual-test/7.5/libraries/Dialogs/</loc></url>
+    <url><loc>https://robotframework.org/manual-test/7.5/libraries/OperatingSystem/</loc></url>
+    <url><loc>https://robotframework.org/manual-test/7.5/libraries/Process/</loc></url>
+    <url><loc>https://robotframework.org/manual-test/7.5/libraries/Screenshot/</loc></url>
+    <url><loc>https://robotframework.org/manual-test/7.5/libraries/String/</loc></url>
+    <url><loc>https://robotframework.org/manual-test/7.5/libraries/Telnet/</loc></url>
+    <url><loc>https://robotframework.org/manual-test/7.5/libraries/XML/</loc></url>
 </urlset>
