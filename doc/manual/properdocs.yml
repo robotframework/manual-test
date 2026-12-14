@@ -250,6 +250,11 @@ extra:
   version:
     provider: mike
     alias: true
+    # Versions without the "not the latest release" banner. During the beta
+    # `dev` is the version to read; with the `beta` entry, remove `dev` here.
+    default:
+      - latest
+      - dev
 
 markdown_extensions:
   - admonition
