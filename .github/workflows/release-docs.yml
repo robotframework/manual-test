@@ -39,14 +39,13 @@ jobs:
           path: .cache
 
       - name: Get version
-        # Tag names like 'v7.6' and 'v7.6.1' become versions like '7.6' and '7.6.1',
-        # named like the old User Guide folders. MINOR is '7.6' for both.
-        run: |
-          echo "VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_ENV
-          echo "MINOR=$(echo ${GITHUB_REF_NAME#v} | cut -d . -f 1,2)" >> $GITHUB_ENV
+        # Tags 'v7.6' and 'v7.6.1' both deploy the version '7.6': a patch release
+        # updates the docs of its minor version.
+        run: echo "VERSION=$(echo ${GITHUB_REF_NAME#v} | cut -d . -f 1,2)" >> $GITHUB_ENV
 
       # gh-pages also holds the old User Guide of each release (7.5/, 7.5.1/,
-      # ...), which mike would delete when deploying a version of the same name.
+      # ...), which mike would delete when deploying a version of the same name:
+      # releases up to 7.5.x keep their User Guide.
       # A mike build has a search index; an old User Guide folder does not.
       - name: Refuse to overwrite an old User Guide
         run: |
@@ -57,8 +56,8 @@ jobs:
           fi
 
       # `latest` moves only to a newer release, not to a fix of an older line
-      # such as 7.5.3 after 7.6. Versions not made of numbers, like `dev`, and
-      # the old User Guide folders do not count.
+      # such as 7.6.3 after 7.7. Versions not made of numbers, like `dev` and
+      # `beta`, do not count.
       - name: Is it the latest release
         run: |
           newest=$( { mike list --config-file doc/manual/properdocs.yml --json | jq -r '.[].version'; echo "${{ env.VERSION }}"; } |
@@ -74,18 +73,6 @@ jobs:
           else
             mike deploy --config-file doc/manual/properdocs.yml --push ${{ env.VERSION }}
           fi
-
-      # The version menu lists the latest patch release of each minor version.
-      # Earlier ones stay published, also under their URLs, but are hidden.
-      - name: Hide earlier patch releases from the version menu
-        run: |
-          for version in $(mike list --config-file doc/manual/properdocs.yml --json | jq -r '.[].version'); do
-            if [ "$version" != "${{ env.VERSION }}" ] &&
-               { [ "$version" = "${{ env.MINOR }}" ] || [[ "$version" == "${{ env.MINOR }}".* ]]; }; then
-              mike props --config-file doc/manual/properdocs.yml "$version" --set hidden=true
-            fi
-          done
-          git push origin gh-pages
 
       # The old User Guides of earlier releases open from the version menu,
       # below the Manual's header. See doc/manual/user_guide/shells.py.
