@@ -6,9 +6,9 @@ Documentation can be created for:
 
 - libraries implemented using the normal static library [API](#python-libraries),
 - libraries using the [dynamic API](#dynamic-libraries), including remote libraries,
-- [resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#resource-files),
-- [suite files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-files), and
-- [suite initialization files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-initialization-files).
+- [resource files](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#resource-files),
+- [suite files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-files), and
+- [suite initialization files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-initialization-files).
 
 Additionally it is possible to use XML and JSON spec files created by Libdoc earlier as an input.
 
@@ -53,11 +53,11 @@ libdoc [options] library_or_resource list|show|version [names]
 
 - **`-V, --version <newversion>`**
 
-  Sets the version of the documented library or resource. The default value for test libraries is [defined in the source code](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#library-version).
+  Sets the version of the documented library or resource. The default value for test libraries is [defined in the source code](https://robotframework.org/manual-test/beta/extend/libraries/index.md#library-version).
 
 - **`-P, --pythonpath <path>`**
 
-  Additional locations where to search for libraries and resources similarly as when [running tests](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#using-pythonpath-option).
+  Additional locations where to search for libraries and resources similarly as when [running tests](https://robotframework.org/manual-test/beta/execution/configuration/index.md#using-pythonpath-option).
 
 - **`--quiet`**
 
@@ -96,14 +96,14 @@ python path/to/robot/libdoc.py ExampleLibrary ExampleLibrary.html
 
 #### Python libraries and dynamic libraries with name or path
 
-When documenting libraries implemented with Python or that use the [dynamic library API](https://robotframework.org/robotframework-manual/beta/extend/dynamic/index.md#dynamic-library-api), it is possible to specify the library either by using just the library name or path to the library source code:
+When documenting libraries implemented with Python or that use the [dynamic library API](https://robotframework.org/manual-test/beta/extend/dynamic/index.md#dynamic-library-api), it is possible to specify the library either by using just the library name or path to the library source code:
 
 ```text
 libdoc ExampleLibrary ExampleLibrary.html
 libdoc src/ExampleLibrary.py docs/ExampleLibrary.html
 ```
 
-In the former case the library is searched using the [module search path](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#module-search-path) and its name must be in the same format as when [importing libraries](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#importing-libraries) in Robot Framework test data.
+In the former case the library is searched using the [module search path](https://robotframework.org/manual-test/beta/execution/configuration/index.md#module-search-path) and its name must be in the same format as when [importing libraries](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#importing-libraries) in Robot Framework test data.
 
 If these libraries require arguments when they are imported, the arguments must be catenated with the library name or path using two colons like `MyLibrary::arg1::arg2`. If arguments change what keywords the library provides or otherwise alter its documentation, it might be a good idea to use `--name` option to also change the library name accordingly.
 
@@ -115,7 +115,7 @@ Resource files must always be specified using a path:
 libdoc example.resource example.html
 ```
 
-If the path does not exist, resource files are also searched from all directories in the [module search path](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#module-search-path) similarly as when executing test cases.
+If the path does not exist, resource files are also searched from all directories in the [module search path](https://robotframework.org/manual-test/beta/execution/configuration/index.md#module-search-path) similarly as when executing test cases.
 
 #### Libdoc spec files
 
@@ -144,7 +144,7 @@ Libdoc can generate documentation in HTML, Markdown, XML or JSON formats. The fi
 Most Robot Framework libraries use Libdoc to generate library documentation in HTML format. This format is thus familiar for most people who have used Robot Framework. A simple example can be seen below, and it has been generated based on the example found a [bit later in this section](#python-libraries).
 
 Example library documentation.\
-[Open the example library documentation](https://robotframework.org/robotframework-manual/beta/extend/libdoc/example_library.html)
+[Open the example library documentation](https://robotframework.org/manual-test/beta/extend/libdoc/example_library.html)
 
 The HTML documentation starts with general library introduction, continues with a section about configuring the library when it is imported (when applicable), and finally has shortcuts to all keywords and the keywords themselves. The magnifying glass icon on the lower right corner opens the keyword search dialog that can also be opened by simply pressing the `s` key.
 
@@ -291,11 +291,11 @@ fails and an additional dialog is opened for defining the error message.
 
 ## Writing documentation
 
-This section discusses writing documentation for [Python](#python-libraries) based test libraries that use the static library API as well as for [dynamic libraries](#dynamic-libraries) and [resource files](#resource-file-documentation). [Creating test libraries](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#creating-test-libraries) and [resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#resource-files) is described in more details elsewhere in the User Guide.
+This section discusses writing documentation for [Python](#python-libraries) based test libraries that use the static library API as well as for [dynamic libraries](#dynamic-libraries) and [resource files](#resource-file-documentation). [Creating test libraries](https://robotframework.org/manual-test/beta/extend/libraries/index.md#creating-test-libraries) and [resource files](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#resource-files) is described in more details elsewhere in the User Guide.
 
 ### Python libraries
 
-The documentation for Python libraries that use the [static library API](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#creating-keywords) is written as docstrings for the library class or module and for methods implementing keywords. The first line of the method documentation is considered as a short documentation for the keyword (used, for example, as a tool tip in links in the generated HTML documentation), and it should thus be descriptive and brief. See [PEP 257](https://peps.python.org/pep-0257/) for Python docstring conventions.
+The documentation for Python libraries that use the [static library API](https://robotframework.org/manual-test/beta/extend/libraries/index.md#creating-keywords) is written as docstrings for the library class or module and for methods implementing keywords. The first line of the method documentation is considered as a short documentation for the keyword (used, for example, as a tool tip in links in the generated HTML documentation), and it should thus be descriptive and brief. See [PEP 257](https://peps.python.org/pep-0257/) for Python docstring conventions.
 
 The simple example below illustrates how to write the documentation in general. How the HTML documentation generated based on this example looks like can be seen [above](#libdoc-html-documentation), and there are also [bit longer examples](#libdoc-examples) at the end of this chapter.
 
@@ -320,13 +320,13 @@ class ExampleLibrary:
 
 > **Tip**
 >
-> If your library does initialization work that should be skipped when using Libdoc, you can [check whether Robot Framework is running](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#detecting-is-robot-framework-running).
+> If your library does initialization work that should be skipped when using Libdoc, you can [check whether Robot Framework is running](https://robotframework.org/manual-test/beta/extend/libraries/index.md#detecting-is-robot-framework-running).
 
 ### Dynamic libraries
 
 To be able to generate meaningful documentation for dynamic libraries, the libraries must return keyword argument names and documentation using `get_keyword_arguments` and `get_keyword_documentation` methods (or using their camelCase variants `getKeywordArguments` and `getKeywordDocumentation`). Libraries can also support general library documentation via special `__intro__` and `__init__` values to the `get_keyword_documentation` method.
 
-See the [Dynamic library API](https://robotframework.org/robotframework-manual/beta/extend/dynamic/index.md#dynamic-library-api) section for more information about how to create these methods.
+See the [Dynamic library API](https://robotframework.org/manual-test/beta/extend/dynamic/index.md#dynamic-library-api) section for more information about how to create these methods.
 
 ### Importing section
 
@@ -350,7 +350,7 @@ class TestLibrary:
 
 ### Resource file documentation
 
-Keywords in resource files can have documentation using `[Documentation]` setting, and this documentation is also used by Libdoc. First line of the documentation (until the first [implicit newline](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#newlines) or explicit `\n`) is considered to be the short documentation similarly as with test libraries.
+Keywords in resource files can have documentation using `[Documentation]` setting, and this documentation is also used by Libdoc. First line of the documentation (until the first [implicit newline](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#newlines) or explicit `\n`) is considered to be the short documentation similarly as with test libraries.
 
 Also the resource file itself can have `Documentation` in the Setting section for documenting the whole resource file.
 
@@ -378,11 +378,11 @@ Your Keyword
 
 ## Documentation syntax
 
-Libdoc supports documentation in [Robot Framework's own documentation syntax](#robot-framework-documentation-syntax), [Markdown](#markdown-documentation-syntax), [reStructuredText](#restructuredtext-documentation-syntax), [HTML](#html-documentation-syntax) and [plain text](#plain-text-documentation-syntax). The format to use can be specified in [library source code](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#documentation-format) using the `ROBOT_LIBRARY_DOC_FORMAT` attribute or the `@library` decorator, or given from the command line using the `--docformat (-F)` option. In all cases the possible case-insensitive values are `ROBOT` (default), `MARKDOWN`, `reST`, `HTML` and `TEXT`.
+Libdoc supports documentation in [Robot Framework's own documentation syntax](#robot-framework-documentation-syntax), [Markdown](#markdown-documentation-syntax), [reStructuredText](#restructuredtext-documentation-syntax), [HTML](#html-documentation-syntax) and [plain text](#plain-text-documentation-syntax). The format to use can be specified in [library source code](https://robotframework.org/manual-test/beta/extend/libraries/index.md#documentation-format) using the `ROBOT_LIBRARY_DOC_FORMAT` attribute or the `@library` decorator, or given from the command line using the `--docformat (-F)` option. In all cases the possible case-insensitive values are `ROBOT` (default), `MARKDOWN`, `reST`, `HTML` and `TEXT`.
 
 ### Robot Framework documentation syntax
 
-Robot Framework's own documentation syntax is thoroughly documented in the [Robot Framework format](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#robot-framework-format) appendix. Its most important features are formatting using `*bold*` and `_italics_`, custom links and automatic conversion of URLs to links, and the possibility to create tables and pre-formatted text blocks (useful for examples). If documentation gets longer, support for section titles can be handy as well.
+Robot Framework's own documentation syntax is thoroughly documented in the [Robot Framework format](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#robot-framework-format) appendix. Its most important features are formatting using `*bold*` and `_italics_`, custom links and automatic conversion of URLs to links, and the possibility to create tables and pre-formatted text blocks (useful for examples). If documentation gets longer, support for section titles can be handy as well.
 
 Some of the most important formatting features are illustrated in this example:
 
@@ -403,7 +403,7 @@ Notice that because this is the default documentation format, there is no need t
 
 #### Creating table of contents
 
-With bigger libraries it is often useful to add a table of contents to the library introduction. When using the Robot Framework documentation format, this can be done automatically by adding a special `%TOC%` marker into its own line so that it forms its own paragraph. The table of contents is created based on the first and second level [section headers](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#test-data-sections) (e.g. `= Section =`, `== Level 2 ==`) used in the introduction.
+With bigger libraries it is often useful to add a table of contents to the library introduction. When using the Robot Framework documentation format, this can be done automatically by adding a special `%TOC%` marker into its own line so that it forms its own paragraph. The table of contents is created based on the first and second level [section headers](https://robotframework.org/manual-test/beta/syntax/data/index.md#test-data-sections) (e.g. `= Section =`, `== Level 2 ==`) used in the introduction.
 
 ```python
 """Example library demonstrating TOC generation.
@@ -450,7 +450,7 @@ def my_keyword():
 
 ### Markdown documentation syntax
 
-[Markdown](https://en.wikipedia.org/wiki/Markdown) is a lightweight plain text markup syntax that is widely used for documentation, README files, and technical content across the software development industry. There are various slightly different Markdown flavors, but the basic syntax works the same way across all tools. The following example illustrates the most important features, and details about the supported syntax can be from the [Markdown format](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#markdown-format) appendix.
+[Markdown](https://en.wikipedia.org/wiki/Markdown) is a lightweight plain text markup syntax that is widely used for documentation, README files, and technical content across the software development industry. There are various slightly different Markdown flavors, but the basic syntax works the same way across all tools. The following example illustrates the most important features, and details about the supported syntax can be from the [Markdown format](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#markdown-format) appendix.
 
 ````python
 """Example library using Markdown format.
@@ -477,7 +477,7 @@ def my_keyword():
 
 Robot Framework uses the [Python-Markdown](https://python-markdown.github.io/) module as its underling Markdown engine and it needs to be installed separately. If syntax highlighting is needed, the [Pygments](https://pygments.org/) module must be installed as well.
 
-All other documentation formats supported by Libdoc support [internal linking](#internal-linking) using backticks like `` Linking to `My Keyword` works ``. This kind of linking is very convenient and it works also with Markdown, but standard Markdown [reference links](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#reference-links) like `Linking to [My Keyword] works` are used instead.
+All other documentation formats supported by Libdoc support [internal linking](#internal-linking) using backticks like `` Linking to `My Keyword` works ``. This kind of linking is very convenient and it works also with Markdown, but standard Markdown [reference links](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#reference-links) like `Linking to [My Keyword] works` are used instead.
 
 When using Markdown, it is possible to generate table of contents using the same `%TOC%` marker that is supported when [creating table of contents](#creating-table-of-contents) using Robot Framework format.
 
@@ -555,7 +555,7 @@ def my_keyword():
 
 Libdoc supports internal linking to keywords, to used types and to different sections in the documentation.
 
-The link syntax varies depending on the documentation format that is used. With Markdown linking is done using normal Markdown [reference links](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#reference-links) like `Linking to [target]` and with all others the target needs to be surrounded with backtick characters like `` Linking to `target` ``. The actual targets are the same regardless the documentation format, though. Target matching is also always case, space and underscore insensitive.
+The link syntax varies depending on the documentation format that is used. With Markdown linking is done using normal Markdown [reference links](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#reference-links) like `Linking to [target]` and with all others the target needs to be surrounded with backtick characters like `` Linking to `target` ``. The actual targets are the same regardless the documentation format, though. Target matching is also always case, space and underscore insensitive.
 
 In addition to the examples in the following sections, internal linking and argument formatting is shown also in [longer examples](#libdoc-examples) at the end of this chapter.
 
@@ -607,7 +607,7 @@ All the sections act as targets that can be linked, and the possible target name
 
 ### Linking to custom sections
 
-Robot Framework's [own documentation format](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#robot-framework-format) and [Markdown format](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#markdown-format) both support section headers, and headers used in the library or resource file introduction automatically create link targets. The example below illustrates linking both to automatic and custom sections:
+Robot Framework's [own documentation format](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#robot-framework-format) and [Markdown format](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#markdown-format) both support section headers, and headers used in the library or resource file introduction automatically create link targets. The example below illustrates linking both to automatic and custom sections:
 
 ```python
 """Library for Libdoc demonstration purposes.
@@ -681,7 +681,7 @@ The following information is shown for all keywords regardless are they implemen
 - Argument types.
 - Return value types.
 
-If a shown type is [automatically converted](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#supported-conversions), has a [custom converter](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#custom-argument-converters) or is based on [Enum](https://docs.python.org/library/enum.html#enum.Enum) or [TypedDict](https://docs.python.org/library/typing.html#typing.TypedDict), the type name becomes a link to further type documentation.
+If a shown type is [automatically converted](https://robotframework.org/manual-test/beta/extend/libraries/index.md#supported-conversions), has a [custom converter](https://robotframework.org/manual-test/beta/extend/libraries/index.md#custom-argument-converters) or is based on [Enum](https://docs.python.org/library/enum.html#enum.Enum) or [TypedDict](https://docs.python.org/library/typing.html#typing.TypedDict), the type name becomes a link to further type documentation.
 
 ### Documenting arguments
 
@@ -713,9 +713,9 @@ As the example above demonstrates, arguments are documented under the `Args:` he
 
 Documentation of each argument starts with the argument name followed with a colon like `name:`. If the documentation follows on the same line, there must be at least one space after the colon like `name: Documentation`. Alternatively, the documentation can start on the next line like with the argument `third` in the above example. As the example also demonstrates, long lines can be wrapped and extra indentation is preserved.
 
-The specification says that with `*varargs` and `**kwargs` the leading `*` and `**` should be included, but with Robot Framework both including and excluding them is fine. When documenting [user keyword arguments](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#user-keyword-arguments), it is possible to omit `${}`, `@{}` and `&{}` decoration.
+The specification says that with `*varargs` and `**kwargs` the leading `*` and `**` should be included, but with Robot Framework both including and excluding them is fine. When documenting [user keyword arguments](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#user-keyword-arguments), it is possible to omit `${}`, `@{}` and `&{}` decoration.
 
-Possible argument types in the documentation like `name (int): Example` are totally ignored. If type information is important, it must be provided via type hints or by using the `@keyword` decorator so that it is available also during execution and can be used for [argument conversion](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#argument-conversion).
+Possible argument types in the documentation like `name (int): Example` are totally ignored. If type information is important, it must be provided via type hints or by using the `@keyword` decorator so that it is available also during execution and can be used for [argument conversion](https://robotframework.org/manual-test/beta/extend/libraries/index.md#argument-conversion).
 
 Robot Framework considers headers `Arguments:` and `Parameters:` to be aliases for `Args:`. They, similarly as aliases supported with other headers, may not be supported by other tools processing documentation, though.
 
@@ -810,7 +810,7 @@ Possible header and argument name formatting is totally ignored by Robot Framewo
 
 ## Libdoc examples
 
-The following examples illustrates how to use the most important [documentation formatting](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#documentation-formatting) possibilities, [internal linking](#internal-linking), and so on.
+The following examples illustrates how to use the most important [documentation formatting](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#documentation-formatting) possibilities, [internal linking](#internal-linking), and so on.
 
 ### Using Robot Framework format
 
@@ -908,7 +908,7 @@ class LoggingLibrary:
             self.log_message(msg)
 ```
 
-[View the generated Robot Framework documentation](https://robotframework.org/robotframework-manual/beta/extend/libdoc/logging_library.html).
+[View the generated Robot Framework documentation](https://robotframework.org/manual-test/beta/extend/libdoc/logging_library.html).
 
 ### Using Markdown
 
@@ -1008,8 +1008,8 @@ class LoggingLibraryMarkdown:
             self.log_message(msg)
 ````
 
-[View the generated Markdown documentation](https://robotframework.org/robotframework-manual/beta/extend/libdoc/logging_library_markdown.html).
+[View the generated Markdown documentation](https://robotframework.org/manual-test/beta/extend/libdoc/logging_library_markdown.html).
 
 ### Standard library documentation
 
-All [standard libraries](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#using-standard-libraries) have documentation generated by Libdoc and their documentation (and source code) act as a more realistic examples.
+All [standard libraries](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#using-standard-libraries) have documentation generated by Libdoc and their documentation (and source code) act as a more realistic examples.

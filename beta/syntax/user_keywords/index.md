@@ -6,7 +6,7 @@ Keyword sections are used to create new higher-level keywords by combining exist
 
 ### Basic syntax
 
-In many ways, the overall user keyword syntax is identical to the [test case syntax](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#test-case-syntax). User keywords are created in Keyword sections which differ from Test Case sections only by the name that is used to identify them. User keyword names are in the first column similarly as test cases names. Also user keywords are created from keywords, either from keywords in test libraries or other user keywords. Keyword names are normally in the second column, but when setting variables from keyword return values, they are in the subsequent columns.
+In many ways, the overall user keyword syntax is identical to the [test case syntax](https://robotframework.org/manual-test/beta/syntax/tests/index.md#test-case-syntax). User keywords are created in Keyword sections which differ from Test Case sections only by the name that is used to identify them. User keyword names are in the first column similarly as test cases names. Also user keywords are created from keywords, either from keywords in test libraries or other user keywords. Keyword names are normally in the second column, but when setting variables from keyword return values, they are in the subsequent columns.
 
 ```robotframework
 *** Keywords ***
@@ -22,11 +22,11 @@ Title Should Start With
 
 Most user keywords take some arguments. This important feature is used already in the second example above, and it is explained in detail [later in this section](#user-keyword-arguments), similarly as [user keyword return values](#user-keyword-return-values).
 
-User keywords can be created in [suite files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-files), [resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#resource-files), and [suite initialization files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-initialization-files). Keywords created in resource files are available for files using them, whereas other keywords are only available in the files where they are created.
+User keywords can be created in [suite files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-files), [resource files](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#resource-files), and [suite initialization files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-initialization-files). Keywords created in resource files are available for files using them, whereas other keywords are only available in the files where they are created.
 
 ### Settings in the Keyword section
 
-User keywords can have similar settings as [test cases](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#settings-in-the-test-case-section), and they have the same square bracket syntax separating them from keyword names. All available settings are listed below and explained later in this section.
+User keywords can have similar settings as [test cases](https://robotframework.org/manual-test/beta/syntax/tests/index.md#settings-in-the-test-case-section), and they have the same square bracket syntax separating them from keyword names. All available settings are listed below and explained later in this section.
 
 - **`[Documentation]`**
 
@@ -46,7 +46,7 @@ User keywords can have similar settings as [test cases](https://robotframework.o
 
 - **`[Timeout]`**
 
-  Sets the possible [user keyword timeout](https://robotframework.org/robotframework-manual/beta/syntax/advanced/index.md#user-keyword-timeout). [Timeouts](https://robotframework.org/robotframework-manual/beta/syntax/advanced/index.md#timeouts) are discussed in a section of their own.
+  Sets the possible [user keyword timeout](https://robotframework.org/manual-test/beta/syntax/advanced/index.md#user-keyword-timeout). [Timeouts](https://robotframework.org/manual-test/beta/syntax/advanced/index.md#timeouts) are discussed in a section of their own.
 
 - **`[Return]`**
 
@@ -60,7 +60,7 @@ User keywords can have similar settings as [test cases](https://robotframework.o
 
 The user keyword name is defined in the first column of the Keyword section. Of course, the name should be descriptive, and it is acceptable to have quite long keyword names. Actually, when creating use-case-like test cases, the highest-level keywords are often formulated as sentences or even paragraphs.
 
-User keywords can have a documentation that is set with the `[Documentation]` setting. It supports same formatting, splitting to multiple lines, and other features as [test case documentation](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#test-case-name-and-documentation). This setting documents the user keyword in the test data. It is also shown in a more formal keyword documentation, which the [Libdoc](https://robotframework.org/robotframework-manual/beta/extend/libdoc/index.md#libdoc) tool can create from [resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#resource-files). Finally, the first logical row of the documentation, until the first empty row, is shown as a keyword documentation in [test logs](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#log-file).
+User keywords can have a documentation that is set with the `[Documentation]` setting. It supports same formatting, splitting to multiple lines, and other features as [test case documentation](https://robotframework.org/manual-test/beta/syntax/tests/index.md#test-case-name-and-documentation). This setting documents the user keyword in the test data. It is also shown in a more formal keyword documentation, which the [Libdoc](https://robotframework.org/manual-test/beta/extend/libdoc/index.md#libdoc) tool can create from [resource files](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#resource-files). Finally, the first logical row of the documentation, until the first empty row, is shown as a keyword documentation in [test logs](https://robotframework.org/manual-test/beta/execution/results/index.md#log-file).
 
 ```robotframework
 *** Keywords ***
@@ -85,7 +85,7 @@ Short documentation in multiple lines
     No Operation
 ```
 
-Sometimes keywords need to be removed, replaced with new ones, or deprecated for other reasons. User keywords can be marked deprecated by starting the documentation with `*DEPRECATED*`, which will cause a warning when the keyword is used. For more information, see the [Deprecating keywords](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#deprecating-keywords) section.
+Sometimes keywords need to be removed, replaced with new ones, or deprecated for other reasons. User keywords can be marked deprecated by starting the documentation with `*DEPRECATED*`, which will cause a warning when the keyword is used. For more information, see the [Deprecating keywords](https://robotframework.org/manual-test/beta/extend/libraries/index.md#deprecating-keywords) section.
 
 > **Note**
 >
@@ -93,11 +93,11 @@ Sometimes keywords need to be removed, replaced with new ones, or deprecated for
 
 ## User keyword tags
 
-User keywords can be tagged similarly as test cases and [library keywords](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#using-test-libraries) support [tags](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#keyword-tags) as well.
+User keywords can be tagged similarly as test cases and [library keywords](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#using-test-libraries) support [tags](https://robotframework.org/manual-test/beta/extend/libraries/index.md#keyword-tags) as well.
 
 ### Setting tags using dedicated settings
 
-Similarly as when [tagging test cases](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#tagging-test-cases), there are two settings affecting user keyword tags:
+Similarly as when [tagging test cases](https://robotframework.org/manual-test/beta/syntax/tests/index.md#tagging-test-cases), there are two settings affecting user keyword tags:
 
 - **`Keyword Tags` setting in the Settings section**
 
@@ -127,7 +127,7 @@ Remove common tag
     No Operation
 ```
 
-Keyword tags can be specified using variables, the `-tag` syntax supports patterns, and so on, exactly as [test case tags](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#test-case-tags).
+Keyword tags can be specified using variables, the `-tag` syntax supports patterns, and so on, exactly as [test case tags](https://robotframework.org/manual-test/beta/syntax/tests/index.md#test-case-tags).
 
 > **Note**
 >
@@ -162,7 +162,7 @@ Tags on own line
     Log Many    ${first}    ${second}
 ```
 
-As the latter example demonstrates, the syntax for defining tags is similar to how Libdoc handles [argument, return value and exception documentation](https://robotframework.org/robotframework-manual/beta/extend/libdoc/index.md#arguments-return-values-exceptions-and-tags).
+As the latter example demonstrates, the syntax for defining tags is similar to how Libdoc handles [argument, return value and exception documentation](https://robotframework.org/manual-test/beta/extend/libdoc/index.md#arguments-return-values-exceptions-and-tags).
 
 > **Note**
 >
@@ -170,13 +170,13 @@ As the latter example demonstrates, the syntax for defining tags is similar to h
 
 ### Use cases for keyword tags
 
-Keyword tags are shown in logs and in documentation generated by [Libdoc](https://robotframework.org/robotframework-manual/beta/extend/libdoc/index.md#libdoc), where the keywords can also be searched based on tags. The [--removekeywords](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#removing-keywords) and [--flattenkeywords](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#flattening-keywords) commandline options also support selecting keywords by tag, and new usages for keywords tags are possibly added in later releases.
+Keyword tags are shown in logs and in documentation generated by [Libdoc](https://robotframework.org/manual-test/beta/extend/libdoc/index.md#libdoc), where the keywords can also be searched based on tags. The [--removekeywords](https://robotframework.org/manual-test/beta/execution/results/index.md#removing-keywords) and [--flattenkeywords](https://robotframework.org/manual-test/beta/execution/results/index.md#flattening-keywords) commandline options also support selecting keywords by tag, and new usages for keywords tags are possibly added in later releases.
 
-Similarly as with [test case tags](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#test-case-tags), user keyword tags with the `robot:` prefix are [reserved](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#reserved-tags) for special features by Robot Framework itself. Users should thus not use any tag with these prefixes unless actually activating the special functionality. Starting from Robot Framework 6.1, [flattening keyword during execution time](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#flattening-keyword-during-execution-time) can be taken into use using reserved tag `robot:flatten`.
+Similarly as with [test case tags](https://robotframework.org/manual-test/beta/syntax/tests/index.md#test-case-tags), user keyword tags with the `robot:` prefix are [reserved](https://robotframework.org/manual-test/beta/syntax/tests/index.md#reserved-tags) for special features by Robot Framework itself. Users should thus not use any tag with these prefixes unless actually activating the special functionality. Starting from Robot Framework 6.1, [flattening keyword during execution time](https://robotframework.org/manual-test/beta/execution/results/index.md#flattening-keyword-during-execution-time) can be taken into use using reserved tag `robot:flatten`.
 
 ## User keyword arguments
 
-Most user keywords need to take some arguments. The syntax for specifying them is probably the most complicated feature normally needed with Robot Framework, but even that is relatively easy, particularly in most common cases. Arguments are normally specified with the `[Arguments]` setting, and argument names use the same syntax as [variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variables), for example `${arg}`.
+Most user keywords need to take some arguments. The syntax for specifying them is probably the most complicated feature normally needed with Robot Framework, but even that is relatively easy, particularly in most common cases. Arguments are normally specified with the `[Arguments]` setting, and argument names use the same syntax as [variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variables), for example `${arg}`.
 
 ### Positional arguments with user keywords
 
@@ -199,9 +199,9 @@ Three Arguments
 
 ### Default values with user keywords
 
-When creating user keywords, positional arguments are sufficient in most situations. It is, however, sometimes useful that keywords have [default values](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#default-values) for some or all of their arguments. Also user keywords support default values, and the needed new syntax does not add very much to the already discussed basic syntax.
+When creating user keywords, positional arguments are sufficient in most situations. It is, however, sometimes useful that keywords have [default values](https://robotframework.org/manual-test/beta/syntax/tests/index.md#default-values) for some or all of their arguments. Also user keywords support default values, and the needed new syntax does not add very much to the already discussed basic syntax.
 
-In short, default values are added to arguments, so that first there is the equals sign (`=`) and then the value, for example `${arg}=default`. There can be many arguments with defaults, but they all must be given after the normal positional arguments. The default value can contain a [variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variable) created on [test, suite or global scope](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variable-priorities-and-scopes), but local variables of the keyword executor cannot be used. Default value can also be defined based on earlier arguments accepted by the keyword.
+In short, default values are added to arguments, so that first there is the equals sign (`=`) and then the value, for example `${arg}=default`. There can be many arguments with defaults, but they all must be given after the normal positional arguments. The default value can contain a [variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variable) created on [test, suite or global scope](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variable-priorities-and-scopes), but local variables of the keyword executor cannot be used. Default value can also be defined based on earlier arguments accepted by the keyword.
 
 > **Note**
 >
@@ -232,7 +232,7 @@ One Required And One With Default
     Should Be Equal    ${c}    ${a} and ${b}
 ```
 
-When a keyword accepts several arguments with default values and only some of them needs to be overridden, it is often handy to use the [named arguments](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#named-arguments) syntax. When this syntax is used with user keywords, the arguments are specified without the `${}` decoration. For example, the second keyword above could be used like below and `${arg1}` would still get its default value.
+When a keyword accepts several arguments with default values and only some of them needs to be overridden, it is often handy to use the [named arguments](https://robotframework.org/manual-test/beta/syntax/tests/index.md#named-arguments) syntax. When this syntax is used with user keywords, the arguments are specified without the `${}` decoration. For example, the second keyword above could be used like below and `${arg1}` would still get its default value.
 
 ```robotframework
 *** Test Cases ***
@@ -244,7 +244,7 @@ As all Pythonistas must have already noticed, the syntax for specifying default 
 
 ### Variable number of arguments with user keywords
 
-Sometimes even default values are not enough and there is a need for a keyword accepting [variable number of arguments](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#variable-number-of-arguments). User keywords support also this feature. All that is needed is having [list variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#list-variable) such as `@{varargs}` after possible positional arguments in the keyword signature. This syntax can be combined with the previously described default values, and at the end the list variable gets all the leftover arguments that do not match other arguments. The list variable can thus have any number of items, even zero.
+Sometimes even default values are not enough and there is a need for a keyword accepting [variable number of arguments](https://robotframework.org/manual-test/beta/syntax/tests/index.md#variable-number-of-arguments). User keywords support also this feature. All that is needed is having [list variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#list-variable) such as `@{varargs}` after possible positional arguments in the keyword signature. This syntax can be combined with the previously described default values, and at the end the list variable gets all the leftover arguments that do not match other arguments. The list variable can thus have any number of items, even zero.
 
 ```robotframework
 *** Keywords ***
@@ -266,7 +266,7 @@ Required, Default, Varargs
     END
 ```
 
-Notice that if the last keyword above is used with more than one argument, the second argument `${opt}` always gets the given value instead of the default value. This happens even if the given value is empty. The last example also illustrates how a variable number of arguments accepted by a user keyword can be used in a [for loop](https://robotframework.org/robotframework-manual/beta/syntax/control/index.md#for-loops). This combination of two rather advanced functions can sometimes be very useful.
+Notice that if the last keyword above is used with more than one argument, the second argument `${opt}` always gets the given value instead of the default value. This happens even if the given value is empty. The last example also illustrates how a variable number of arguments accepted by a user keyword can be used in a [for loop](https://robotframework.org/manual-test/beta/syntax/control/index.md#for-loops). This combination of two rather advanced functions can sometimes be very useful.
 
 The keywords in the examples above could be used, for example, like this:
 
@@ -287,7 +287,7 @@ Again, Pythonistas probably notice that the variable number of arguments syntax 
 
 ### Free named arguments with user keywords
 
-User keywords can also accept [free named arguments](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#free-named-arguments) by having a [dictionary variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#dictionary-variable) like `&{named}` as the absolutely last argument. When the keyword is called, this variable will get all [named arguments](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#named-arguments) that do not match any [positional argument](#positional-arguments-with-user-keywords) or [named-only argument](#named-only-arguments-with-user-keywords) in the keyword signature.
+User keywords can also accept [free named arguments](https://robotframework.org/manual-test/beta/syntax/tests/index.md#free-named-arguments) by having a [dictionary variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#dictionary-variable) like `&{named}` as the absolutely last argument. When the keyword is called, this variable will get all [named arguments](https://robotframework.org/manual-test/beta/syntax/tests/index.md#named-arguments) that do not match any [positional argument](#positional-arguments-with-user-keywords) or [named-only argument](#named-only-arguments-with-user-keywords) in the keyword signature.
 
 ```robotframework
 *** Keywords ***
@@ -304,13 +304,13 @@ Run Program
     Run Process    program.py    @{args}    &{config}
 ```
 
-The last example above shows how to create a wrapper keyword that accepts any positional or named argument and passes them forward. See [free named argument examples](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#free-named-argument-examples) for a full example with same keyword.
+The last example above shows how to create a wrapper keyword that accepts any positional or named argument and passes them forward. See [free named argument examples](https://robotframework.org/manual-test/beta/syntax/tests/index.md#free-named-argument-examples) for a full example with same keyword.
 
 Free named arguments support with user keywords works similarly as kwargs work in Python. In the signature and also when passing arguments forward, `&{kwargs}` is pretty much the same as Python's `**kwargs`.
 
 ### Named-only arguments with user keywords
 
-User keywords support [named-only arguments](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#named-only-arguments) that are inspired by Python's [keyword-only arguments](https://www.python.org/dev/peps/pep-3102). This syntax is typically used by having normal arguments *after* [variable number of arguments](#variable-number-of-arguments-with-user-keywords) (`@{varargs}`). If the keywords does not use varargs, it is possible to use just `@{}` to denote that the subsequent arguments are named-only:
+User keywords support [named-only arguments](https://robotframework.org/manual-test/beta/syntax/tests/index.md#named-only-arguments) that are inspired by Python's [keyword-only arguments](https://www.python.org/dev/peps/pep-3102). This syntax is typically used by having normal arguments *after* [variable number of arguments](#variable-number-of-arguments-with-user-keywords) (`@{varargs}`). If the keywords does not use varargs, it is possible to use just `@{}` to denote that the subsequent arguments are named-only:
 
 ```robotframework
 *** Keywords ***
@@ -366,7 +366,7 @@ With And Without Defaults
 
 ### Argument conversion with user keywords
 
-User keywords support automatic argument conversion based on explicitly specified types. The type syntax `${name: type}` is the same, and the supported conversions are the same, as when [creating variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variable-type-syntax).
+User keywords support automatic argument conversion based on explicitly specified types. The type syntax `${name: type}` is the same, and the supported conversions are the same, as when [creating variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variable-type-syntax).
 
 The basic usage with normal arguments is very simple. You only need to specify the type like `${count: int}` and the used value is converted automatically. If an argument has a default value like `${count: int}=1`, also the default value will be converted. If conversion fails, calling the keyword fails with an informative error message.
 
@@ -525,7 +525,7 @@ Select "${city}" "${team}"
 
 This approach is not enough to resolve all conflicts, but it helps in common cases and is generally recommended. Another benefit is that it makes arguments stand out from rest of the keyword.
 
-Prior to Robot Framework 7.1, embedded arguments starting the keyword name also matched possible [given/when/then/and/but prefixes](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#ignoring-givenwhenthenandbut-prefixes) typically used in Behavior Driven Development (BDD). For example, `${name} goes home` matched `Given Janne goes home` so that `${name}` got value `Given Janne`. Nowadays the prefix is ignored and `${name}` will be `Janne` as expected. If older Robot Framework versions need to be supported, it is easiest to quote the argument like in `"${name}" goes home` to get consistent behavior.
+Prior to Robot Framework 7.1, embedded arguments starting the keyword name also matched possible [given/when/then/and/but prefixes](https://robotframework.org/manual-test/beta/syntax/tests/index.md#ignoring-givenwhenthenandbut-prefixes) typically used in Behavior Driven Development (BDD). For example, `${name} goes home` matched `Given Janne goes home` so that `${name}` got value `Given Janne`. Nowadays the prefix is ignored and `${name}` will be `Janne` as expected. If older Robot Framework versions need to be supported, it is easiest to quote the argument like in `"${name}" goes home` to get consistent behavior.
 
 An alternative solution for limiting what values arguments match is [using custom regular expressions](#using-custom-regular-expressions).
 
@@ -579,7 +579,7 @@ Robot Framework
     No Operation
 ```
 
-Before looking which match is best, Robot Framework checks are some of the matching keywords implemented in the same file as the caller keyword. If there are such keywords, they are given precedence over other keywords. Alternatively, [library search order](https://robotframework.org/robotframework-manual/beta/syntax/advanced/index.md#library-search-order) can be used to control the order in which Robot Framework looks for keywords in resources and libraries.
+Before looking which match is best, Robot Framework checks are some of the matching keywords implemented in the same file as the caller keyword. If there are such keywords, they are given precedence over other keywords. Alternatively, [library search order](https://robotframework.org/manual-test/beta/syntax/advanced/index.md#library-search-order) can be used to control the order in which Robot Framework looks for keywords in resources and libraries.
 
 > **Note**
 >
@@ -635,11 +635,11 @@ Select ${animal:(?i)cat|dog}
 
 #### Supported regular expression syntax
 
-Being implemented with Python, Robot Framework naturally uses Python's [re module](https://docs.python.org/library/re.html) that has pretty standard regular expressions syntax. This syntax is otherwise fully supported with embedded arguments, but regexp extensions in format `(?...)` cannot be used. If the regular expression syntax is invalid, creating the keyword fails with an error visible in [test execution errors](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md#errors-and-warnings-during-execution).
+Being implemented with Python, Robot Framework naturally uses Python's [re module](https://docs.python.org/library/re.html) that has pretty standard regular expressions syntax. This syntax is otherwise fully supported with embedded arguments, but regexp extensions in format `(?...)` cannot be used. If the regular expression syntax is invalid, creating the keyword fails with an error visible in [test execution errors](https://robotframework.org/manual-test/beta/execution/basics/index.md#errors-and-warnings-during-execution).
 
 #### Escaping special characters
 
-Regular expressions use the backslash character (`\`) heavily both to form special sequences (e.g. `\d`) and to escape characters that have a special meaning in regexps (e.g. `\$`). Typically in Robot Framework data backslash characters [need to be escaped](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#escaping) with another backslash, but that is not required in this context. If there is a need to have a literal backslash in the pattern, then the backslash must be escaped like `${path:c:\\temp\\.*}`.
+Regular expressions use the backslash character (`\`) heavily both to form special sequences (e.g. `\d`) and to escape characters that have a special meaning in regexps (e.g. `\$`). Typically in Robot Framework data backslash characters [need to be escaped](https://robotframework.org/manual-test/beta/syntax/data/index.md#escaping) with another backslash, but that is not required in this context. If there is a need to have a literal backslash in the pattern, then the backslash must be escaped like `${path:c:\\temp\\.*}`.
 
 Possible lone opening and closing curly braces in the pattern must be escaped like `${open:\{}` and `${close:\}}` or otherwise Robot Framework is not able to parse the variable syntax correctly. If there are matching braces like in `${digits:\d{2}}`, escaping is not needed.
 
@@ -707,7 +707,7 @@ Because the type separator is a colon followed by a space (e.g. `${arg: int}`) a
 
 ### Behavior-driven development example
 
-A big benefit of having arguments as part of the keyword name is that it makes it easier to use higher-level sentence-like keywords when using the [behavior-driven style](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#behavior-driven-style) to write tests. As the example below shows, this support is typically used in combination with the possibility to [omit Given, When and Then prefixes](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#ignoring-givenwhenthenandbut-prefixes) in keyword definitions:
+A big benefit of having arguments as part of the keyword name is that it makes it easier to use higher-level sentence-like keywords when using the [behavior-driven style](https://robotframework.org/manual-test/beta/syntax/tests/index.md#behavior-driven-style) to write tests. As the example below shows, this support is typically used in combination with the possibility to [omit Given, When and Then prefixes](https://robotframework.org/manual-test/beta/syntax/tests/index.md#ignoring-givenwhenthenandbut-prefixes) in keyword definitions:
 
 ```robotframework
 *** Test Cases ***
@@ -744,11 +744,11 @@ Result should be ${expected}
 
 Similarly as library keywords, also user keywords can return values. When using Robot Framework 5.0 or newer, the recommended approach is using the native [RETURN](#return) statement. The old `[Return]` setting was deprecated in Robot Framework 7.0 and also [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keywords `Return From Keyword` and `Return From Keyword If` are considered deprecated.
 
-Regardless how values are returned, they can be [assigned to variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#return-values-from-keywords) in test cases and in other user keywords.
+Regardless how values are returned, they can be [assigned to variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#return-values-from-keywords) in test cases and in other user keywords.
 
 ### Using `RETURN` statement
 
-The recommended approach to return values is using the `RETURN` statement. It accepts optional return values and can be used with [IF](https://robotframework.org/robotframework-manual/beta/syntax/control/index.md#if) and [inline IF](https://robotframework.org/robotframework-manual/beta/syntax/control/index.md#inline-if) structures. Its usage is easiest explained with examples:
+The recommended approach to return values is using the `RETURN` statement. It accepts optional return values and can be used with [IF](https://robotframework.org/manual-test/beta/syntax/control/index.md#if) and [inline IF](https://robotframework.org/manual-test/beta/syntax/control/index.md#inline-if) structures. Its usage is easiest explained with examples:
 
 ```robotframework
 *** Keywords ***
@@ -812,7 +812,7 @@ Advanced
 
 > **Note**
 >
-> `RETURN` syntax is case-sensitive similarly as [IF](https://robotframework.org/robotframework-manual/beta/syntax/control/index.md#if) and [FOR](https://robotframework.org/robotframework-manual/beta/syntax/control/index.md#for).
+> `RETURN` syntax is case-sensitive similarly as [IF](https://robotframework.org/manual-test/beta/syntax/control/index.md#if) and [FOR](https://robotframework.org/manual-test/beta/syntax/control/index.md#for).
 
 > **Note**
 >
@@ -879,13 +879,13 @@ Find Index
 
 ## User keyword setup and teardown
 
-A user keyword can have a setup and a teardown similarly as [tests](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#test-setup-and-teardown). They are specified using `[Setup]` and `[Teardown]` settings, respectively, directly to the keyword having them. Unlike with tests, it is not possible to specify a common setup or teardown to all keywords in a certain file.
+A user keyword can have a setup and a teardown similarly as [tests](https://robotframework.org/manual-test/beta/syntax/tests/index.md#test-setup-and-teardown). They are specified using `[Setup]` and `[Teardown]` settings, respectively, directly to the keyword having them. Unlike with tests, it is not possible to specify a common setup or teardown to all keywords in a certain file.
 
 A setup and a teardown are always a single keyword, but they can themselves be user keywords executing multiple keywords internally. It is possible to specify them as variables, and using a special `NONE` value (case-insensitive) is the same as not having a setup or a teardown at all.
 
 User keyword setup is not much different to the first keyword inside the created user keyword. The only functional difference is that a setup can be specified as a variable, but it can also be useful to be able to explicitly mark a keyword to be a setup.
 
-User keyword teardowns are, exactly as test teardowns, executed also if the user keyword fails. They are thus very useful when needing to do something at the end of the keyword regardless of its status. To ensure that all cleanup activities are done, the [continue on failure](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#continue-on-failure) mode is enabled by default with user keyword teardowns the same way as with test teardowns.
+User keyword teardowns are, exactly as test teardowns, executed also if the user keyword fails. They are thus very useful when needing to do something at the end of the keyword regardless of its status. To ensure that all cleanup activities are done, the [continue on failure](https://robotframework.org/manual-test/beta/execution/tests/index.md#continue-on-failure) mode is enabled by default with user keyword teardowns the same way as with test teardowns.
 
 ```robotframework
 *** Keywords ***
@@ -920,7 +920,7 @@ Private Keyword
 
 Using the `robot:private` tag does not outright prevent using the keyword outside the file where it is created, but such usages will cause a warning. If there is both a public and a private keyword with the same name, the public one will be used but also this situation causes a warning.
 
-Private keywords are included in spec files created by [Libdoc](https://robotframework.org/robotframework-manual/beta/extend/libdoc/index.md#libdoc) but not in its HTML output files.
+Private keywords are included in spec files created by [Libdoc](https://robotframework.org/manual-test/beta/extend/libdoc/index.md#libdoc) but not in its HTML output files.
 
 > **Note**
 >

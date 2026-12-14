@@ -18,11 +18,11 @@ The task name and keywords describe the workflow. Named arguments such as `forma
 
 ## What the Manual covers
 
-- **Install Robot Framework:** Set up Python, [install Robot Framework](https://robotframework.org/robotframework-manual/beta/install/index.md), and verify the installation. We recommend using a virtual environment to keep project dependencies isolated.
-- **Write and run automation:** [Syntax](https://robotframework.org/robotframework-manual/beta/syntax/index.md) explains how to structure automation files and use variables, keywords, and control structures. [Execution](https://robotframework.org/robotframework-manual/beta/execution/index.md) covers running and configuring automation and working with result files such as logs and reports.
-- **Use standard libraries:** [Libraries](https://robotframework.org/robotframework-manual/beta/libraries/index.md) provides reference documentation for the standard libraries distributed with Robot Framework.
-- **Create extensions:** [Extend](https://robotframework.org/robotframework-manual/beta/extend/index.md) explains how to create libraries and use extension interfaces such as listeners and parsers. Use the Python [API reference](https://robotframework.org/robotframework-manual/beta/api/index.html) when working with Robot Framework programmatically.
-- **Find settings and terminology:** The [Appendix](https://robotframework.org/robotframework-manual/beta/appendix/index.md) provides reference information on settings, command-line options, and other technical details. The [Glossary](https://robotframework.org/robotframework-manual/beta/glossary/index.md) explains commonly used terms.
+- **Install Robot Framework:** Set up Python, [install Robot Framework](https://robotframework.org/manual-test/beta/install/index.md), and verify the installation. We recommend using a virtual environment to keep project dependencies isolated.
+- **Write and run automation:** [Syntax](https://robotframework.org/manual-test/beta/syntax/index.md) explains how to structure automation files and use variables, keywords, and control structures. [Execution](https://robotframework.org/manual-test/beta/execution/index.md) covers running and configuring automation and working with result files such as logs and reports.
+- **Use standard libraries:** [Libraries](https://robotframework.org/manual-test/beta/libraries/index.md) provides reference documentation for the standard libraries distributed with Robot Framework.
+- **Create extensions:** [Extend](https://robotframework.org/manual-test/beta/extend/index.md) explains how to create libraries and use extension interfaces such as listeners and parsers. Use the Python [API reference](https://robotframework.org/manual-test/beta/api/index.html) when working with Robot Framework programmatically.
+- **Find settings and terminology:** The [Appendix](https://robotframework.org/manual-test/beta/appendix/index.md) provides reference information on settings, command-line options, and other technical details. The [Glossary](https://robotframework.org/manual-test/beta/glossary/index.md) explains commonly used terms.
 
 ## Guides and examples
 

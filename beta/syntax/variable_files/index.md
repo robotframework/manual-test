@@ -1,8 +1,8 @@
 # Variable files
 
-Variable files provide a flexible mechanism for creating and sharing [variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variables) between [suite files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-files), [suite initialization files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-initialization-files), and [resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#resource-files). They support values other than strings and allow creating variables dynamically.
+Variable files provide a flexible mechanism for creating and sharing [variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variables) between [suite files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-files), [suite initialization files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-initialization-files), and [resource files](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#resource-files). They support values other than strings and allow creating variables dynamically.
 
-Their flexibility comes from support for Python code and structured data formats such as [YAML](#variable-file-as-yaml) and [JSON](#variable-file-as-json). Python variable files can calculate values or load them from other sources, while YAML and JSON provide a way to define structured values without Python code. This flexibility can also make variable files more complicated than [Variable sections](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variable-sections). Variables can also be [set from the command line](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#command-line-variables).
+Their flexibility comes from support for Python code and structured data formats such as [YAML](#variable-file-as-yaml) and [JSON](#variable-file-as-json). Python variable files can calculate values or load them from other sources, while YAML and JSON provide a way to define structured values without Python code. This flexibility can also make variable files more complicated than [Variable sections](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variable-sections). Variables can also be [set from the command line](https://robotframework.org/manual-test/beta/syntax/variables/index.md#command-line-variables).
 
 Python variable files are typically implemented as modules and there are two different approaches for creating variables:
 
@@ -20,7 +20,7 @@ Alternatively variable files can be implemented as [classes](#implementing-varia
 
 ### Setting section
 
-All test data files can import variable files using the `Variables` setting in the Setting section. Variable files are typically imported using a path to the file same way as [resource files are imported](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#taking-resource-files-into-use) using the `Resource` setting. Similarly to resource files, the path to the imported variable file is considered relative to the directory where the importing file is, and if not found, it is searched from directories in the [module search path](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#module-search-path). The path can also contain variables, and slashes are converted to backslashes on Windows.
+All test data files can import variable files using the `Variables` setting in the Setting section. Variable files are typically imported using a path to the file same way as [resource files are imported](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#taking-resource-files-into-use) using the `Resource` setting. Similarly to resource files, the path to the imported variable file is considered relative to the directory where the importing file is, and if not found, it is searched from directories in the [module search path](https://robotframework.org/manual-test/beta/execution/configuration/index.md#module-search-path). The path can also contain variables, and slashes are converted to backslashes on Windows.
 
 Examples:
 
@@ -31,7 +31,7 @@ Variables    ../data/variables.py
 Variables    ${RESOURCES}/common.yaml
 ```
 
-Starting from Robot Framework 5.0, variable files implemented using Python can also be imported using the module name [similarly as libraries](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#specifying-library-to-import). When using this approach, the module needs to be in the [module search path](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#module-search-path).
+Starting from Robot Framework 5.0, variable files implemented using Python can also be imported using the module name [similarly as libraries](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#specifying-library-to-import). When using this approach, the module needs to be in the [module search path](https://robotframework.org/manual-test/beta/execution/configuration/index.md#module-search-path).
 
 Examples:
 
@@ -64,7 +64,7 @@ Another way to take variable files into use is using the command line option `--
 --variablefile rootmodule.Variables:arg1:arg2
 ```
 
-Variable files taken into use from the command line are also searched from the [module search path](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#module-search-path) similarly as variable files imported in the Setting section. Relative paths are considered relative to the directory where execution is started from.
+Variable files taken into use from the command line are also searched from the [module search path](https://robotframework.org/manual-test/beta/execution/configuration/index.md#module-search-path) similarly as variable files imported in the Setting section. Relative paths are considered relative to the directory where execution is started from.
 
 If a variable file is given as an absolute Windows path, the colon after the drive letter is not considered a separator:
 
@@ -79,7 +79,7 @@ It is also possible to use a semicolon (`;`) as an argument separator. This is u
 --variablefile "myvariables.py;argument:with:colons"
 ```
 
-Variables in variable files taken use on the command line are globally available in all test data files, similarly as [individual variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#command-line-variables) set with the `--variable` option. If both `--variablefile` and `--variable` options are used and there are variables with same names, those that are set individually with `--variable` option take precedence.
+Variables in variable files taken use on the command line are globally available in all test data files, similarly as [individual variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#command-line-variables) set with the `--variable` option. If both `--variablefile` and `--variable` options are used and there are variables with same names, those that are set individually with `--variable` option take precedence.
 
 ## Getting variables directly from a module
 
@@ -96,7 +96,7 @@ NUMBERS = [1, INTEGER, 3.14]
 MAPPING = {"one": 1, "two": 2, "three": 3}
 ```
 
-In the example above, variables `${VARIABLE}`, `${ANOTHER VARIABLE}`, and so on, are created. The first two variables are strings, the third one is an integer, then there are two lists, and the final value is a dictionary. All these variables can be used as a [scalar variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#scalar-variable), lists and the dictionary also a [list variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#list-variable) like `@{STRINGS}` (in the dictionary's case that variable would only contain keys), and the dictionary also as a [dictionary variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#dictionary-variable) like `&{MAPPING}`.
+In the example above, variables `${VARIABLE}`, `${ANOTHER VARIABLE}`, and so on, are created. The first two variables are strings, the third one is an integer, then there are two lists, and the final value is a dictionary. All these variables can be used as a [scalar variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#scalar-variable), lists and the dictionary also a [list variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#list-variable) like `@{STRINGS}` (in the dictionary's case that variable would only contain keys), and the dictionary also as a [dictionary variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#dictionary-variable) like `&{MAPPING}`.
 
 To make creating a list variable or a dictionary variable more explicit, it is possible to prefix the variable name with `LIST__` or `DICT__`, respectively:
 
@@ -107,7 +107,7 @@ LIST__ANIMALS = ["cat", "dog"]
 DICT__FINNISH = OrderedDict([("cat", "kissa"), ("dog", "koira")])
 ```
 
-These prefixes will not be part of the final variable name, but they cause Robot Framework to validate that the value actually is list-like or dictionary-like. With dictionaries the actual stored value is also turned into a special dictionary that is used also when [creating dictionaries](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#creating-dictionaries) in the Variable section. Values of these dictionaries are accessible as attributes like `${FINNISH.cat}`. These dictionaries are also ordered, but preserving the source order requires also the original dictionary to be ordered.
+These prefixes will not be part of the final variable name, but they cause Robot Framework to validate that the value actually is list-like or dictionary-like. With dictionaries the actual stored value is also turned into a special dictionary that is used also when [creating dictionaries](https://robotframework.org/manual-test/beta/syntax/variables/index.md#creating-dictionaries) in the Variable section. Values of these dictionaries are accessible as attributes like `${FINNISH.cat}`. These dictionaries are also ordered, but preserving the source order requires also the original dictionary to be ordered.
 
 The variables in both the examples above could be created also using the Variable section below.
 
@@ -318,7 +318,7 @@ ${INTEGER}    ${42}
 
 YAML files used as variable files must always be mappings on the top level. As the above example demonstrates, keys and values in the mapping become variable names and values, respectively. Variable values can be any data types supported by YAML syntax. If names or values contain non-ASCII characters, YAML variables files must be UTF-8 encoded.
 
-Mappings used as values are automatically converted to special dictionaries that are used also when [creating dictionaries](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#creating-dictionaries) in the Variable section. Most importantly, values of these dictionaries are accessible as attributes like `${DICT.one}`, assuming their names are valid as Python attribute names. If the name contains spaces or is otherwise not a valid attribute name, it is always possible to access dictionary values using syntax like `${DICT}[with spaces]` syntax.
+Mappings used as values are automatically converted to special dictionaries that are used also when [creating dictionaries](https://robotframework.org/manual-test/beta/syntax/variables/index.md#creating-dictionaries) in the Variable section. Most importantly, values of these dictionaries are accessible as attributes like `${DICT.one}`, assuming their names are valid as Python attribute names. If the name contains spaces or is otherwise not a valid attribute name, it is always possible to access dictionary values using syntax like `${DICT}[with spaces]` syntax.
 
 > **Note**
 >

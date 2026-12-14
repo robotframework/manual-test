@@ -1,22 +1,22 @@
 # Test data syntax
 
-This section covers Robot Framework's overall test data syntax. The following sections will explain how to actually create test cases, test suites and so on. Although this section mostly uses term *test*, the same rules apply also when [creating tasks](https://robotframework.org/robotframework-manual/beta/syntax/tasks/index.md#creating-tasks).
+This section covers Robot Framework's overall test data syntax. The following sections will explain how to actually create test cases, test suites and so on. Although this section mostly uses term *test*, the same rules apply also when [creating tasks](https://robotframework.org/manual-test/beta/syntax/tasks/index.md#creating-tasks).
 
 ## Files and directories
 
 The hierarchical structure for arranging test cases is built as follows:
 
-- Test cases are created in [suite files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-files).
-- A test case file automatically creates a [test suite](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#creating-test-suites) containing the test cases in that file.
-- A directory containing test case files forms a higher-level test suite. Such a [suite directory](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-directories) has suites created from test case files as its child test suites.
+- Test cases are created in [suite files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-files).
+- A test case file automatically creates a [test suite](https://robotframework.org/manual-test/beta/syntax/suites/index.md#creating-test-suites) containing the test cases in that file.
+- A directory containing test case files forms a higher-level test suite. Such a [suite directory](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-directories) has suites created from test case files as its child test suites.
 - A test suite directory can also contain other test suite directories, and this hierarchical structure can be as deeply nested as needed.
-- Test suite directories can have a special [initialization file](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-initialization-files) configuring the created test suite.
+- Test suite directories can have a special [initialization file](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-initialization-files) configuring the created test suite.
 
 In addition to this, there are:
 
-- [Test libraries](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#using-test-libraries) containing the lowest-level keywords.
-- [Resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#resource-files) with [variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variables) and higher-level [user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords).
-- [Variable files](https://robotframework.org/robotframework-manual/beta/syntax/variable_files/index.md#variable-files) to provide more flexible ways to create variables than resource files.
+- [Test libraries](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#using-test-libraries) containing the lowest-level keywords.
+- [Resource files](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#resource-files) with [variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variables) and higher-level [user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords).
+- [Variable files](https://robotframework.org/manual-test/beta/syntax/variable_files/index.md#variable-files) to provide more flexible ways to create variables than resource files.
 
 Test case files, test suite initialization files and resource files are all created using Robot Framework test data syntax. Test libraries and variable files are created using "real" programming languages, most often Python.
 
@@ -24,32 +24,32 @@ Test case files, test suite initialization files and resource files are all crea
 
 Robot Framework data is defined in different sections, often also called tables, listed below:
 
-| Section    | Used for                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Settings   | 1) Importing [test libraries](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#using-test-libraries), [resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#resource-files) and [variable files](https://robotframework.org/robotframework-manual/beta/syntax/variable_files/index.md#variable-files). 2) Defining metadata for [test suites](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#creating-test-suites) and [test cases](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#creating-test-cases). |
-| Variables  | Defining [variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variables) that can be used elsewhere in the test data.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Test Cases | [Creating test cases](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#creating-test-cases) from available keywords.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Tasks      | [Creating tasks](https://robotframework.org/robotframework-manual/beta/syntax/tasks/index.md#creating-tasks) using available keywords. Single file can only contain either tests or tasks.                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Keywords   | [Creating user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords) from existing lower-level keywords                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| Comments   | Additional comments or data. Ignored by Robot Framework.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Section    | Used for                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Settings   | 1) Importing [test libraries](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#using-test-libraries), [resource files](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#resource-files) and [variable files](https://robotframework.org/manual-test/beta/syntax/variable_files/index.md#variable-files). 2) Defining metadata for [test suites](https://robotframework.org/manual-test/beta/syntax/suites/index.md#creating-test-suites) and [test cases](https://robotframework.org/manual-test/beta/syntax/tests/index.md#creating-test-cases). |
+| Variables  | Defining [variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variables) that can be used elsewhere in the test data.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Test Cases | [Creating test cases](https://robotframework.org/manual-test/beta/syntax/tests/index.md#creating-test-cases) from available keywords.                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Tasks      | [Creating tasks](https://robotframework.org/manual-test/beta/syntax/tasks/index.md#creating-tasks) using available keywords. Single file can only contain either tests or tasks.                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Keywords   | [Creating user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords) from existing lower-level keywords                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Comments   | Additional comments or data. Ignored by Robot Framework.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 Different sections are recognized by their header row. The recommended header format is `*** Settings ***`, but the header is case-insensitive, surrounding spaces are optional, and the number of asterisk characters can vary as long as there is at least one asterisk in the beginning. For example, also `*settings` would be recognized as a section header.
 
 Robot Framework supports also singular headers like `*** Setting ***,` but that support was deprecated in Robot Framework 6.0. There is a visible deprecation warning starting from Robot Framework 7.0 and singular headers will eventually not be supported at all.
 
-The header row can contain also other data than the actual section header. The extra data must be separated from the section header using the data format dependent separator, typically two or more spaces. These extra headers are ignored at parsing time, but they can be used for documenting purposes. This is especially useful when creating test cases using the [data-driven style](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#data-driven-style).
+The header row can contain also other data than the actual section header. The extra data must be separated from the section header using the data format dependent separator, typically two or more spaces. These extra headers are ignored at parsing time, but they can be used for documenting purposes. This is especially useful when creating test cases using the [data-driven style](https://robotframework.org/manual-test/beta/syntax/tests/index.md#data-driven-style).
 
 Possible data before the first section is ignored.
 
 > **Note**
 >
-> Section headers can be [localized](#localized). See the [Translations](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#translations) appendix for supported translations.
+> Section headers can be [localized](#localized). See the [Translations](https://robotframework.org/manual-test/beta/appendix/translations/index.md#translations) appendix for supported translations.
 
 ## Supported file formats
 
 The most common approach to create Robot Framework data is using the [space separated data format](#space-separated-data-format) where pieces of the data, such as keywords and their arguments, are separated from each others with two or more spaces. An alternative is using the [pipe separated data format](#pipe-separated-data-format) where the separator is the pipe character surrounded with spaces (`|`).
 
-Suite files typically use the `.robot` extension, but what files are parsed [can be configured](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#selecting-files-to-parse). [Resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#resource-files) can use the `.robot` extension as well, but using the dedicated `.resource` extension is recommended and may be mandated in the future. Files containing non-ASCII characters must be saved using the UTF-8 encoding.
+Suite files typically use the `.robot` extension, but what files are parsed [can be configured](https://robotframework.org/manual-test/beta/execution/configuration/index.md#selecting-files-to-parse). [Resource files](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#resource-files) can use the `.robot` extension as well, but using the dedicated `.resource` extension is recommended and may be mandated in the future. Files containing non-ASCII characters must be saved using the UTF-8 encoding.
 
 Robot Framework supports also [reStructuredText](https://en.wikipedia.org/wiki/ReStructuredText) files so that normal Robot Framework data is [embedded into code blocks](#restructuredtext-data-format). Only files with the `.robot.rst` extension are parsed by default. If you would rather use just `.rst` or `.rest` extension, that needs to be configured separately.
 
@@ -88,7 +88,7 @@ My Keyword
     Directory Should Exist    ${path}
 ```
 
-Because tabs and consecutive spaces are considered separators, they must be escaped if they are needed in keyword arguments or elsewhere in the actual data. It is possible to use special escape syntax like `\t` for tab and `\xA0` for no-break space as well as [built-in variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#built-in-variables) `${SPACE}` and `${EMPTY}`. See the [Escaping](#escaping) section for details.
+Because tabs and consecutive spaces are considered separators, they must be escaped if they are needed in keyword arguments or elsewhere in the actual data. It is possible to use special escape syntax like `\t` for tab and `\xA0` for no-break space as well as [built-in variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#built-in-variables) `${SPACE}` and `${EMPTY}`. See the [Escaping](#escaping) section for details.
 
 > **Tip**
 >
@@ -187,7 +187,7 @@ containing Robot Framework data are ignored as well.
        print('Hello, world!')
 ```
 
-Robot Framework supports reStructuredText files using `.robot.rst`, `.rst` and `.rest` extensions. To avoid parsing unrelated reStructuredText files, only files with the `.robot.rst` extension are parsed by default when executing a directory. Parsing files with other extensions [can be enabled](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#selecting-files-to-parse) by using either `--parseinclude` or `--extension` option.
+Robot Framework supports reStructuredText files using `.robot.rst`, `.rst` and `.rest` extensions. To avoid parsing unrelated reStructuredText files, only files with the `.robot.rst` extension are parsed by default when executing a directory. Parsing files with other extensions [can be enabled](https://robotframework.org/manual-test/beta/execution/configuration/index.md#selecting-files-to-parse) by using either `--parseinclude` or `--extension` option.
 
 When Robot Framework parses reStructuredText files, errors below level `SEVERE` are ignored to avoid noise about possible non-standard directives and other such markup. This may hide also real errors, but they can be seen when processing files using reStructuredText tooling normally.
 
@@ -236,7 +236,7 @@ def example():
 ```
 ````
 
-Robot Framework supports Markdown files using `.robot.md`, `.md` and `.markdown` extensions. To avoid parsing unrelated Markdown files, only files with the `.robot.md` extension are parsed by default when executing a directory. Parsing files with the `.md` or `.markdown` extension [can be enabled](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#selecting-files-to-parse) by using either `--parseinclude` or `--extension` option.
+Robot Framework supports Markdown files using `.robot.md`, `.md` and `.markdown` extensions. To avoid parsing unrelated Markdown files, only files with the `.robot.md` extension are parsed by default when executing a directory. Parsing files with the `.md` or `.markdown` extension [can be enabled](https://robotframework.org/manual-test/beta/execution/configuration/index.md#selecting-files-to-parse) by using either `--parseinclude` or `--extension` option.
 
 #### Living documentation
 
@@ -352,7 +352,7 @@ As the above example demonstrates, the created suite can be executed using the [
 
 #### Executing JSON files
 
-When executing tests or tasks using the `robot` command, JSON files with the custom `.rbt` extension are parsed automatically. This includes running individual JSON files like `robot tests.rbt` and running directories containing `.rbt` files. If you would rather use the standard `.json` extension, you need to [configure which files are parsed](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#selecting-files-to-parse).
+When executing tests or tasks using the `robot` command, JSON files with the custom `.rbt` extension are parsed automatically. This includes running individual JSON files like `robot tests.rbt` and running directories containing `.rbt` files. If you would rather use the standard `.json` extension, you need to [configure which files are parsed](https://robotframework.org/manual-test/beta/execution/configuration/index.md#selecting-files-to-parse).
 
 #### Adjusting suite source
 
@@ -392,22 +392,22 @@ When Robot Framework ignores some data, this data is not available in any result
 
 ### Escaping
 
-The escape character in Robot Framework test data is the backslash (`\`) and additionally [built-in variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#built-in-variables) `${EMPTY}` and `${SPACE}` can often be used for escaping. Different escaping mechanisms are discussed in the sections below.
+The escape character in Robot Framework test data is the backslash (`\`) and additionally [built-in variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#built-in-variables) `${EMPTY}` and `${SPACE}` can often be used for escaping. Different escaping mechanisms are discussed in the sections below.
 
 #### Escaping special characters
 
 The backslash character can be used to escape special characters so that their literal values are used.
 
-| Character | Meaning                                                                                                                                                     | Examples               |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| `\$`      | Dollar sign, never starts a [scalar variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#scalar-variable).             | `\${notvar}`           |
-| `\@`      | At sign, never starts a [list variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#list-variable).                     | `\@{notvar}`           |
-| `\&`      | Ampersand, never starts a [dictionary variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#dictionary-variable).       | `\&{notvar}`           |
-| `\%`      | Percent sign, never starts an [environment variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#environment-variable). | `\%{notvar}`           |
-| `\#`      | Hash sign, never starts a [comment](#comment).                                                                                                              | `\# not comment`       |
-| `\=`      | Equal sign, never part of [named argument syntax](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#named-argument-syntax).       | `not\=named`           |
-| `\|`      | Pipe character, not a separator in the [pipe separated format](#pipe-separated-format).                                                                     | `ls -1 *.txt \| wc -l` |
-| `\\`      | Backslash character, never escapes anything.                                                                                                                | `c:\\temp, \\${var}`   |
+| Character | Meaning                                                                                                                                           | Examples               |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `\$`      | Dollar sign, never starts a [scalar variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#scalar-variable).             | `\${notvar}`           |
+| `\@`      | At sign, never starts a [list variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#list-variable).                     | `\@{notvar}`           |
+| `\&`      | Ampersand, never starts a [dictionary variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#dictionary-variable).       | `\&{notvar}`           |
+| `\%`      | Percent sign, never starts an [environment variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#environment-variable). | `\%{notvar}`           |
+| `\#`      | Hash sign, never starts a [comment](#comment).                                                                                                    | `\# not comment`       |
+| `\=`      | Equal sign, never part of [named argument syntax](https://robotframework.org/manual-test/beta/syntax/tests/index.md#named-argument-syntax).       | `not\=named`           |
+| `\|`      | Pipe character, not a separator in the [pipe separated format](#pipe-separated-format).                                                           | `ls -1 *.txt \| wc -l` |
+| `\\`      | Backslash character, never escapes anything.                                                                                                      | `c:\\temp, \\${var}`   |
 
 #### Forming escape sequences
 
@@ -432,11 +432,11 @@ The backslash character also allows creating special escape sequences that are r
 
 > **Note**
 >
-> [Built-in variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#built-in-variable) `${\n}` can be used if operating system dependent line terminator is needed (`\r\n` on Windows and `\n` elsewhere).
+> [Built-in variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#built-in-variable) `${\n}` can be used if operating system dependent line terminator is needed (`\r\n` on Windows and `\n` elsewhere).
 
 #### Handling empty values
 
-When using the [space separated format](#space-separated-format), the number of spaces used as a separator can vary and thus empty values cannot be recognized unless they are escaped. Empty cells can be escaped either with the backslash character or with [built-in variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#built-in-variable) `${EMPTY}`. The latter is typically recommended as it is easier to understand.
+When using the [space separated format](#space-separated-format), the number of spaces used as a separator can vary and thus empty values cannot be recognized unless they are escaped. Empty cells can be escaped either with the backslash character or with [built-in variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#built-in-variable) `${EMPTY}`. The latter is typically recommended as it is easier to understand.
 
 ```robotframework
 *** Test Cases ***
@@ -467,22 +467,22 @@ Spaces, especially consecutive spaces, as part of arguments for keywords or need
 - Two or more consecutive spaces is considered a separator when using the [space separated format](#space-separated-format).
 - Leading and trailing spaces are ignored when using the [pipe separated format](#pipe-separated-format).
 
-In these cases spaces need to be escaped. Similarly as when escaping empty values, it is possible to do that either by using the backslash character or by using the [built-in variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#built-in-variable) `${SPACE}`.
+In these cases spaces need to be escaped. Similarly as when escaping empty values, it is possible to do that either by using the backslash character or by using the [built-in variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#built-in-variable) `${SPACE}`.
 
-| Escaping with backslash  | Escaping with `${SPACE}`        | Notes                                                                                                                                       |
-| ------------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `\ leading space`        | `${SPACE}leading space`         |                                                                                                                                             |
-| `trailing space \`       | `trailing space${SPACE}`        | Backslash must be after the space.                                                                                                          |
-| `\ \`                    | `${SPACE}`                      | Backslash needed on both sides.                                                                                                             |
-| `consecutive \ \ spaces` | `consecutive${SPACE * 3}spaces` | Using [extended variable syntax](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#extended-variable-syntax). |
+| Escaping with backslash  | Escaping with `${SPACE}`        | Notes                                                                                                                             |
+| ------------------------ | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `\ leading space`        | `${SPACE}leading space`         |                                                                                                                                   |
+| `trailing space \`       | `trailing space${SPACE}`        | Backslash must be after the space.                                                                                                |
+| `\ \`                    | `${SPACE}`                      | Backslash needed on both sides.                                                                                                   |
+| `consecutive \ \ spaces` | `consecutive${SPACE * 3}spaces` | Using [extended variable syntax](https://robotframework.org/manual-test/beta/syntax/variables/index.md#extended-variable-syntax). |
 
-As the above examples show, using the `${SPACE}` variable often makes the test data easier to understand. It is especially handy in combination with the [extended variable syntax](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#extended-variable-syntax) when more than one space is needed.
+As the above examples show, using the `${SPACE}` variable often makes the test data easier to understand. It is especially handy in combination with the [extended variable syntax](https://robotframework.org/manual-test/beta/syntax/variables/index.md#extended-variable-syntax) when more than one space is needed.
 
 #### Generating test data
 
 Robot Framework parses generated test data in the same way as handwritten test data. When a tool generates a suite or resource file from an API specification, a configuration file, or the output of another tool, a newline in a value can start a new row, and a separator can split the value across cells. A `#` starts a comment when it is the first character of a cell.
 
-Where Robot Framework resolves variable references, it also evaluates [inline Python expressions](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#inline-python-evaluation) written as `${{...}}`. This applies, for example, to values in the Variables section and to keyword arguments in tests and user keywords.
+Where Robot Framework resolves variable references, it also evaluates [inline Python expressions](https://robotframework.org/manual-test/beta/syntax/variables/index.md#inline-python-evaluation) written as `${{...}}`. This applies, for example, to values in the Variables section and to keyword arguments in tests and user keywords.
 
 > **Warning**
 >
@@ -494,9 +494,9 @@ The `robot.utils.escape` function adds a backslash before variable prefixes such
 
 If there is more data than readily fits a row, it is possible to split it and start continuing rows with ellipsis (`...`). Ellipses can be indented to match the indentation of the starting row and they must always be followed by the normal test data separator.
 
-In most places split lines have exact same semantics as lines that are not split. Exceptions to this rule are [suite](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-documentation), [test](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#test-case-documentation) and [keyword](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#user-keyword-documentation) documentation as well [suite metadata](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#free-suite-metadata). With them split values are automatically [joined together with the newline character](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#newlines) to ease creating multiline values.
+In most places split lines have exact same semantics as lines that are not split. Exceptions to this rule are [suite](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-documentation), [test](https://robotframework.org/manual-test/beta/syntax/tests/index.md#test-case-documentation) and [keyword](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#user-keyword-documentation) documentation as well [suite metadata](https://robotframework.org/manual-test/beta/syntax/suites/index.md#free-suite-metadata). With them split values are automatically [joined together with the newline character](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#newlines) to ease creating multiline values.
 
-The `...` syntax allows also splitting variables in the [Variable section](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variable-section). When long scalar variables (e.g. `${STRING}`) are split to multiple rows, the final value is got by concatenating the rows together. The separator is a space by default, but that can be changed by starting the value with `SEPARATOR=<sep>`.
+The `...` syntax allows also splitting variables in the [Variable section](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variable-section). When long scalar variables (e.g. `${STRING}`) are split to multiple rows, the final value is got by concatenating the rows together. The separator is a space by default, but that can be changed by starting the value with `SEPARATOR=<sep>`.
 
 Splitting lines is illustrated in the following two examples containing exactly same data without and with splitting.
 
@@ -553,7 +553,7 @@ Example
 
 ## Localization
 
-Robot Framework localization efforts were started in Robot Framework 6.0 that allowed translation of [section headers](#test-data-sections), [settings](https://robotframework.org/robotframework-manual/beta/appendix/settings/index.md#available-settings), [Given/When/Then prefixes](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#behavior-driven-style) used in Behavior Driven Development (BDD), and [true and false strings](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#supported-conversions) used in automatic Boolean argument conversion. The plan is to extend localization support in the future, for example, to log and report and possibly also to control structures.
+Robot Framework localization efforts were started in Robot Framework 6.0 that allowed translation of [section headers](#test-data-sections), [settings](https://robotframework.org/manual-test/beta/appendix/settings/index.md#available-settings), [Given/When/Then prefixes](https://robotframework.org/manual-test/beta/syntax/tests/index.md#behavior-driven-style) used in Behavior Driven Development (BDD), and [true and false strings](https://robotframework.org/manual-test/beta/extend/libraries/index.md#supported-conversions) used in automatic Boolean argument conversion. The plan is to extend localization support in the future, for example, to log and report and possibly also to control structures.
 
 This section explains how to [activate languages](#enabling-languages), what [built-in languages](#built-in-languages) are supported, how to create [custom language files](#custom-language-files) and how new translations can be [contributed](#contributing-translations).
 
@@ -568,7 +568,7 @@ robot --language Finnish testit.robot
 robot --language pt --language ptbr testes.robot
 ```
 
-The same `--language` option is also used when activating [custom language files](#custom-language-files). With them the value can be either a path to the file or, if the file is in the [module search path](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#module-search-path), the module name:
+The same `--language` option is also used when activating [custom language files](#custom-language-files). With them the value can be either a path to the file or, if the file is in the [module search path](https://robotframework.org/manual-test/beta/execution/configuration/index.md#module-search-path), the module name:
 
 ```text
 robot --language Custom.py tests.robot
@@ -596,31 +596,31 @@ Due to technical limitations, the per-file language configuration affects also p
 
 The following languages are supported out-of-the-box. Click the language name to see the actual translations:
 
-- [Arabic (ar)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#arabic-ar)
-- [Bulgarian (bg)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#bulgarian-bg)
-- [Bosnian (bs)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#bosnian-bs)
-- [Czech (cs)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#czech-cs)
-- [German (de)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#german-de)
-- [Spanish (es)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#spanish-es)
-- [Finnish (fi)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#finnish-fi)
-- [French (fr)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#french-fr)
-- [Hindi (hi)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#hindi-hi)
-- [Italian (it)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#italian-it)
-- [Japanese (ja)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#japanese-ja)
-- [Korean (ko)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#korean-ko)
-- [Dutch (nl)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#dutch-nl)
-- [Polish (pl)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#polish-pl)
-- [Portuguese (pt)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#portuguese-pt)
-- [Brazilian Portuguese (pt-BR)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#brazilian-portuguese-pt-br)
-- [Romanian (ro)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#romanian-ro)
-- [Russian (ru)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#russian-ru)
-- [Swedish (sv)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#swedish-sv)
-- [Thai (th)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#thai-th)
-- [Turkish (tr)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#turkish-tr)
-- [Ukrainian (uk)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#ukrainian-uk)
-- [Vietnamese (vi)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#vietnamese-vi)
-- [Chinese Simplified (zh-CN)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#chinese-simplified-zh-cn)
-- [Chinese Traditional (zh-TW)](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#chinese-traditional-zh-tw)
+- [Arabic (ar)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#arabic-ar)
+- [Bulgarian (bg)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#bulgarian-bg)
+- [Bosnian (bs)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#bosnian-bs)
+- [Czech (cs)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#czech-cs)
+- [German (de)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#german-de)
+- [Spanish (es)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#spanish-es)
+- [Finnish (fi)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#finnish-fi)
+- [French (fr)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#french-fr)
+- [Hindi (hi)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#hindi-hi)
+- [Italian (it)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#italian-it)
+- [Japanese (ja)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#japanese-ja)
+- [Korean (ko)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#korean-ko)
+- [Dutch (nl)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#dutch-nl)
+- [Polish (pl)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#polish-pl)
+- [Portuguese (pt)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#portuguese-pt)
+- [Brazilian Portuguese (pt-BR)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#brazilian-portuguese-pt-br)
+- [Romanian (ro)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#romanian-ro)
+- [Russian (ru)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#russian-ru)
+- [Swedish (sv)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#swedish-sv)
+- [Thai (th)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#thai-th)
+- [Turkish (tr)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#turkish-tr)
+- [Ukrainian (uk)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#ukrainian-uk)
+- [Vietnamese (vi)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#vietnamese-vi)
+- [Chinese Simplified (zh-CN)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#chinese-simplified-zh-cn)
+- [Chinese Traditional (zh-TW)](https://robotframework.org/manual-test/beta/appendix/translations/index.md#chinese-traditional-zh-tw)
 
 All these translations have been provided by the awesome Robot Framework community. If a language you are interested in is not included, you can consider [contributing](#contributing-translations) it!
 
@@ -651,8 +651,8 @@ If you want to add translation for a new language or enhance existing, head to [
 Robot Framework syntax creates a simple programming language, and similarly as with other languages, it is important to think about the coding style. Robot Framework syntax is pretty flexible on purpose, but there are some generally recommended conventions:
 
 - Four space indentation.
-- Four space separation between keywords and arguments, settings and their values, etc... In some cases it makes sense to use more than four spaces. For example when aligning values in the Settings or Variables section or in [data-driven style](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#data-driven-style).
-- Global [variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variables) using capital letters like `${EXAMPLE}` and local variables using lower-case letters like `${example}`.
+- Four space separation between keywords and arguments, settings and their values, etc... In some cases it makes sense to use more than four spaces. For example when aligning values in the Settings or Variables section or in [data-driven style](https://robotframework.org/manual-test/beta/syntax/tests/index.md#data-driven-style).
+- Global [variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variables) using capital letters like `${EXAMPLE}` and local variables using lower-case letters like `${example}`.
 - Consistency within a single file and preferably within the whole project.
 
 One case where there currently is no strong convention is keyword capitalization. Robot Framework itself typically uses title case like `Example Keyword` in documentation and elsewhere, and this style is often used in Robot Framework data as well. It does not work too well with longer, sentence-like keywords such as `Log into system as an admin`, though.

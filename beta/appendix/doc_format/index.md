@@ -2,9 +2,9 @@
 
 Robot Framework supports various documentation formats in different contexts:
 
-- [Suite](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-documentation) and [test](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#test-case-documentation) documentations use Robot Frameworks own custom format.
-- Library and keyword documentation processed by [Libdoc](https://robotframework.org/robotframework-manual/beta/extend/libdoc/index.md#libdoc) can be written using Robot Framework format, Markdown, reStructuredText, HTML and plain text.
-- [Error messages](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#error-messages) support plain text and HTML.
+- [Suite](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-documentation) and [test](https://robotframework.org/manual-test/beta/syntax/tests/index.md#test-case-documentation) documentations use Robot Frameworks own custom format.
+- Library and keyword documentation processed by [Libdoc](https://robotframework.org/manual-test/beta/extend/libdoc/index.md#libdoc) can be written using Robot Framework format, Markdown, reStructuredText, HTML and plain text.
+- [Error messages](https://robotframework.org/manual-test/beta/extend/libraries/index.md#error-messages) support plain text and HTML.
 
 The two main documentation formats are [Robot Framework's custom format](#robot-framework-format) and [Markdown](#markdown-format), and they are documented thoroughly in this section. Before that, this section explains how to handle whitespace in Robot Framework data when writing documentation.
 
@@ -14,7 +14,7 @@ This section explains how newlines and spaces are handled in Robot Framework dat
 
 ### Newlines
 
-When documenting and adding metadata to suites, tests and keywords, newlines can be created by using the `\n` [escape sequence](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#escape-sequence):
+When documenting and adding metadata to suites, tests and keywords, newlines can be created by using the `\n` [escape sequence](https://robotframework.org/manual-test/beta/syntax/data/index.md#escape-sequence):
 
 ```robotframework
 *** Settings ***
@@ -26,7 +26,7 @@ Metadata         Example list    - first item\n- second item\n- third
 >
 > As explained in the [Paragraphs](#paragraphs) section below, the single newline in `Second paragraph, this time\nwith multiple lines.` does not actually affect how that paragraph is rendered. Newlines are needed when creating lists or other such constructs, though.
 
-Adding newlines manually to a long documentation takes some effort and extra characters also make the documentation harder to read. This can be avoided, though, as newlines are inserted automatically between [continued documentation and metadata lines](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#dividing-data-to-several-rows). In practice this means that the above example could be written also as follows:
+Adding newlines manually to a long documentation takes some effort and extra characters also make the documentation harder to read. This can be avoided, though, as newlines are inserted automatically between [continued documentation and metadata lines](https://robotframework.org/manual-test/beta/syntax/data/index.md#dividing-data-to-several-rows). In practice this means that the above example could be written also as follows:
 
 ```robotframework
 *** Settings ***
@@ -42,7 +42,7 @@ Metadata
 ...    - third
 ```
 
-No automatic newline is added if a line already ends with a literal newline or if it ends with an [escaping backslash](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#escaping):
+No automatic newline is added if a line already ends with a literal newline or if it ends with an [escaping backslash](https://robotframework.org/manual-test/beta/syntax/data/index.md#escaping):
 
 ```robotframework
 *** Test Cases ***
@@ -266,7 +266,7 @@ More text...
 
 [Markdown](https://en.wikipedia.org/wiki/Markdown) is a lightweight plain text markup syntax that is very widely used for documentation, README files, and technical content across the software development industry.
 
-Starting from Robot Framework 7.5, Markdown is supported by [Libdoc](https://robotframework.org/robotframework-manual/beta/extend/libdoc/index.md#libdoc) and can be used for documenting libraries and user keywords. The plan is to add support for using Markdown in suite and test documentation in the future as well.
+Starting from Robot Framework 7.5, Markdown is supported by [Libdoc](https://robotframework.org/manual-test/beta/extend/libdoc/index.md#libdoc) and can be used for documenting libraries and user keywords. The plan is to add support for using Markdown in suite and test documentation in the future as well.
 
 ### Markdown flavors
 
@@ -349,7 +349,7 @@ Example:
 [Robot Framework Foundation]: https://robotframework.org/foundation "Join us!"
 ```
 
-Depending on the context, there may also be automatic reference targets available. For example, [Libdoc](https://robotframework.org/robotframework-manual/beta/extend/libdoc/index.md#libdoc) makes keywords, section headers and argument types available as link targets automatically.
+Depending on the context, there may also be automatic reference targets available. For example, [Libdoc](https://robotframework.org/manual-test/beta/extend/libdoc/index.md#libdoc) makes keywords, section headers and argument types available as link targets automatically.
 
 #### Autolinks
 
@@ -515,7 +515,7 @@ The end.
 
 ### Table of contents
 
-Table of contents can be inserted by using a `%TOC%` marker. It is generated automatically based on the used [section headers](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#test-data-sections) so that the two highest level headers are included.
+Table of contents can be inserted by using a `%TOC%` marker. It is generated automatically based on the used [section headers](https://robotframework.org/manual-test/beta/syntax/data/index.md#test-data-sections) so that the two highest level headers are included.
 
 Example:
 
@@ -545,7 +545,7 @@ This section is included in TOC.
 
 > **Note**
 >
-> [Libdoc](https://robotframework.org/robotframework-manual/beta/extend/libdoc/index.md#libdoc) supports the same `%TOC%` marker also when [creating table of contents](https://robotframework.org/robotframework-manual/beta/extend/libdoc/index.md#creating-table-of-contents) with the Robot Framework custom format.
+> [Libdoc](https://robotframework.org/manual-test/beta/extend/libdoc/index.md#libdoc) supports the same `%TOC%` marker also when [creating table of contents](https://robotframework.org/manual-test/beta/extend/libdoc/index.md#creating-table-of-contents) with the Robot Framework custom format.
 
 ### Code blocks
 

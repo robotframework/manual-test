@@ -1,6 +1,6 @@
 # Using test libraries
 
-Test libraries contain those lowest-level keywords, often called *library keywords*, which actually interact with the system under test. All test cases always use keywords from some library, often through higher-level [user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords). This section explains how to take test libraries into use and how to use the keywords they provide. [Creating test libraries](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#creating-test-libraries) is described in a separate section.
+Test libraries contain those lowest-level keywords, often called *library keywords*, which actually interact with the system under test. All test cases always use keywords from some library, often through higher-level [user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords). This section explains how to take test libraries into use and how to use the keywords they provide. [Creating test libraries](https://robotframework.org/manual-test/beta/extend/libraries/index.md#creating-test-libraries) is described in a separate section.
 
 ## Importing libraries
 
@@ -10,7 +10,7 @@ Test libraries are typically imported using the `Library` setting, but it is als
 
 Libraries are normally imported in the Settings section using the `Library` setting with the library name or path as its value. Unlike most of the other data, the library name or path is both case- and space-sensitive. If a library is in a package, the full name including the package name must be used.
 
-In those cases where the library needs arguments, they are listed in the columns after the library name. It is possible to use default values, variable number of arguments, and named arguments in test library imports similarly as with [arguments to keywords](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#using-arguments). Both the library name and arguments can be set using variables.
+In those cases where the library needs arguments, they are listed in the columns after the library name. It is possible to use default values, variable number of arguments, and named arguments in test library imports similarly as with [arguments to keywords](https://robotframework.org/manual-test/beta/syntax/tests/index.md#using-arguments). Both the library name and arguments can be set using variables.
 
 ```robotframework
 *** Settings ***
@@ -21,7 +21,7 @@ Library    LibraryAcceptingArguments    arg1    arg2
 Library    ${LIBRARY}
 ```
 
-It is possible to import test libraries in [suite files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-files), [resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#resource-files) and [suite initialization files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-initialization-files). In all these cases, all the keywords in the imported library are available in that file. With resource files, those keywords are also available in other files using them.
+It is possible to import test libraries in [suite files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-files), [resource files](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#resource-files) and [suite initialization files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-initialization-files). In all these cases, all the keywords in the imported library are available in that file. With resource files, those keywords are also available in other files using them.
 
 ### Using `Import Library` keyword
 
@@ -41,7 +41,7 @@ Libraries to import can be specified either by using the library name or the pat
 
 ### Using library name
 
-The most common way to specify a test library to import is using its name. In these cases Robot Framework tries to find the class or module implementing the library from the [module search path](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#module-search-path). Libraries that are installed somehow ought to be in the module search path automatically, but with other libraries the search path may need to be configured separately.
+The most common way to specify a test library to import is using its name. In these cases Robot Framework tries to find the class or module implementing the library from the [module search path](https://robotframework.org/manual-test/beta/execution/configuration/index.md#module-search-path). Libraries that are installed somehow ought to be in the module search path automatically, but with other libraries the search path may need to be configured separately.
 
 ```robotframework
 *** Settings ***
@@ -50,11 +50,11 @@ Library    CustomLibrary    possible    arguments
 Library    librarymodule.LibraryClass
 ```
 
-The biggest benefit of this approach is that when the module search path has been configured, often using a custom [start-up script](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md#start-up-script), normal users do not need to think where libraries actually are installed. The drawback is that getting your own, possible very simple, libraries into the search path may require some additional configuration.
+The biggest benefit of this approach is that when the module search path has been configured, often using a custom [start-up script](https://robotframework.org/manual-test/beta/execution/basics/index.md#start-up-script), normal users do not need to think where libraries actually are installed. The drawback is that getting your own, possible very simple, libraries into the search path may require some additional configuration.
 
 ### Using physical path to library
 
-Another mechanism for specifying the library to import is using a path to it in the file system. This path is considered relative to the directory where current test data file is situated similarly as paths to [resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#taking-resource-files-into-use) and [variable files](https://robotframework.org/robotframework-manual/beta/syntax/variable_files/index.md#taking-variable-files-into-use). The main benefit of this approach is that there is no need to configure the module search path.
+Another mechanism for specifying the library to import is using a path to it in the file system. This path is considered relative to the directory where current test data file is situated similarly as paths to [resource files](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#taking-resource-files-into-use) and [variable files](https://robotframework.org/manual-test/beta/syntax/variable_files/index.md#taking-variable-files-into-use). The main benefit of this approach is that there is no need to configure the module search path.
 
 If the library is a file, the path to it must contain extension, i.e. `.py`. If a library is implemented as a directory, the path to it must have a trailing forward slash (`/`) if the path is relative. With absolute paths the trailing slash is optional. Following examples demonstrate these different usages.
 
@@ -67,7 +67,7 @@ Library    ${RESOURCES}/Example.py
 
 ## Setting custom name to library
 
-The library name is shown in test logs before keyword names, and if multiple keywords have the same name, they must be used so that the [keyword name is prefixed with the library name](https://robotframework.org/robotframework-manual/beta/syntax/advanced/index.md#handling-keywords-with-same-names). The library name is got normally from the module or class name implementing it, but there are some situations where changing it is desirable:
+The library name is shown in test logs before keyword names, and if multiple keywords have the same name, they must be used so that the [keyword name is prefixed with the library name](https://robotframework.org/manual-test/beta/syntax/advanced/index.md#handling-keywords-with-same-names). The library name is got normally from the module or class name implementing it, but there are some situations where changing it is desirable:
 
 - There is a need to import the same library several times with different arguments. This is not possible otherwise.
 - The library name is inconveniently long.
@@ -125,12 +125,12 @@ The available normal standard libraries are listed below with links to their doc
 
 In addition to the normal standard libraries listed above, there is also `Remote` library that is totally different than the other standard libraries. It does not have any keywords of its own but it works as a proxy between Robot Framework and actual test library implementations. These libraries can be running on other machines than the core framework and can even be implemented using languages not supported by Robot Framework natively.
 
-See separate [Remote library interface](https://robotframework.org/robotframework-manual/beta/extend/remote/index.md#remote-library-interface) section for more information about this concept.
+See separate [Remote library interface](https://robotframework.org/manual-test/beta/extend/remote/index.md#remote-library-interface) section for more information about this concept.
 
 ## Using external libraries
 
 Any test library that is not one of the standard libraries is, by definition, *an external library*. The Robot Framework open source community has implemented several generic libraries, such as [SeleniumLibrary](https://github.com/robotframework/SeleniumLibrary) and [SwingLibrary](https://github.com/robotframework/SwingLibrary), which are not packaged with the core framework. A list of publicly available libraries can be found from <https://robotframework.org>.
 
-Generic and custom libraries can obviously also be implemented by teams using Robot Framework. See [Creating test libraries](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#creating-test-libraries) section for more information about that topic.
+Generic and custom libraries can obviously also be implemented by teams using Robot Framework. See [Creating test libraries](https://robotframework.org/manual-test/beta/extend/libraries/index.md#creating-test-libraries) section for more information about that topic.
 
 Different external libraries can have a totally different mechanism for installing them and taking them into use. Sometimes they may also require some other dependencies to be installed separately. All libraries should have clear installation and usage documentation and they should preferably automate the installation process.

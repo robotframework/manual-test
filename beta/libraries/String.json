@@ -3,11 +3,11 @@
   "name": "String",
   "doc": "A library for string manipulation and verification.\n\n`String` is Robot Framework's standard library for manipulating\nstrings (e.g. [Replace String Using Regexp], [Split To Lines]) and\nverifying their contents (e.g. [Should Be String]).\n\nIn addition to strings, most of the keywords work also with bytes.\nBytes support was heavily enhanced in Robot Framework 7.4.\n\nFollowing keywords from the [BuiltIn] library can also be used with strings\nand bytes:\n\n- `Get Length`\n- `Length Should Be`\n- `Should (Not) Be Empty`\n- `Should (Not) Be Equal (As Strings/Integers/Numbers)`\n- `Should (Not) Match (Regexp)`\n- `Should (Not) Contain`\n- `Should (Not) Start With`\n- `Should (Not) End With`\n- `Convert To String`\n- `Convert To Bytes`\n\n[BuiltIn]: https://robotframework.org/robotframework/latest/libraries/BuiltIn.html",
   "version": "7.5.2.dev1",
-  "generated": "2026-12-14T13:18:44+00:00",
+  "generated": "2026-12-14T13:38:24+00:00",
   "type": "LIBRARY",
   "scope": "GLOBAL",
   "docFormat": "MARKDOWN",
-  "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+  "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
   "lineno": 46,
   "tags": [],
   "inits": [],
@@ -73,7 +73,7 @@
       "returnDoc": "The input converted to lower case.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 73
     },
     {
@@ -204,7 +204,7 @@
       "returnDoc": "The input converted to title case.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 131
     },
     {
@@ -268,7 +268,7 @@
       "returnDoc": "The input converted to upper case.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 102
     },
     {
@@ -332,7 +332,7 @@
       "returnDoc": "The input bytes decoded to string,",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 262
     },
     {
@@ -396,7 +396,7 @@
       "returnDoc": "The input string encoded to bytes.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 222
     },
     {
@@ -490,7 +490,7 @@
       "returnDoc": "The part of the string before the first `marker`.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1047
     },
     {
@@ -584,7 +584,7 @@
       "returnDoc": "The part of the string after the last `marker`.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1072
     },
     {
@@ -687,7 +687,7 @@
       "returnDoc": "The formatted string or bytes.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 302
     },
     {
@@ -751,7 +751,7 @@
       "returnDoc": "The generated random string.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1097
     },
     {
@@ -830,7 +830,7 @@
       "returnDoc": "The specified line without the newline character.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 441
     },
     {
@@ -879,7 +879,7 @@
       "returnDoc": "The number of lines.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 383
     },
     {
@@ -1018,7 +1018,7 @@
       "returnDoc": "Matching lines joined with newlines.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 468
     },
     {
@@ -1157,7 +1157,7 @@
       "returnDoc": "Matching lines joined with newlines.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 523
     },
     {
@@ -1296,7 +1296,7 @@
       "returnDoc": "Matching lines joined with newlines.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 588
     },
     {
@@ -1526,7 +1526,7 @@
       "returnDoc": "A list of matches, group contents, or tuples of group contents.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 666
     },
     {
@@ -1680,7 +1680,7 @@
       "returnDoc": "The requested substring.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1168
     },
     {
@@ -1774,7 +1774,7 @@
       "returnDoc": "The modified string or bytes.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 859
     },
     {
@@ -1898,7 +1898,7 @@
       "returnDoc": "The modified string or bytes.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 902
     },
     {
@@ -2037,7 +2037,7 @@
       "returnDoc": "The modified string or bytes.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 749
     },
     {
@@ -2206,7 +2206,7 @@
       "returnDoc": "The modified string or bytes.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 798
     },
     {
@@ -2264,7 +2264,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1290
     },
     {
@@ -2337,7 +2337,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1302
     },
     {
@@ -2395,7 +2395,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1258
     },
     {
@@ -2535,7 +2535,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1332
     },
     {
@@ -2593,7 +2593,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1278
     },
     {
@@ -2666,7 +2666,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1317
     },
     {
@@ -2724,7 +2724,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1268
     },
     {
@@ -2856,7 +2856,7 @@
       "returnDoc": "A list of split parts.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 939
     },
     {
@@ -2988,7 +2988,7 @@
       "returnDoc": "A list of split parts.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 985
     },
     {
@@ -3068,7 +3068,7 @@
       "returnDoc": "A list of single-character strings or bytes.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1021
     },
     {
@@ -3238,7 +3238,7 @@
       "returnDoc": "A list of lines.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 396
     },
     {
@@ -3383,7 +3383,7 @@
       "returnDoc": "The stripped string or bytes.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/String.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/String.py",
       "lineno": 1206
     }
   ],

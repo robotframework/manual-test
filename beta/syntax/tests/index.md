@@ -1,18 +1,18 @@
 # Creating test cases
 
-This section describes the overall test case syntax. Organizing test cases into [test suites](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#creating-test-suites) using [suite files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-files) and [suite directories](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-directories) is discussed in the next section.
+This section describes the overall test case syntax. Organizing test cases into [test suites](https://robotframework.org/manual-test/beta/syntax/suites/index.md#creating-test-suites) using [suite files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-files) and [suite directories](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-directories) is discussed in the next section.
 
-When using Robot Framework for other automation purposes than test automation, it is recommended to create *tasks* instead of tests. The task syntax is for most parts identical to the test syntax, and the differences are explained in the [Creating tasks](https://robotframework.org/robotframework-manual/beta/syntax/tasks/index.md#creating-tasks) section.
+When using Robot Framework for other automation purposes than test automation, it is recommended to create *tasks* instead of tests. The task syntax is for most parts identical to the test syntax, and the differences are explained in the [Creating tasks](https://robotframework.org/manual-test/beta/syntax/tasks/index.md#creating-tasks) section.
 
 ## Test case syntax
 
 ### Basic syntax
 
-Test cases are constructed in test case sections from the available keywords. Keywords can be imported from [test libraries](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#using-test-libraries) or [resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#resource-files), or created in the [keyword section](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords) of the test case file itself.
+Test cases are constructed in test case sections from the available keywords. Keywords can be imported from [test libraries](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#using-test-libraries) or [resource files](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#resource-files), or created in the [keyword section](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords) of the test case file itself.
 
 The first column in the test case section contains test case names. A test case starts from the row with something in this column and continues to the next test case name or to the end of the section. It is an error to have something between the section headers and the first test.
 
-The second column normally has keyword names. An exception to this rule is [setting variables from keyword return values](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#user-keyword-return-values), when the second and possibly also the subsequent columns contain variable names and a keyword name is located after them. In either case, columns after the keyword name contain possible arguments to the specified keyword.
+The second column normally has keyword names. An exception to this rule is [setting variables from keyword return values](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#user-keyword-return-values), when the second and possibly also the subsequent columns contain variable names and a keyword name is located after them. In either case, columns after the keyword name contain possible arguments to the specified keyword.
 
 ```robotframework
 *** Test Cases ***
@@ -31,7 +31,7 @@ Setting Variables
 
 > **Note**
 >
-> Although test case names can contain any character, using `?` and especially `*` is not generally recommended because they are considered to be [wildcards](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md#wildcards) when [selecting test cases](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#selecting-test-cases). For example, trying to run only a test with name `Example *` like `--test 'Example *'` will actually run any test starting with `Example`.
+> Although test case names can contain any character, using `?` and especially `*` is not generally recommended because they are considered to be [wildcards](https://robotframework.org/manual-test/beta/execution/basics/index.md#wildcards) when [selecting test cases](https://robotframework.org/manual-test/beta/execution/configuration/index.md#selecting-test-cases). For example, trying to run only a test with name `Example *` like `--test 'Example *'` will actually run any test starting with `Example`.
 
 ### Settings in the Test Case section
 
@@ -59,7 +59,7 @@ Test cases can also have their own settings. Setting names are always in the sec
 
 - **`[Timeout]`**
 
-  Used for setting a [test case timeout](https://robotframework.org/robotframework-manual/beta/syntax/advanced/index.md#test-case-timeout). [Timeouts](https://robotframework.org/robotframework-manual/beta/syntax/advanced/index.md#timeouts) are discussed in their own section.
+  Used for setting a [test case timeout](https://robotframework.org/manual-test/beta/syntax/advanced/index.md#test-case-timeout). [Timeouts](https://robotframework.org/manual-test/beta/syntax/advanced/index.md#timeouts) are discussed in their own section.
 
 > **Note**
 >
@@ -93,13 +93,13 @@ The Setting section can have the following test case related settings. These set
 
 - **`Test Timeout`**
 
-  The default value for [test case timeout](https://robotframework.org/robotframework-manual/beta/syntax/advanced/index.md#test-case-timeout). [Timeouts](https://robotframework.org/robotframework-manual/beta/syntax/advanced/index.md#timeouts) are discussed in their own section.
+  The default value for [test case timeout](https://robotframework.org/manual-test/beta/syntax/advanced/index.md#test-case-timeout). [Timeouts](https://robotframework.org/manual-test/beta/syntax/advanced/index.md#timeouts) are discussed in their own section.
 
 ## Using arguments
 
-The earlier examples have already demonstrated keywords taking different arguments, and this section discusses this important functionality more thoroughly. How to actually implement [user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#user-keyword-arguments) and [library keywords](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#keyword-arguments) with different arguments is discussed in separate sections.
+The earlier examples have already demonstrated keywords taking different arguments, and this section discusses this important functionality more thoroughly. How to actually implement [user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#user-keyword-arguments) and [library keywords](https://robotframework.org/manual-test/beta/extend/libraries/index.md#keyword-arguments) with different arguments is discussed in separate sections.
 
-Keywords can accept zero or more arguments, and some arguments may have default values. What arguments a keyword accepts depends on its implementation, and typically the best place to search this information is keyword's documentation. In the examples in this section the documentation is expected to be generated using the [Libdoc](https://robotframework.org/robotframework-manual/beta/extend/libdoc/index.md#libdoc) tool, but the same information is available on documentation generated by generic documentation tools such as `pydoc`.
+Keywords can accept zero or more arguments, and some arguments may have default values. What arguments a keyword accepts depends on its implementation, and typically the best place to search this information is keyword's documentation. In the examples in this section the documentation is expected to be generated using the [Libdoc](https://robotframework.org/manual-test/beta/extend/libdoc/index.md#libdoc) tool, but the same information is available on documentation generated by generic documentation tools such as `pydoc`.
 
 ### Positional arguments
 
@@ -152,13 +152,13 @@ It is possible to name an argument given to a keyword by prefixing the value wit
 
 The named argument syntax is both case and space sensitive. The former means that if you have an argument `arg`, you must use it like `arg=value`, and neither `Arg=value` nor `ARG=value` works. The latter means that spaces are not allowed before the `=` sign, and possible spaces after it are considered part of the given value.
 
-When the named argument syntax is used with [user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords), the argument names must be given without the `${}` decoration. For example, user keyword with arguments `${arg1}=first, ${arg2}=second` must be used like `arg2=override`.
+When the named argument syntax is used with [user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords), the argument names must be given without the `${}` decoration. For example, user keyword with arguments `${arg1}=first, ${arg2}=second` must be used like `arg2=override`.
 
 Using normal positional arguments after named arguments like, for example, `| Keyword | arg=value | positional |`, does not work. The relative order of the named arguments does not matter.
 
 #### Named arguments with variables
 
-It is possible to use [variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variables) in both named argument names and values. If the value is a single [scalar variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#scalar-variable), it is passed to the keyword as-is. This allows using any objects, not only strings, as values also when using the named argument syntax. For example, calling a keyword like `arg=${object}` will pass the variable `${object}` to the keyword without converting it to a string.
+It is possible to use [variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variables) in both named argument names and values. If the value is a single [scalar variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#scalar-variable), it is passed to the keyword as-is. This allows using any objects, not only strings, as values also when using the named argument syntax. For example, calling a keyword like `arg=${object}` will pass the variable `${object}` to the keyword without converting it to a string.
 
 If variables are used in named argument names, variables are resolved before matching them against argument names.
 
@@ -181,13 +181,13 @@ If keyword needs to accept and pass forward any named arguments, it must be chan
 
 The named argument syntax is used only when the part of the argument before the equal sign matches one of the keyword's arguments. It is possible that there is a positional argument with a literal value like `foo=quux`, and also an unrelated argument with name `foo`. In this case the argument `foo` either incorrectly gets the value `quux` or, more likely, there is a syntax error.
 
-In these rare cases where there are accidental matches, it is possible to use the backslash character to [escape](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#escaping) the syntax like `foo\=quux`. Now the argument will get a literal value `foo=quux`. Note that escaping is not needed if there are no arguments with name `foo`, but because it makes the situation more explicit, it may nevertheless be a good idea.
+In these rare cases where there are accidental matches, it is possible to use the backslash character to [escape](https://robotframework.org/manual-test/beta/syntax/data/index.md#escaping) the syntax like `foo\=quux`. Now the argument will get a literal value `foo=quux`. Note that escaping is not needed if there are no arguments with name `foo`, but because it makes the situation more explicit, it may nevertheless be a good idea.
 
 #### Where named arguments are supported
 
-As already explained, the named argument syntax works with keywords. In addition to that, it also works when [importing libraries](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#importing-libraries).
+As already explained, the named argument syntax works with keywords. In addition to that, it also works when [importing libraries](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#importing-libraries).
 
-Naming arguments is supported by [user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords) and by most [test libraries](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#using-test-libraries). The only exceptions are Python keywords explicitly using [positional-only arguments](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#positional-only-arguments).
+Naming arguments is supported by [user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords) and by most [test libraries](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#using-test-libraries). The only exceptions are Python keywords explicitly using [positional-only arguments](https://robotframework.org/manual-test/beta/extend/libraries/index.md#positional-only-arguments).
 
 #### Named arguments example
 
@@ -213,7 +213,7 @@ List files
 
 Robot Framework supports *free named arguments*, often also called *free keyword arguments* or *kwargs*, similarly as [Python supports \*\*kwargs](https://docs.python.org/tutorial/controlflow.html#keyword-arguments). What this means is that a keyword can receive all arguments that use the [named argument syntax](#named-argument-syntax) (`name=value`) and do not match any arguments specified in the signature of the keyword.
 
-Free named arguments are supported by same keyword types than [normal named arguments](#where-named-arguments-are-supported). How keywords specify that they accept free named arguments depends on the keyword type. For example, [Python based keywords](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#free-keyword-arguments-kwargs) simply use `**kwargs` and [user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#free-named-arguments-with-user-keywords) use `&{kwargs}`.
+Free named arguments are supported by same keyword types than [normal named arguments](#where-named-arguments-are-supported). How keywords specify that they accept free named arguments depends on the keyword type. For example, [Python based keywords](https://robotframework.org/manual-test/beta/extend/libraries/index.md#free-keyword-arguments-kwargs) simply use `**kwargs` and [user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#free-named-arguments-with-user-keywords) use `&{kwargs}`.
 
 Free named arguments support variables similarly as [named arguments](#named-arguments-with-variables). In practice that means that variables can be used both in names and values, but the escape sign must always be visible literally. For example, both `foo=${bar}` and `${foo}=${bar}` are valid, as long as the variables that are used exist. An extra limitation is that free argument names must always be strings.
 
@@ -228,9 +228,9 @@ Free Named Arguments
     Run Process    program.py    argument    shell=True    env=${ENVIRON}
 ```
 
-See [Free keyword arguments (\*\*kwargs)](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#free-keyword-arguments-kwargs) section under [Creating test libraries](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#creating-test-libraries) for more information about using the free named arguments syntax in your custom test libraries.
+See [Free keyword arguments (\*\*kwargs)](https://robotframework.org/manual-test/beta/extend/libraries/index.md#free-keyword-arguments-kwargs) section under [Creating test libraries](https://robotframework.org/manual-test/beta/extend/libraries/index.md#creating-test-libraries) for more information about using the free named arguments syntax in your custom test libraries.
 
-As the second example, let's create a wrapper [user keyword](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords) for running the `program.py` in the above example. The wrapper keyword `Run Program` accepts all positional and named arguments and passes them forward to `Run Process` along with the name of the command to execute.
+As the second example, let's create a wrapper [user keyword](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords) for running the `program.py` in the above example. The wrapper keyword `Run Program` accepts all positional and named arguments and passes them forward to `Run Process` along with the name of the command to execute.
 
 ```robotframework
 *** Test Cases ***
@@ -248,9 +248,9 @@ Run Program
 
 Keywords can accept arguments that must always be named using the [named argument syntax](#named-argument-syntax). If, for example, a keyword would accept a single named-only argument `example`, it would always need to be used like `example=value` and using just `value` would not work. This syntax is inspired by Python's [keyword-only arguments](https://www.python.org/dev/peps/pep-3102) syntax.
 
-For most parts named-only arguments work the same way as [named arguments](#named-arguments). The main difference is that libraries implemented with Python 2 using the [static library API](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#creating-keywords) [do not support this syntax](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#keyword-only-arguments).
+For most parts named-only arguments work the same way as [named arguments](#named-arguments). The main difference is that libraries implemented with Python 2 using the [static library API](https://robotframework.org/manual-test/beta/extend/libraries/index.md#creating-keywords) [do not support this syntax](https://robotframework.org/manual-test/beta/extend/libraries/index.md#keyword-only-arguments).
 
-As an example of using the [named-only arguments with user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#named-only-arguments-with-user-keywords), here is a variation of the `Run Program` in the above [free named argument examples](#free-named-argument-examples) that only supports configuring `shell`:
+As an example of using the [named-only arguments with user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#named-only-arguments-with-user-keywords), here is a variation of the `Run Program` in the above [free named argument examples](#free-named-argument-examples) that only supports configuring `shell`:
 
 ```robotframework
 *** Test Cases ***
@@ -266,21 +266,21 @@ Run Program
 
 ### Arguments embedded to keyword names
 
-A totally different approach to specify arguments is embedding them into keyword names. This syntax is supported by both [test library keywords](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#embedding-arguments-into-keyword-names) and [user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#embedding-arguments-into-keyword-name).
+A totally different approach to specify arguments is embedding them into keyword names. This syntax is supported by both [test library keywords](https://robotframework.org/manual-test/beta/extend/libraries/index.md#embedding-arguments-into-keyword-names) and [user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#embedding-arguments-into-keyword-name).
 
 ## Failures
 
 ### When test case fails
 
-A test case fails if any of the keyword it uses fails. Normally this means that execution of that test case is stopped, possible [test teardown](#test-setup-and-teardown) is executed, and then execution continues from the next test case. It is also possible to use special [continuable failures](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#continue-on-failure) if stopping test execution is not desired.
+A test case fails if any of the keyword it uses fails. Normally this means that execution of that test case is stopped, possible [test teardown](#test-setup-and-teardown) is executed, and then execution continues from the next test case. It is also possible to use special [continuable failures](https://robotframework.org/manual-test/beta/execution/tests/index.md#continue-on-failure) if stopping test execution is not desired.
 
 ### Error message
 
 The error message assigned to a failed test case is got directly from the failed keyword. Often the error message is created by the keyword itself, but some keywords allow configuring them.
 
-In some circumstances, for example when continuable failures are used, a test case can fail multiple times. In that case the final error message is got by combining the individual errors. Very long error messages are [automatically cut from the middle](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#limiting-error-message-length-in-reports) to keep [reports](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#report-file) easier to read, but full error messages are always visible in [log files](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#log) as messages of the failed keywords.
+In some circumstances, for example when continuable failures are used, a test case can fail multiple times. In that case the final error message is got by combining the individual errors. Very long error messages are [automatically cut from the middle](https://robotframework.org/manual-test/beta/execution/results/index.md#limiting-error-message-length-in-reports) to keep [reports](https://robotframework.org/manual-test/beta/execution/results/index.md#report-file) easier to read, but full error messages are always visible in [log files](https://robotframework.org/manual-test/beta/execution/results/index.md#log) as messages of the failed keywords.
 
-By default error messages are normal text, but they can [contain HTML formatting](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#html-in-error-messages). This is enabled by starting the error message with marker string `*HTML*`. This marker will be removed from the final error message shown in reports and logs. Using HTML in a custom message is shown in the second example below.
+By default error messages are normal text, but they can [contain HTML formatting](https://robotframework.org/manual-test/beta/extend/libraries/index.md#html-in-error-messages). This is enabled by starting the error message with marker string `*HTML*`. This marker will be removed from the final error message shown in reports and logs. Using HTML in a custom message is shown in the second example below.
 
 ```robotframework
 *** Test Cases ***
@@ -294,9 +294,9 @@ HTML Error
 
 ## Test case name and documentation
 
-The test case name comes directly from the Test Case section: it is exactly what is entered into the test case column. Test cases in one test suite should have unique names. Pertaining to this, you can also use the [automatic variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#automatic-variables) `${TEST_NAME}` within the test itself to refer to the test name. It is available whenever a test is being executed, including all user keywords, as well as the test setup and the test teardown.
+The test case name comes directly from the Test Case section: it is exactly what is entered into the test case column. Test cases in one test suite should have unique names. Pertaining to this, you can also use the [automatic variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#automatic-variables) `${TEST_NAME}` within the test itself to refer to the test name. It is available whenever a test is being executed, including all user keywords, as well as the test setup and the test teardown.
 
-Starting from Robot Framework 3.2, possible [variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variables) in the test case name are resolved so that the final name will contain the variable value. If the variable does not exist, its name is left unchanged.
+Starting from Robot Framework 3.2, possible [variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variables) in the test case name are resolved so that the final name will contain the variable value. If the variable does not exist, its name is left unchanged.
 
 ```robotframework
 *** Variables ***
@@ -307,7 +307,7 @@ Amount cannot be larger than ${MAX AMOUNT}
     # ...
 ```
 
-The `[Documentation]` setting allows setting free form documentation for a test case. That text is shown in the command line output and in the resulting logs and reports. If documentation gets long, it can be [split into multiple rows](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#dividing-data-to-several-rows). It is possible to use simple [HTML formatting](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#documentation-formatting) and [variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variables) can be used to make the documentation dynamic. Possible non-existing variables are left unchanged.
+The `[Documentation]` setting allows setting free form documentation for a test case. That text is shown in the command line output and in the resulting logs and reports. If documentation gets long, it can be [split into multiple rows](https://robotframework.org/manual-test/beta/syntax/data/index.md#dividing-data-to-several-rows). It is possible to use simple [HTML formatting](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#documentation-formatting) and [variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variables) can be used to make the documentation dynamic. Possible non-existing variables are left unchanged.
 
 ```robotframework
 *** Test Cases ***
@@ -339,9 +339,9 @@ It is important that test cases have clear and descriptive names, and in that ca
 
 ## Free test metadata
 
-In addition to documentation, test cases can also have free metadata. This metadata is defined as name-value pairs using the `[Metadata]` setting in the test case, similarly as [free suite metadata](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#free-suite-metadata) is defined for test suites.
+In addition to documentation, test cases can also have free metadata. This metadata is defined as name-value pairs using the `[Metadata]` setting in the test case, similarly as [free suite metadata](https://robotframework.org/manual-test/beta/syntax/suites/index.md#free-suite-metadata) is defined for test suites.
 
-Name of the metadata is the first argument given to the `[Metadata]` setting and the remaining arguments specify its value. The value is handled similarly as [test case documentation](#test-case-name-and-documentation), which means that it supports [HTML formatting](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#documentation-formatting) and [variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variables), and that longer values can be [split into multiple rows](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#dividing-data-to-several-rows). A test case can have any number of `[Metadata]` settings, and each of them adds one name-value pair.
+Name of the metadata is the first argument given to the `[Metadata]` setting and the remaining arguments specify its value. The value is handled similarly as [test case documentation](#test-case-name-and-documentation), which means that it supports [HTML formatting](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#documentation-formatting) and [variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variables), and that longer values can be [split into multiple rows](https://robotframework.org/manual-test/beta/syntax/data/index.md#dividing-data-to-several-rows). A test case can have any number of `[Metadata]` settings, and each of them adds one name-value pair.
 
 ```robotframework
 *** Test Cases ***
@@ -354,7 +354,7 @@ Example
     No Operation
 ```
 
-Test metadata is shown in reports and logs similarly as test documentation. It is also stored in [output files](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#output-file) and is available to [listeners](https://robotframework.org/robotframework-manual/beta/extend/listeners/index.md#listener-interface) and other tools that process execution results.
+Test metadata is shown in reports and logs similarly as test documentation. It is also stored in [output files](https://robotframework.org/manual-test/beta/execution/results/index.md#output-file) and is available to [listeners](https://robotframework.org/manual-test/beta/extend/listeners/index.md#listener-interface) and other tools that process execution results.
 
 > **Note**
 >
@@ -362,17 +362,17 @@ Test metadata is shown in reports and logs similarly as test documentation. It i
 
 ## Tagging test cases
 
-Using tags in Robot Framework is a simple, yet powerful mechanism for classifying test cases and also [user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords). Tags are free text and Robot Framework itself has no special meaning for them except for the [reserved tags](#reserved-tags) discussed below. Tags can be used at least for the following purposes:
+Using tags in Robot Framework is a simple, yet powerful mechanism for classifying test cases and also [user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords). Tags are free text and Robot Framework itself has no special meaning for them except for the [reserved tags](#reserved-tags) discussed below. Tags can be used at least for the following purposes:
 
-- They are shown in test [reports](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#report-file), [logs](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#log-file) and, of course, in the test data, so they provide metadata to test cases.
-- [Statistics](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#configuring-statistics) about test cases (total, passed, failed and skipped) are automatically collected based on them.
-- They can be used to [include and exclude](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#by-tag-names) as well as to [skip](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#skip) test cases.
+- They are shown in test [reports](https://robotframework.org/manual-test/beta/execution/results/index.md#report-file), [logs](https://robotframework.org/manual-test/beta/execution/results/index.md#log-file) and, of course, in the test data, so they provide metadata to test cases.
+- [Statistics](https://robotframework.org/manual-test/beta/execution/results/index.md#configuring-statistics) about test cases (total, passed, failed and skipped) are automatically collected based on them.
+- They can be used to [include and exclude](https://robotframework.org/manual-test/beta/execution/configuration/index.md#by-tag-names) as well as to [skip](https://robotframework.org/manual-test/beta/execution/tests/index.md#skip) test cases.
 
 There are multiple ways how to specify tags for test cases explained below:
 
 - **`Test Tags` setting in the Settings section**
 
-  All tests in a test case file with this setting always get specified tags. If this setting is used in a [suite initialization file](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-initialization-files), all tests in child suites get these tags.
+  All tests in a test case file with this setting always get specified tags. If this setting is used in a [suite initialization file](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-initialization-files), all tests in child suites get these tags.
 
 - **`[Tags]` setting with each test case**
 
@@ -428,7 +428,7 @@ Set Tags and Remove Tags keywords
 
 As the example shows, tags can be created using variables, but otherwise they preserve the exact name used in the data. When tags are compared, for example, to collect statistics, to select test to be executed, or to remove duplicates, comparisons are case, space and underscore insensitive.
 
-As demonstrated by the above examples, removing tags using `-tag` syntax supports [simple patterns](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md#simple-patterns) like `-requirement: *`. Tags starting with a hyphen have no special meaning otherwise than with the `[Tags]` setting. If there is a need to set a tag starting with a hyphen with `[Tags]`, it is possible to use the [escaped](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#escaping) format like `\-tag`.
+As demonstrated by the above examples, removing tags using `-tag` syntax supports [simple patterns](https://robotframework.org/manual-test/beta/execution/basics/index.md#simple-patterns) like `-requirement: *`. Tags starting with a hyphen have no special meaning otherwise than with the `[Tags]` setting. If there is a need to set a tag starting with a hyphen with `[Tags]`, it is possible to use the [escaped](https://robotframework.org/manual-test/beta/syntax/data/index.md#escaping) format like `\-tag`.
 
 At the moment the `-tag` syntax can be used for removing tags only with the `[Tags]` setting, but the plan is to support this functionality also with the `Test Tags` setting in Robot Framework 8.0 ([#5250](https://github.com/robotframework/robotframework/issues/5250)). Setting tags having a literal value that starts with a hyphen in `Test Tags` was deprecated in Robot Framework 7.2 ([#5252](https://github.com/robotframework/robotframework/issues/5252)). The escaped format like `\-tag` can be used if tags with such values are needed.
 
@@ -507,53 +507,53 @@ Users are generally free to use whatever tags that work in their context. There 
 
 - **`robot:continue-on-failure` and `robot:recursive-continue-on-failure`**
 
-  Used for [enabling the continue-on-failure mode](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#enabling-continue-on-failure-using-tags).
+  Used for [enabling the continue-on-failure mode](https://robotframework.org/manual-test/beta/execution/tests/index.md#enabling-continue-on-failure-using-tags).
 
 - **`robot:stop-on-failure` and `robot:recursive-stop-on-failure`**
 
-  Used for [disabling the continue-on-failure mode](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#disabling-continue-on-failure-using-tags).
+  Used for [disabling the continue-on-failure mode](https://robotframework.org/manual-test/beta/execution/tests/index.md#disabling-continue-on-failure-using-tags).
 
 - **`robot:exit-on-failure`**
 
-  Stop the whole execution if a [test with this tag fails](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#stopping-using-robotexit-on-failure-tag).
+  Stop the whole execution if a [test with this tag fails](https://robotframework.org/manual-test/beta/execution/tests/index.md#stopping-using-robotexit-on-failure-tag).
 
 - **`robot:skip-on-failure`**
 
-  Mark test to be [skipped if it fails](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#automatically-skipping-failed-tests).
+  Mark test to be [skipped if it fails](https://robotframework.org/manual-test/beta/execution/tests/index.md#automatically-skipping-failed-tests).
 
 - **`robot:skip`**
 
-  Mark test to be [unconditionally skipped](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#skipping-before-execution).
+  Mark test to be [unconditionally skipped](https://robotframework.org/manual-test/beta/execution/tests/index.md#skipping-before-execution).
 
 - **`robot:exclude`**
 
-  Mark test to be [unconditionally excluded](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#by-tag-names).
+  Mark test to be [unconditionally excluded](https://robotframework.org/manual-test/beta/execution/configuration/index.md#by-tag-names).
 
 - **`robot:private`**
 
-  Mark keyword to be [private](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#private-user-keywords).
+  Mark keyword to be [private](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#private-user-keywords).
 
 - **`robot:no-dry-run`**
 
-  Mark keyword not to be executed in the [dry run](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#dry-run) mode.
+  Mark keyword not to be executed in the [dry run](https://robotframework.org/manual-test/beta/execution/configuration/index.md#dry-run) mode.
 
 - **`robot:exit`**
 
-  Added to tests automatically when [execution is stopped gracefully](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#stopping-test-execution-gracefully).
+  Added to tests automatically when [execution is stopped gracefully](https://robotframework.org/manual-test/beta/execution/tests/index.md#stopping-test-execution-gracefully).
 
 - **`robot:flatten`**
 
-  Enable [flattening keyword during execution time](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#flattening-keyword-during-execution-time).
+  Enable [flattening keyword during execution time](https://robotframework.org/manual-test/beta/execution/results/index.md#flattening-keyword-during-execution-time).
 
-As of RobotFramework 4.1, reserved tags are suppressed by default in [tag statistics](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#configuring-statistics). They will be shown when they are explicitly included via the `--tagstatinclude robot:*` command line option.
+As of RobotFramework 4.1, reserved tags are suppressed by default in [tag statistics](https://robotframework.org/manual-test/beta/execution/results/index.md#configuring-statistics). They will be shown when they are explicitly included via the `--tagstatinclude robot:*` command line option.
 
 ## Test setup and teardown
 
 Robot Framework has similar test setup and teardown functionality as many other test automation frameworks. In short, a test setup is something that is executed before a test case, and a test teardown is executed after a test case. In Robot Framework setups and teardowns are just normal keywords with possible arguments.
 
-A setup and a teardown are always a single keyword. If they need to take care of multiple separate tasks, it is possible to create higher-level [user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords) for that purpose. An alternative solution is executing multiple keywords using the [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword `Run Keywords`.
+A setup and a teardown are always a single keyword. If they need to take care of multiple separate tasks, it is possible to create higher-level [user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords) for that purpose. An alternative solution is executing multiple keywords using the [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword `Run Keywords`.
 
-The test teardown is special in two ways. First of all, it is executed also when a test case fails, so it can be used for clean-up activities that must be done regardless of the test case status. In addition, all the keywords in the teardown are also executed even if one of them fails. This [continue on failure](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#continue-on-failure) functionality can be used also with normal keywords, but inside teardowns it is on by default.
+The test teardown is special in two ways. First of all, it is executed also when a test case fails, so it can be used for clean-up activities that must be done regardless of the test case status. In addition, all the keywords in the teardown are also executed even if one of them fails. This [continue on failure](https://robotframework.org/manual-test/beta/execution/tests/index.md#continue-on-failure) functionality can be used also with normal keywords, but inside teardowns it is on by default.
 
 The easiest way to specify a setup or a teardown for test cases in a test case file is using the `Test Setup` and `Test Teardown` settings in the Setting section. Individual test cases can also have their own setup or teardown. They are defined with the `[Setup]` or `[Teardown]` settings in the test case section and they override possible `Test Setup` and `Test Teardown` settings. Having no keyword after a `[Setup]` or `[Teardown]` setting means having no setup or teardown. It is also possible to use value `NONE` to indicate that a test has no setup/teardown.
 
@@ -593,7 +593,7 @@ The name of the keyword to be executed as a setup or a teardown can be a variabl
 
 > **Note**
 >
-> [Test suites can have a setup and teardown of their own](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-setup-and-teardown). A suite setup is executed before any test cases or sub test suites in that test suite, and similarly a suite teardown is executed after them.
+> [Test suites can have a setup and teardown of their own](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-setup-and-teardown). A suite setup is executed before any test cases or sub test suites in that test suite, and similarly a suite teardown is executed after them.
 
 ## Test templates
 
@@ -617,7 +617,7 @@ Templated test case
 
 As the example illustrates, it is possible to specify the template for an individual test case using the `[Template]` setting. An alternative approach is using the `Test Template` setting in the Setting section, in which case the template is applied for all test cases in that test case file. The `[Template]` setting overrides the possible template set in the Setting section, and an empty value for `[Template]` means that the test has no template even when `Test Template` is used. It is also possible to use value `NONE` to indicate that a test has no template.
 
-Using keywords with [default values](#default-values) or accepting [variable number of arguments](#variable-number-of-arguments), as well as using [named arguments](#named-arguments) and [free named arguments](#free-named-arguments), work with templates exactly like they work otherwise. Using [variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variables) in arguments is also supported normally.
+Using keywords with [default values](#default-values) or accepting [variable number of arguments](#variable-number-of-arguments), as well as using [named arguments](#named-arguments) and [free named arguments](#free-named-arguments), work with templates exactly like they work otherwise. Using [variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variables) in arguments is also supported normally.
 
 ### Templates with multiple iterations
 
@@ -642,7 +642,7 @@ Templated tests are special so that all iterations are executed even if one or m
 
 > **Note**
 >
-> It is possible to use the [continue on failure](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#continue-on-failure) mode also with normal tests, but with the templated tests the mode is on automatically. If needed, the mode can also be [disabled](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#disabling-continue-on-failure-using-tags) with templates by using the `robot:stop-on-failure` tag.
+> It is possible to use the [continue on failure](https://robotframework.org/manual-test/beta/execution/tests/index.md#continue-on-failure) mode also with normal tests, but with the templated tests the mode is on automatically. If needed, the mode can also be [disabled](https://robotframework.org/manual-test/beta/execution/tests/index.md#disabling-continue-on-failure-using-tags) with templates by using the `robot:stop-on-failure` tag.
 
 > **Note**
 >
@@ -650,7 +650,7 @@ Templated tests are special so that all iterations are executed even if one or m
 
 ### Templates with embedded arguments
 
-Templates support a variation of the [embedded argument syntax](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#embedded-argument-syntax). With templates this syntax works so that if the template keyword has variables in its name, they are considered placeholders for arguments and replaced with the actual arguments used with the template. The resulting keyword is then used without positional arguments. This is best illustrated with an example:
+Templates support a variation of the [embedded argument syntax](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#embedded-argument-syntax). With templates this syntax works so that if the template keyword has variables in its name, they are considered placeholders for arguments and replaced with the actual arguments used with the template. The resulting keyword is then used without positional arguments. This is best illustrated with an example:
 
 ```robotframework
 *** Test Cases ***
@@ -692,7 +692,7 @@ The main benefit of using embedded arguments with templates is that argument nam
 
 ### Templates with `FOR` loops
 
-If templates are used with [FOR loops](https://robotframework.org/robotframework-manual/beta/syntax/control/index.md#for-loops), the template is applied for all the steps inside the loop. The continue on failure mode is in use also in this case, which means that all the steps are executed with all the looped elements even if there are failures.
+If templates are used with [FOR loops](https://robotframework.org/manual-test/beta/syntax/control/index.md#for-loops), the template is applied for all the steps inside the loop. The continue on failure mode is in use also in this case, which means that all the steps are executed with all the looped elements even if there are failures.
 
 ```robotframework
 *** Test Cases ***
@@ -708,7 +708,7 @@ Template with FOR loop
 
 ### Templates with `IF/ELSE` structures
 
-[IF/ELSE structures](https://robotframework.org/robotframework-manual/beta/syntax/control/index.md#ifelse-structures) can be also used together with templates. This can be useful, for example, when used together with [FOR loops](https://robotframework.org/robotframework-manual/beta/syntax/control/index.md#for-loops) to filter executed arguments.
+[IF/ELSE structures](https://robotframework.org/manual-test/beta/syntax/control/index.md#ifelse-structures) can be also used together with templates. This can be useful, for example, when used together with [FOR loops](https://robotframework.org/manual-test/beta/syntax/control/index.md#for-loops) to filter executed arguments.
 
 ```robotframework
 *** Test Cases ***
@@ -731,7 +731,7 @@ Workflow tests, such as the `Valid Login` test described [earlier](#example-test
 
 ### Data-driven style
 
-Another style to write test cases is the *data-driven* approach where test cases use only one higher-level keyword, often created as a [user keyword](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords), that hides the actual test workflow. These tests are very useful when there is a need to test the same scenario with different input and/or output data. It would be possible to repeat the same keyword with every test, but the [test template](#test-templates) functionality allows specifying the keyword to use only once.
+Another style to write test cases is the *data-driven* approach where test cases use only one higher-level keyword, often created as a [user keyword](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords), that hides the actual test workflow. These tests are very useful when there is a need to test the same scenario with different input and/or output data. It would be possible to repeat the same keyword with every test, but the [test template](#test-templates) functionality allows specifying the keyword to use only once.
 
 ```robotframework
 *** Settings ***
@@ -748,7 +748,7 @@ Empty User Name and Password      ${EMPTY}         ${EMPTY}
 
 > **Tip**
 >
-> Naming columns like in the example above makes tests easier to understand. This is possible because on the header row other cells except the first one [are ignored](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#test-data-sections).
+> Naming columns like in the example above makes tests easier to understand. This is possible because on the header row other cells except the first one [are ignored](https://robotframework.org/manual-test/beta/syntax/data/index.md#test-data-sections).
 
 The above example has six separate tests, one for each invalid user/password combination, and the example below illustrates how to have only one test with all the combinations. When using [test templates](#test-templates), all the rounds in a test are executed even if there are failures, so there is no real functional difference between these two styles. In the above example separate combinations are named so it is easier to see what they test, but having potentially large number of these tests may mess-up statistics. Which style to use depends on the context and personal preferences.
 
@@ -785,8 +785,8 @@ Prefixes `Given`, `When`, `Then`, `And` and `But` can be omitted when creating k
 
 > **Note**
 >
-> These prefixes can be [localized](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#localized). See the [Translations](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md#translations) appendix for supported translations.
+> These prefixes can be [localized](https://robotframework.org/manual-test/beta/syntax/data/index.md#localized). See the [Translations](https://robotframework.org/manual-test/beta/appendix/translations/index.md#translations) appendix for supported translations.
 
 #### Embedding data to keywords
 
-When writing concrete examples it is useful to be able to pass actual data to keyword implementations. This can be done by [embedding arguments into keyword name](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#embedding-arguments-into-keyword-name).
+When writing concrete examples it is useful to be able to pass actual data to keyword implementations. This can be done by [embedding arguments into keyword name](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#embedding-arguments-into-keyword-name).

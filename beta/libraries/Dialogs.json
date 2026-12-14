@@ -3,11 +3,11 @@
   "name": "Dialogs",
   "doc": "A library providing dialogs for interacting with users.\n\n`Dialogs` is Robot Framework's standard library that provides means\nfor pausing the test or task execution and getting input from users.\n\nLong lines in the provided messages are wrapped automatically. If you want\nto wrap lines manually, you can add newlines using the `\\n` character\nsequence.",
   "version": "7.5.2.dev1",
-  "generated": "2026-12-14T13:18:44+00:00",
+  "generated": "2026-12-14T13:38:24+00:00",
   "type": "LIBRARY",
   "scope": "GLOBAL",
   "docFormat": "MARKDOWN",
-  "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Dialogs.py",
+  "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Dialogs.py",
   "lineno": 1,
   "tags": [],
   "inits": [],
@@ -52,7 +52,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Dialogs.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Dialogs.py",
       "lineno": 53
     },
     {
@@ -140,7 +140,7 @@
         "RuntimeError": "If the user presses `Cancel`."
       },
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Dialogs.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Dialogs.py",
       "lineno": 102
     },
     {
@@ -199,7 +199,7 @@
         "RuntimeError": "If the user presses `Cancel`."
       },
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Dialogs.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Dialogs.py",
       "lineno": 140
     },
     {
@@ -265,7 +265,7 @@
         "RuntimeError": "If the user presses `Cancel`."
       },
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Dialogs.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Dialogs.py",
       "lineno": 69
     },
     {
@@ -293,7 +293,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Dialogs.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Dialogs.py",
       "lineno": 44
     }
   ],

@@ -4,7 +4,7 @@ This appendix explains how expressions are evaluated using Python in different c
 
 ## Introduction
 
-Constructs such as [IF/ELSE structures](https://robotframework.org/robotframework-manual/beta/syntax/control/index.md#ifelse-structures), [WHILE loops](https://robotframework.org/robotframework-manual/beta/syntax/control/index.md#while-loops) and [inline Python evaluation](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#inline-python-evaluation) as well as several [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keywords accept an expression that is evaluated in Python:
+Constructs such as [IF/ELSE structures](https://robotframework.org/manual-test/beta/syntax/control/index.md#ifelse-structures), [WHILE loops](https://robotframework.org/manual-test/beta/syntax/control/index.md#while-loops) and [inline Python evaluation](https://robotframework.org/manual-test/beta/syntax/variables/index.md#inline-python-evaluation) as well as several [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keywords accept an expression that is evaluated in Python:
 
 ```robotframework
 *** Test Cases ***
@@ -26,13 +26,13 @@ Should Be True keyword
     Should Be True    ${x} > 0
 ```
 
-Notice that instead of creating complicated expressions, it is often better to move the logic into a [test library](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#using-test-libraries). That typically eases maintenance and also enhances execution speed.
+Notice that instead of creating complicated expressions, it is often better to move the logic into a [test library](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#using-test-libraries). That typically eases maintenance and also enhances execution speed.
 
 ## Evaluation namespace
 
 Expressions are evaluated using Python's [eval](https://docs.python.org/library/functions.html#eval) function so that normal Python constructs like `'${x}' == 'expected'`, `${x} > 0` and `'${x}'.upper() not in ('FAIL', 'BAD')` can be used and all builtin functions like `len()` and `int()` are available. In addition to that, all unrecognized Python variables are considered to be modules that are automatically imported. It is possible to use all available Python modules, including the standard modules and the installed third party modules.
 
-The following examples demonstrate using Python builtins as well as modules using the [inline Python evaluation](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#inline-python-evaluation) syntax, but same expressions would also work with [IF/ELSE structures](https://robotframework.org/robotframework-manual/beta/syntax/control/index.md#ifelse-structures) and [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keywords without the need to use the `${{}}` decoration around the expression:
+The following examples demonstrate using Python builtins as well as modules using the [inline Python evaluation](https://robotframework.org/manual-test/beta/syntax/variables/index.md#inline-python-evaluation) syntax, but same expressions would also work with [IF/ELSE structures](https://robotframework.org/manual-test/beta/syntax/control/index.md#ifelse-structures) and [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keywords without the need to use the `${{}}` decoration around the expression:
 
 ```robotframework
 *** Variables ***

@@ -1,6 +1,6 @@
 # Control structures
 
-This section describes various structures that can be used to control the test execution flow. These structures are familiar from most programming languages and they allow conditional execution, repeatedly executing a block of keywords and fine-grained error handling. For readability reasons these structures should be used judiciously, and more complex use cases should be preferably implemented in [test libraries](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#creating-test-libraries).
+This section describes various structures that can be used to control the test execution flow. These structures are familiar from most programming languages and they allow conditional execution, repeatedly executing a block of keywords and fine-grained error handling. For readability reasons these structures should be used judiciously, and more complex use cases should be preferably implemented in [test libraries](https://robotframework.org/manual-test/beta/extend/libraries/index.md#creating-test-libraries).
 
 ## `FOR` loops
 
@@ -10,7 +10,7 @@ Repeating same actions several times is quite a common need in test automation. 
 
 ### Simple `FOR` loop
 
-In a normal `FOR` loop, one variable is assigned based on a list of values, one value per iteration. The syntax starts with `FOR` (case-sensitive) as a marker, then the loop variable, then a mandatory `IN` (case-sensitive) as a separator, and finally the values to iterate. These values can contain [variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variables), including [list variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#list-variables).
+In a normal `FOR` loop, one variable is assigned based on a list of values, one value per iteration. The syntax starts with `FOR` (case-sensitive) as a marker, then the loop variable, then a mandatory `IN` (case-sensitive) as a separator, and finally the values to iterate. These values can contain [variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variables), including [list variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#list-variables).
 
 The keywords used in the `FOR` loop are on the following rows and the loop ends with `END` (case-sensitive) on its own row. Keywords inside the loop do not need to be indented, but that is highly recommended to make the syntax easier to read.
 
@@ -30,9 +30,9 @@ Second Example
     END
 ```
 
-The `FOR` loop in `Example` above is executed twice, so that first the loop variable `${animal}` has the value `cat` and then `dog`. The loop consists of two `Log` keywords. In the second example, loop values are [split into two rows](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#dividing-data-to-several-rows) and the loop is run altogether ten times.
+The `FOR` loop in `Example` above is executed twice, so that first the loop variable `${animal}` has the value `cat` and then `dog`. The loop consists of two `Log` keywords. In the second example, loop values are [split into two rows](https://robotframework.org/manual-test/beta/syntax/data/index.md#dividing-data-to-several-rows) and the loop is run altogether ten times.
 
-It is often convenient to use `FOR` loops with [list variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#list-variables). This is illustrated by the example below, where `@{ELEMENTS}` contains an arbitrarily long list of elements and keyword `Start Element` is used with all of them one by one.
+It is often convenient to use `FOR` loops with [list variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#list-variables). This is illustrated by the example below, where `@{ELEMENTS}` contains an arbitrarily long list of elements and keyword `Start Element` is used with all of them one by one.
 
 ```robotframework
 *** Test Cases ***
@@ -261,7 +261,7 @@ FOR-IN-ZIP
 
 As the example above illustrates, `FOR-IN-ZIP` loops require their own custom separator `IN ZIP` (case-sensitive) between loop variables and values. Values used with `FOR-IN-ZIP` loops must be lists or list-like objects.
 
-Items to iterate over must always be given either as [scalar variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#scalar-variables) like `${items}` or as [list variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#list-variables) like `@{lists}` that yield the actual iterated lists. The former approach is more common and it was already demonstrated above. The latter approach works like this:
+Items to iterate over must always be given either as [scalar variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#scalar-variables) like `${items}` or as [list variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#list-variables) like `@{lists}` that yield the actual iterated lists. The former approach is more common and it was already demonstrated above. The latter approach works like this:
 
 ```robotframework
 *** Variables ***
@@ -344,7 +344,7 @@ LONGEST mode with custom fill value
 
 ### Dictionary iteration
 
-Normal `FOR` loops and `FOR-IN-ENUMERATE` loops support iterating over keys and values in dictionaries. This syntax requires at least one of the loop values to be a [dictionary variable](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#dictionary-variable). It is possible to use multiple dictionary variables and to give additional items in `key=value` syntax. Items are iterated in the order they are defined and if same key gets multiple values the last value will be used.
+Normal `FOR` loops and `FOR-IN-ENUMERATE` loops support iterating over keys and values in dictionaries. This syntax requires at least one of the loop values to be a [dictionary variable](https://robotframework.org/manual-test/beta/syntax/variables/index.md#dictionary-variable). It is possible to use multiple dictionary variables and to give additional items in `key=value` syntax. Items are iterated in the order they are defined and if same key gets multiple values the last value will be used.
 
 ```robotframework
 *** Variables ***
@@ -388,7 +388,7 @@ Two loop variables with FOR-IN-ENUMERATE
     END
 ```
 
-In addition to iterating over names and values in dictionaries, it is possible to iterate over keys and then possibly fetch the value based on it. This syntax requires using dictionaries as [list variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#list-variables):
+In addition to iterating over names and values in dictionaries, it is possible to iterate over keys and then possibly fetch the value based on it. This syntax requires using dictionaries as [list variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#list-variables):
 
 ```robotframework
 *** Test Cases ***
@@ -404,7 +404,7 @@ Iterate over keys
 
 ### Loop variable conversion
 
-[Variable type conversion](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variable-type-conversion) works also with FOR loop variables. The desired type can be added to any loop variable by using the familiar `${name: type}` syntax.
+[Variable type conversion](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variable-type-conversion) works also with FOR loop variables. The desired type can be added to any loop variable by using the familiar `${name: type}` syntax.
 
 ```robotframework
 *** Test Cases ***
@@ -426,7 +426,7 @@ Variable conversion
 
 ### Removing unnecessary keywords from outputs
 
-`FOR` loops with multiple iterations often create lots of output and considerably increase the size of the generated [output](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#output-file) and [log](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#log-file) files. It is possible to [remove or flatten unnecessary keywords](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#removing-and-flattening-keywords) using `--removekeywords` and `--flattenkeywords` command line options.
+`FOR` loops with multiple iterations often create lots of output and considerably increase the size of the generated [output](https://robotframework.org/manual-test/beta/execution/results/index.md#output-file) and [log](https://robotframework.org/manual-test/beta/execution/results/index.md#log-file) files. It is possible to [remove or flatten unnecessary keywords](https://robotframework.org/manual-test/beta/execution/results/index.md#removing-and-flattening-keywords) using `--removekeywords` and `--flattenkeywords` command line options.
 
 ### Repeating single keyword
 
@@ -459,7 +459,7 @@ Example
     END
 ```
 
-The `WHILE` loop condition is evaluated in Python so that Python builtins like `len()` are available and modules are imported automatically to support usages like `math.pi * math.pow(${radius}, 2) < 10`. Normal variables like `${rc}` in the above example are replaced before evaluation, but variables are also available in the evaluation namespace using the special `$rc` syntax. The latter approach is handy when the string representation of the variable cannot be used in the condition directly. For example, strings require quoting and multiline strings and string themselves containing quotes cause additional problems. See the [Evaluating expressions](https://robotframework.org/robotframework-manual/beta/appendix/expressions/index.md#evaluating-expressions) appendix for more information and examples related to the evaluation syntax.
+The `WHILE` loop condition is evaluated in Python so that Python builtins like `len()` are available and modules are imported automatically to support usages like `math.pi * math.pow(${radius}, 2) < 10`. Normal variables like `${rc}` in the above example are replaced before evaluation, but variables are also available in the evaluation namespace using the special `$rc` syntax. The latter approach is handy when the string representation of the variable cannot be used in the condition directly. For example, strings require quoting and multiline strings and string themselves containing quotes cause additional problems. See the [Evaluating expressions](https://robotframework.org/manual-test/beta/appendix/expressions/index.md#evaluating-expressions) appendix for more information and examples related to the evaluation syntax.
 
 Starting from Robot Framework 6.1, the condition in a `WHILE` statement can be omitted. This is interpreted as the condition always being true, which may be useful with the `limit` option described below.
 
@@ -467,7 +467,7 @@ Starting from Robot Framework 6.1, the condition in a `WHILE` statement can be o
 
 With `WHILE` loops, there is always a possibility to achieve an infinite loop, either by intention or by mistake. This happens when the loop condition never becomes false. Although infinite loops have some utility in application programming, in automation an infinite loop is rarely a desired outcome. If such a loop occurs with Robot Framework, the execution must be forcefully stopped and no log or report can be created. For this reason, `WHILE` loops in Robot Framework have a default limit of 10 000 iterations. If the limit is exceeded, the loop fails.
 
-The limit can be set with the `limit` configuration parameter either as a maximum iteration count or as a maximum time for the whole loop. When the limit is an iteration count, it is possible to use just integers like `100` and to add `times` or `x` suffix after the value like `100 times`. When the limit is a timeout, it is possible to use [time strings](https://robotframework.org/robotframework-manual/beta/appendix/time_format/index.md#time-format) like `10 s` or `1 hour 10 minutes`. The limit can also be disabled altogether by using `NONE` (case-insensitive). All these options are illustrated by the examples below.
+The limit can be set with the `limit` configuration parameter either as a maximum iteration count or as a maximum time for the whole loop. When the limit is an iteration count, it is possible to use just integers like `100` and to add `times` or `x` suffix after the value like `100 times`. When the limit is a timeout, it is possible to use [time strings](https://robotframework.org/manual-test/beta/appendix/time_format/index.md#time-format) like `10 s` or `1 hour 10 minutes`. The limit can also be disabled altogether by using `NONE` (case-insensitive). All these options are illustrated by the examples below.
 
 ```robotframework
 *** Test Cases ***
@@ -554,7 +554,7 @@ Nesting WHILE
 
 ### Removing unnecessary keywords from outputs
 
-`WHILE` loops with multiple iterations often create lots of output and considerably increase the size of the generated [output](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#output-file) and [log](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#log-file) files. It is possible to [remove or flatten unnecessary keywords](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#removing-and-flattening-keywords) using `--removekeywords` and `--flattenkeywords` command line options.
+`WHILE` loops with multiple iterations often create lots of output and considerably increase the size of the generated [output](https://robotframework.org/manual-test/beta/execution/results/index.md#output-file) and [log](https://robotframework.org/manual-test/beta/execution/results/index.md#log-file) files. It is possible to [remove or flatten unnecessary keywords](https://robotframework.org/manual-test/beta/execution/results/index.md#removing-and-flattening-keywords) using `--removekeywords` and `--flattenkeywords` command line options.
 
 ## Loop control using `BREAK` and `CONTINUE`
 
@@ -610,11 +610,11 @@ Invalid BREAK
 
 > **Note**
 >
-> Also the [RETURN](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#return) statement can be used to a exit loop. It only works when loops are used inside a [user keyword](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords).
+> Also the [RETURN](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#return) statement can be used to a exit loop. It only works when loops are used inside a [user keyword](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords).
 
 ## `IF/ELSE` syntax
 
-Sometimes there is a need to execute some keywords conditionally. Starting from Robot Framework 4.0 there is a separate `IF/ELSE` syntax, but there are also [other ways to execute keywords conditionally](#other-ways-to-execute-keywords-conditionally). Notice that if the logic gets complicated, it is typically better to move it into a [test library](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#using-test-libraries).
+Sometimes there is a need to execute some keywords conditionally. Starting from Robot Framework 4.0 there is a separate `IF/ELSE` syntax, but there are also [other ways to execute keywords conditionally](#other-ways-to-execute-keywords-conditionally). Notice that if the logic gets complicated, it is typically better to move it into a [test library](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#using-test-libraries).
 
 ### Basic `IF` syntax
 
@@ -631,7 +631,7 @@ Example
    END
 ```
 
-The condition is evaluated in Python so that Python builtins like `len()` are available and modules are imported automatically to support usages like `platform.system() == 'Linux'` and `math.ceil(${x}) == 1`. Normal variables like `${rc}` in the above example are replaced before evaluation, but variables are also available in the evaluation namespace using the special `$rc` syntax. The latter approach is handy when the string representation of the variable cannot be used in the condition directly. For example, strings require quoting and multiline strings and string themselves containing quotes cause additional problems. For more information and examples related the evaluation syntax see the [Evaluating expressions](https://robotframework.org/robotframework-manual/beta/appendix/expressions/index.md#evaluating-expressions) appendix.
+The condition is evaluated in Python so that Python builtins like `len()` are available and modules are imported automatically to support usages like `platform.system() == 'Linux'` and `math.ceil(${x}) == 1`. Normal variables like `${rc}` in the above example are replaced before evaluation, but variables are also available in the evaluation namespace using the special `$rc` syntax. The latter approach is handy when the string representation of the variable cannot be used in the condition directly. For example, strings require quoting and multiline strings and string themselves containing quotes cause additional problems. For more information and examples related the evaluation syntax see the [Evaluating expressions](https://robotframework.org/manual-test/beta/appendix/expressions/index.md#evaluating-expressions) appendix.
 
 ### `ELSE` branches
 
@@ -669,7 +669,7 @@ Example
     END
 ```
 
-Notice that this example uses the `${rc}` variable in the special `$rc` format to avoid evaluation failures if it is not a number. See the aforementioned [Evaluating expressions](https://robotframework.org/robotframework-manual/beta/appendix/expressions/index.md#evaluating-expressions) appendix for more information about this syntax.
+Notice that this example uses the `${rc}` variable in the special `$rc` format to avoid evaluation failures if it is not a number. See the aforementioned [Evaluating expressions](https://robotframework.org/manual-test/beta/appendix/expressions/index.md#evaluating-expressions) appendix for more information about this syntax.
 
 ### Inline `IF`
 
@@ -701,9 +701,9 @@ Inline IF/ELSE IF/ELSE
     IF    $cond1    Keyword 1    ELSE IF    $cond2    Keyword 2    ELSE IF    $cond3    Keyword 3    ELSE    Keyword 4
 ```
 
-As the latter example above demonstrates, inline `IF` with several `ELSE IF` and `ELSE` branches starts to get hard to understand. Long inline `IF` structures can be [split into multiple lines](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#dividing-data-to-several-rows) using the common `...` continuation syntax, but using a normal `IF/ELSE` structure or moving the logic into a [test library](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#using-test-libraries) is probably a better idea. Each inline `IF` branch can contain only one statement. If more statements are needed, normal `IF/ELSE` structure needs to be used instead.
+As the latter example above demonstrates, inline `IF` with several `ELSE IF` and `ELSE` branches starts to get hard to understand. Long inline `IF` structures can be [split into multiple lines](https://robotframework.org/manual-test/beta/syntax/data/index.md#dividing-data-to-several-rows) using the common `...` continuation syntax, but using a normal `IF/ELSE` structure or moving the logic into a [test library](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#using-test-libraries) is probably a better idea. Each inline `IF` branch can contain only one statement. If more statements are needed, normal `IF/ELSE` structure needs to be used instead.
 
-If there is a need for an assignment with inline `IF`, the variable or variables to assign must be before the starting `IF`. Otherwise the logic is exactly the same as when [assigning variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#return-values-from-keywords) based on keyword return values. If assignment is used and no branch is run, the variable gets value `None`.
+If there is a need for an assignment with inline `IF`, the variable or variables to assign must be before the starting `IF`. Otherwise the logic is exactly the same as when [assigning variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#return-values-from-keywords) based on keyword return values. If assignment is used and no branch is run, the variable gets value `None`.
 
 ```robotframework
 *** Keywords ***
@@ -720,7 +720,7 @@ Inline IF/ELSE with assignment having multiple variables
 
 ### Nested `IF` structures
 
-`IF` structures can be nested with each others and with [FOR loops](#for-loops). This is illustrated by the following example using advanced features such as [FOR-IN-ENUMERATE loop](#for-in-enumerate-loop), [named-only arguments with user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#named-only-arguments-with-user-keywords) and [inline Python evaluation](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#inline-python-evaluation) syntax (`${{len(${items})}}`):
+`IF` structures can be nested with each others and with [FOR loops](#for-loops). This is illustrated by the following example using advanced features such as [FOR-IN-ENUMERATE loop](#for-in-enumerate-loop), [named-only arguments with user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#named-only-arguments-with-user-keywords) and [inline Python evaluation](https://robotframework.org/manual-test/beta/syntax/variables/index.md#inline-python-evaluation) syntax (`${{len(${items})}}`):
 
 ```robotframework
 *** Keywords ***
@@ -758,7 +758,7 @@ Multiple items
 
 There are also other methods to execute keywords conditionally:
 
-- The name of the keyword used as a setup or a teardown with [suites](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-setup-and-teardown), [tests](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#test-setup-and-teardown) and [keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#user-keyword-setup-and-teardown) can be specified using a variable. This facilitates changing them, for example, from the command line.
+- The name of the keyword used as a setup or a teardown with [suites](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-setup-and-teardown), [tests](https://robotframework.org/manual-test/beta/syntax/tests/index.md#test-setup-and-teardown) and [keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#user-keyword-setup-and-teardown) can be specified using a variable. This facilitates changing them, for example, from the command line.
 - The [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword `Run Keyword` takes a keyword to actually execute as an argument and it can thus be a variable. The value of the variable can, for example, be got dynamically from an earlier keyword or given from the command line.
 - The [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keywords `Run Keyword If` and `Run Keyword Unless` execute a named keyword only if a certain expression is true or false, respectively. The new `IF/ELSE` syntax explained above is generally recommended, though.
 - Another [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword, `Set Variable If`, can be used to set variables dynamically based on a given expression.
@@ -766,13 +766,13 @@ There are also other methods to execute keywords conditionally:
 
 ## `TRY/EXCEPT` syntax
 
-When a keyword fails, Robot Framework's default behavior is to stop the current test and executes its possible [teardown](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#test-setup-and-teardown). There can, however, be needs to handle these failures during execution as well. Robot Framework 5.0 introduces native `TRY/EXCEPT` syntax for this purpose, but there also [other ways to handle errors](#other-ways-to-handle-errors).
+When a keyword fails, Robot Framework's default behavior is to stop the current test and executes its possible [teardown](https://robotframework.org/manual-test/beta/syntax/tests/index.md#test-setup-and-teardown). There can, however, be needs to handle these failures during execution as well. Robot Framework 5.0 introduces native `TRY/EXCEPT` syntax for this purpose, but there also [other ways to handle errors](#other-ways-to-handle-errors).
 
 Robot Framework's `TRY/EXCEPT` syntax is inspired by Python's [exception handling](https://docs.python.org/tutorial/errors.html#handling-exceptions) syntax. It has same `TRY`, `EXCEPT`, `ELSE` and `FINALLY` branches as Python and they also mostly work the same way. A difference is that Python uses lower case `try`, `except`, etc. but with Robot Framework all this kind of syntax must use upper case letters. A bigger difference is that with Python exceptions are objects and with Robot Framework you are dealing with error messages as strings.
 
 > **Note**
 >
-> It is not possible to catch errors caused by invalid syntax or errors that [stop the whole execution](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#stopping-test-execution-gracefully).
+> It is not possible to catch errors caused by invalid syntax or errors that [stop the whole execution](https://robotframework.org/manual-test/beta/execution/tests/index.md#stopping-test-execution-gracefully).
 
 ### Catching exceptions with `EXCEPT`
 
@@ -881,7 +881,7 @@ Explicit exact match
 
 > **Note**
 >
-> Remember that the backslash character often used with regular expressions is an [escape character](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#escaping) in Robot Framework data. It thus needs to be escaped with another backslash when using it in regular expressions.
+> Remember that the backslash character often used with regular expressions is an [escape character](https://robotframework.org/manual-test/beta/syntax/data/index.md#escaping) in Robot Framework data. It thus needs to be escaped with another backslash when using it in regular expressions.
 
 ### Capturing error message
 
@@ -938,7 +938,7 @@ Handle everything
 
 ### Using `FINALLY` to execute keywords regardless are there errors or not
 
-Optional `FINALLY` branches make it possible to execute keywords both when there is an error and when there is not. They are thus suitable for cleaning up after a keyword execution somewhat similarly as [teardowns](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#test-setup-and-teardown). There can be only one `FINALLY` branch and it must always be last. They can be used in combination with `EXCEPT` and `ELSE` branches and having also `TRY/FINALLY` structure is possible:
+Optional `FINALLY` branches make it possible to execute keywords both when there is an error and when there is not. They are thus suitable for cleaning up after a keyword execution somewhat similarly as [teardowns](https://robotframework.org/manual-test/beta/syntax/tests/index.md#test-setup-and-teardown). There can be only one `FINALLY` branch and it must always be last. They can be used in combination with `EXCEPT` and `ELSE` branches and having also `TRY/FINALLY` structure is possible:
 
 ```robotframework
 *** Test Cases ***
@@ -969,8 +969,8 @@ There are also other methods to execute keywords conditionally:
 - The [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword `Run Keyword And Expect Error` executes a named keyword and expects that it fails with a specified error message. It is basically the same as using `TRY/EXCEPT` with a specified message. The syntax to specify the error message is also identical except that this keyword uses glob pattern matching, not exact match, by default. Using the native `TRY/EXCEPT` functionality is generally recommended unless there is a need to support older Robot Framework versions that do not support it.
 - The [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword `Run Keyword And Ignore Error` executes a named keyword and returns its status as string `PASS` or `FAIL` along with possible return value or error message. It is basically the same as using `TRY/EXCEPT/ELSE` so that `EXCEPT` catches all errors. Using the native syntax is recommended unless old Robot Framework versions need to be supported.
 - The [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword `Run Keyword And Return Status` executes a named keyword and returns its status as a Boolean true or false. It is a wrapper for the aforementioned `Run Keyword And Ignore Error`. The native syntax is nowadays recommended instead.
-- [Test teardowns](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#test-teardown) and [keyword teardowns](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#user-keyword-teardown) can be used for cleaning up activities similarly as `FINALLY` branches.
-- When keywords are implemented in Python based [libraries](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#using-test-libraries), all Python's error handling features are readily available. This is the recommended approach especially if needed logic gets more complicated.
+- [Test teardowns](https://robotframework.org/manual-test/beta/execution/tests/index.md#test-teardown) and [keyword teardowns](https://robotframework.org/manual-test/beta/execution/tests/index.md#user-keyword-teardown) can be used for cleaning up activities similarly as `FINALLY` branches.
+- When keywords are implemented in Python based [libraries](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#using-test-libraries), all Python's error handling features are readily available. This is the recommended approach especially if needed logic gets more complicated.
 
 ## `GROUP` syntax
 
@@ -1012,7 +1012,7 @@ Nesting
 
 As the above examples demonstrates, groups can have a name, but the name is optional. Groups can also be nested freely with each others and with other control structures.
 
-[User keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords) are in general recommended over the `GROUP` syntax, because they are reusable and because they simplify tests or keywords where they are used by hiding and encapsulating lower level details. In the log file user keywords and groups look the same, though, except that instead of a `KEYWORD` label there is a `GROUP` label.
+[User keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords) are in general recommended over the `GROUP` syntax, because they are reusable and because they simplify tests or keywords where they are used by hiding and encapsulating lower level details. In the log file user keywords and groups look the same, though, except that instead of a `KEYWORD` label there is a `GROUP` label.
 
 All groups within a test or a keyword share the same variable namespace. This means that, unlike when using keywords, there is no need to use arguments or return values for sharing values. This can be a benefit in simple cases, but if there are lot of variables, the benefit can turn into a problem and cause a huge mess.
 
@@ -1022,7 +1022,7 @@ All groups within a test or a keyword share the same variable namespace. This me
 
 ### `GROUP` with templates
 
-The `GROUP` syntax can be used for grouping iterations with [test templates](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#test-templates):
+The `GROUP` syntax can be used for grouping iterations with [test templates](https://robotframework.org/manual-test/beta/syntax/tests/index.md#test-templates):
 
 ```robotframework
 *** Settings ***
@@ -1053,7 +1053,7 @@ Upper case should be
 
 ### Programmatic usage
 
-One of the primary usages for groups is making it possible to create structured tests and user keywords programmatically. For example, the following [pre-run modifier](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md#pre-run-modifier) adds a group with two keywords at the end of each modified test. Groups can be added also by [listeners](https://robotframework.org/robotframework-manual/beta/extend/listeners/index.md#listener-interface) that use the [listener API version 3](https://robotframework.org/robotframework-manual/beta/extend/listeners/index.md#listener-version-3).
+One of the primary usages for groups is making it possible to create structured tests and user keywords programmatically. For example, the following [pre-run modifier](https://robotframework.org/manual-test/beta/execution/configuration/index.md#pre-run-modifier) adds a group with two keywords at the end of each modified test. Groups can be added also by [listeners](https://robotframework.org/manual-test/beta/extend/listeners/index.md#listener-interface) that use the [listener API version 3](https://robotframework.org/manual-test/beta/extend/listeners/index.md#listener-version-3).
 
 ```python
 from robot.api import SuiteVisitor

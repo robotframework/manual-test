@@ -8,7 +8,7 @@ Robot Framework supports external parsers that can handle custom data formats or
 
 ## Taking parsers into use
 
-Parsers are taken into use from the command line with the `--parser` option using exactly the same semantics as with [listeners](https://robotframework.org/robotframework-manual/beta/extend/listeners/index.md#registering-listeners-from-command-line). This includes specifying parsers as names or paths, giving arguments to parser classes, and so on:
+Parsers are taken into use from the command line with the `--parser` option using exactly the same semantics as with [listeners](https://robotframework.org/manual-test/beta/extend/listeners/index.md#registering-listeners-from-command-line). This includes specifying parsers as names or paths, giving arguments to parser classes, and so on:
 
 ```text
 robot --parser MyParser tests.custom
@@ -32,13 +32,13 @@ Also extensions containing multiple parts like `.example.ext` or `.robot.zip` ar
 
 ### `parse` method
 
-The mandatory `parse` method is responsible for parsing [suite files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-files). It is called with each parsed file that has an extension that the parser supports. The method must return a [TestSuite](https://robot-framework.readthedocs.org/en/master/autodoc/robot.running.html#robot.running.model.TestSuite) object.
+The mandatory `parse` method is responsible for parsing [suite files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-files). It is called with each parsed file that has an extension that the parser supports. The method must return a [TestSuite](https://robot-framework.readthedocs.org/en/master/autodoc/robot.running.html#robot.running.model.TestSuite) object.
 
-In simple cases `parse` can be implemented so that it accepts just a single argument that is a [pathlib.Path](https://docs.python.org/library/pathlib.html) object pointing to the file to parse. If the parser is interested in defaults for `Test Setup`, `Test Teardown`, `Test Tags` and `Test Timeout` set in higher level [suite initialization files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-initialization-files), the `parse` method must accept two arguments. In that case the second argument is a [TestDefaults](https://robot-framework.readthedocs.io/en/master/autodoc/robot.running.builder.html#robot.running.builder.settings.TestDefaults) object.
+In simple cases `parse` can be implemented so that it accepts just a single argument that is a [pathlib.Path](https://docs.python.org/library/pathlib.html) object pointing to the file to parse. If the parser is interested in defaults for `Test Setup`, `Test Teardown`, `Test Tags` and `Test Timeout` set in higher level [suite initialization files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-initialization-files), the `parse` method must accept two arguments. In that case the second argument is a [TestDefaults](https://robot-framework.readthedocs.io/en/master/autodoc/robot.running.builder.html#robot.running.builder.settings.TestDefaults) object.
 
 ### `parse_init` method
 
-The optional `parse_init` method is responsible for parsing [suite initialization files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-initialization-files) i.e. files in format `__init__.ext` where `.ext` is an extension supported by the parser. The method must return a [TestSuite](https://robot-framework.readthedocs.org/en/master/autodoc/robot.running.html#robot.running.model.TestSuite) object representing the whole directory. Suites created from child suite files and directories will be added to its child suites.
+The optional `parse_init` method is responsible for parsing [suite initialization files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-initialization-files) i.e. files in format `__init__.ext` where `.ext` is an extension supported by the parser. The method must return a [TestSuite](https://robot-framework.readthedocs.org/en/master/autodoc/robot.running.html#robot.running.model.TestSuite) object representing the whole directory. Suites created from child suite files and directories will be added to its child suites.
 
 Also `parse_init` can be implemented so that it accepts one or two arguments, depending on is it interested in test related default values or not. If it accepts defaults, it can manipulate the passed [TestDefaults](https://robot-framework.readthedocs.io/en/master/autodoc/robot.running.builder.html#robot.running.builder.settings.TestDefaults) object and changes are seen when parsing child suite files.
 

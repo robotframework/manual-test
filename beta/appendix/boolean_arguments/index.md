@@ -1,6 +1,6 @@
 # Boolean arguments
 
-Many keywords in Robot Framework [standard libraries](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#using-standard-libraries) accept arguments that are handled as Boolean values true or false. If such an argument is given as a string, it is considered false if it is an empty string or equal to `FALSE`, `NONE`, `NO`, `OFF` or `0`, case-insensitively. Other strings are considered true unless the keyword documentation explicitly states otherwise. Other argument types are evaluated according to the same [rules as in Python](https://docs.python.org/3/library/stdtypes.html#truth-value-testing).
+Many keywords in Robot Framework [standard libraries](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#using-standard-libraries) accept arguments that are handled as Boolean values true or false. If such an argument is given as a string, it is considered false if it is an empty string or equal to `FALSE`, `NONE`, `NO`, `OFF` or `0`, case-insensitively. Other strings are considered true unless the keyword documentation explicitly states otherwise. Other argument types are evaluated according to the same [rules as in Python](https://docs.python.org/3/library/stdtypes.html#truth-value-testing).
 
 ```robotframework
 *** Keywords ***

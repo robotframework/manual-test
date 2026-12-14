@@ -1,6 +1,6 @@
 # Configuring execution
 
-This section explains different command line options that can be used for configuring the [test execution](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md#starting-test-execution) or [post-processing outputs](https://robotframework.org/robotframework-manual/beta/execution/post_processing/index.md#post-processing-outputs). Options related to the generated [execution artifacts](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#execution-artifacts) are discussed in the next section.
+This section explains different command line options that can be used for configuring the [test execution](https://robotframework.org/manual-test/beta/execution/basics/index.md#starting-test-execution) or [post-processing outputs](https://robotframework.org/manual-test/beta/execution/post_processing/index.md#post-processing-outputs). Options related to the generated [execution artifacts](https://robotframework.org/manual-test/beta/execution/results/index.md#execution-artifacts) are discussed in the next section.
 
 ## Selecting files to parse
 
@@ -8,10 +8,10 @@ This section explains different command line options that can be used for config
 
 When executing individual files, Robot Framework tries to parse and run them regardless the name or the file extension. What parser to use depends on the extension:
 
-- `.robot` files and files that are not recognized are parsed using the normal [Robot Framework parser](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#supported-file-formats).
-- `.rst` and `.rest` files are parsed using the [reStructuredText parser](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#restructuredtext-data-format).
-- `.md` and `.markdown` files are parsed using the [Markdown parser](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#markdown-data-format).
-- `.rbt` and `.json` files are parsed using the [JSON parser](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#json-data-format).
+- `.robot` files and files that are not recognized are parsed using the normal [Robot Framework parser](https://robotframework.org/manual-test/beta/syntax/data/index.md#supported-file-formats).
+- `.rst` and `.rest` files are parsed using the [reStructuredText parser](https://robotframework.org/manual-test/beta/syntax/data/index.md#restructuredtext-data-format).
+- `.md` and `.markdown` files are parsed using the [Markdown parser](https://robotframework.org/manual-test/beta/syntax/data/index.md#markdown-data-format).
+- `.rbt` and `.json` files are parsed using the [JSON parser](https://robotframework.org/manual-test/beta/syntax/data/index.md#json-data-format).
 - Files supported by [custom parsers](#using-custom-parsers) are parsed by a matching parser.
 
 Examples:
@@ -26,13 +26,13 @@ robot x.robot y.rst    # Parse both files using an appropriate parser.
 
 ### Included and excluded files
 
-When executing a [directory](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-directories), files and directories are parsed using the following rules:
+When executing a [directory](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-directories), files and directories are parsed using the following rules:
 
 - All files and directories starting with a dot (`.`) or an underscore (`_`) are ignored.
-- `.robot` files are parsed using the normal [Robot Framework parser](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#supported-file-formats).
-- `.robot.rst` files are parsed using the [reStructuredText parser](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#restructuredtext-data-format).
-- `.robot.md` files are parsed using the [Markdown parser](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#markdown-data-format).
-- `.rbt` files are parsed using the [JSON parser](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#json-data-format).
+- `.robot` files are parsed using the normal [Robot Framework parser](https://robotframework.org/manual-test/beta/syntax/data/index.md#supported-file-formats).
+- `.robot.rst` files are parsed using the [reStructuredText parser](https://robotframework.org/manual-test/beta/syntax/data/index.md#restructuredtext-data-format).
+- `.robot.md` files are parsed using the [Markdown parser](https://robotframework.org/manual-test/beta/syntax/data/index.md#markdown-data-format).
+- `.rbt` files are parsed using the [JSON parser](https://robotframework.org/manual-test/beta/syntax/data/index.md#json-data-format).
 - Files supported by [custom parsers](#using-custom-parsers) are parsed by a matching parser.
 - Other files are ignored unless parsing them has been enabled by using the `--parseinclude` or `--extension` options discussed in the subsequent sections.
 
@@ -53,17 +53,17 @@ robot -I tests/example.robot tests             # Parse only `tests/example.robot
 robot --parseinclude tests/example tests       # Parse files under `tests/example` directory, recursively.
 ```
 
-Values used with `--parseinclude` are case-insensitive and support [glob patterns](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md#simple-patterns) like `example_*.robot`. There are, however, two small differences compared to how patterns typically work with Robot Framework:
+Values used with `--parseinclude` are case-insensitive and support [glob patterns](https://robotframework.org/manual-test/beta/execution/basics/index.md#simple-patterns) like `example_*.robot`. There are, however, two small differences compared to how patterns typically work with Robot Framework:
 
 - `*` matches only a single path segment. For example, `path/*/tests.robot` matches `path/to/tests.robot` but not `path/to/nested/tests.robot`.
 - `**` can be used to enable recursive matching. For example, `path/**/tests.robot` matches both `path/to/tests.robot` and `path/to/nested/tests.robot`.
 
 If the pattern contains an extension, files with that extension are parsed even if they by [default would not be](#included-and-excluded-files). What parser to use depends on the used extension:
 
-- `.rst` and `.rest` files are parsed using the [reStructuredText parser](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#restructuredtext-data-format).
-- `.md` and `.markdown` files are parsed using the [Markdown parser](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#markdown-data-format).
-- `.json` files are parsed using the [JSON parser](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#json-data-format).
-- Other files are parsed using the normal [Robot Framework parser](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md#supported-file-formats).
+- `.rst` and `.rest` files are parsed using the [reStructuredText parser](https://robotframework.org/manual-test/beta/syntax/data/index.md#restructuredtext-data-format).
+- `.md` and `.markdown` files are parsed using the [Markdown parser](https://robotframework.org/manual-test/beta/syntax/data/index.md#markdown-data-format).
+- `.json` files are parsed using the [JSON parser](https://robotframework.org/manual-test/beta/syntax/data/index.md#json-data-format).
+- Other files are parsed using the normal [Robot Framework parser](https://robotframework.org/manual-test/beta/syntax/data/index.md#supported-file-formats).
 
 Notice that when you use a pattern like `*.robot` and there exists a file that matches the pattern in the execution directory, the shell may resolve the pattern before Robot Framework is called and the value passed to it is the file name, not the original pattern. In such cases you need to quote or escape the pattern like `'*.robot'` or `\*.robot`.
 
@@ -91,15 +91,15 @@ Because the `--parseinclude` option is more powerful and covers all same use cas
 
 ### Using custom parsers
 
-External parsers can parse files that Robot Framework does not recognize otherwise. For more information about creating and using such parsers see the [Parser interface](https://robotframework.org/robotframework-manual/beta/extend/parsing/index.md#parser-interface) section.
+External parsers can parse files that Robot Framework does not recognize otherwise. For more information about creating and using such parsers see the [Parser interface](https://robotframework.org/manual-test/beta/extend/parsing/index.md#parser-interface) section.
 
 ## Selecting test cases
 
-Robot Framework offers several command line options for selecting which test cases to execute. The same options work also when [executing tasks](https://robotframework.org/robotframework-manual/beta/execution/tasks/index.md#executing-tasks) and when post-processing outputs with [Rebot](https://robotframework.org/robotframework-manual/beta/execution/post_processing/index.md#rebot).
+Robot Framework offers several command line options for selecting which test cases to execute. The same options work also when [executing tasks](https://robotframework.org/manual-test/beta/execution/tasks/index.md#executing-tasks) and when post-processing outputs with [Rebot](https://robotframework.org/manual-test/beta/execution/post_processing/index.md#rebot).
 
 ### By test names
 
-The easiest way to select only some tests to be run is using the `--test (-t)` option. As the name implies, it can be used for selecting tests by their names. Given names are case, space and underscore insensitive and they also support [simple patterns](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md#simple-patterns). The option can be used multiple times to match multiple tests:
+The easiest way to select only some tests to be run is using the `--test (-t)` option. As the name implies, it can be used for selecting tests by their names. Given names are case, space and underscore insensitive and they also support [simple patterns](https://robotframework.org/manual-test/beta/execution/basics/index.md#simple-patterns). The option can be used multiple times to match multiple tests:
 
 ```text
 --test Example                   # Match only tests with name 'Example'.
@@ -119,11 +119,11 @@ Notice that when the given name includes a suite name, it must match the whole s
 
 Using the `--test` option is convenient when only a few tests needs to be selected. A common use case is running just the test that is currently being worked on. If a bigger number of tests needs to be selected, it is typically easier to select them [by suite names](#by-suite-names) or [by tag names](#by-tag-names).
 
-When [executing tasks](https://robotframework.org/robotframework-manual/beta/execution/tasks/index.md#executing-tasks), it is possible to use the `--task` option as an alias for `--test`.
+When [executing tasks](https://robotframework.org/manual-test/beta/execution/tasks/index.md#executing-tasks), it is possible to use the `--task` option as an alias for `--test`.
 
 ### By suite names
 
-Tests can be selected also by suite names with the `--suite (-s)` option that selects all tests in matching suites. Similarly as with `--test`, given names are case, space and underscore insensitive and support [simple patterns](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md#simple-patterns). To pinpoint a suite more precisely, it is possible to prefix the name with the parent suite name:
+Tests can be selected also by suite names with the `--suite (-s)` option that selects all tests in matching suites. Similarly as with `--test`, given names are case, space and underscore insensitive and support [simple patterns](https://robotframework.org/manual-test/beta/execution/basics/index.md#simple-patterns). To pinpoint a suite more precisely, it is possible to prefix the name with the parent suite name:
 
 ```text
 --suite Example                  # Match only suites with name 'Example'.
@@ -145,7 +145,7 @@ If both `--suite` and `--test` options are used, only the specified tests in spe
 --suite mysuite --test mytest    # Match test 'mytest' if its inside suite 'mysuite'.
 ```
 
-Using the `--suite` option is more or less the same as executing the appropriate suite file or directory directly. The main difference is that if a file or directory is run directly, possible higher level [suite initialization files](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-initialization-files) are ignored:
+Using the `--suite` option is more or less the same as executing the appropriate suite file or directory directly. The main difference is that if a file or directory is run directly, possible higher level [suite initialization files](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-initialization-files) are ignored:
 
 ```text
 # Root suite is 'Tests' and its possible initialization file is used.
@@ -159,7 +159,7 @@ Prior to Robot Framework 6.1, files not matching the `--suite` option were not p
 
 ### By tag names
 
-It is possible to include and exclude test cases by [tag](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#tagging-test-cases) names with the `--include (-i)` and `--exclude (-e)` options, respectively. If the `--include` option is used, only test cases having a matching tag are selected, and with the `--exclude` option test cases having a matching tag are not. If both are used, only tests with a tag matching the former option, and not with a tag matching the latter, are selected:
+It is possible to include and exclude test cases by [tag](https://robotframework.org/manual-test/beta/syntax/tests/index.md#tagging-test-cases) names with the `--include (-i)` and `--exclude (-e)` options, respectively. If the `--include` option is used, only test cases having a matching tag are selected, and with the `--exclude` option test cases having a matching tag are not. If both are used, only tests with a tag matching the former option, and not with a tag matching the latter, are selected:
 
 ```text
 --include example
@@ -169,7 +169,7 @@ It is possible to include and exclude test cases by [tag](https://robotframework
 
 Both `--include` and `--exclude` can be used several times to match multiple tags. In that case a test is selected if it has a tag that matches any included tags, and also has no tag that matches any excluded tags.
 
-In addition to specifying a tag to match fully, it is possible to use [tag patterns](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md#tag-patterns) where `*` and `?` are wildcards and `AND`, `OR`, and `NOT` operators can be used for combining individual tags or patterns together:
+In addition to specifying a tag to match fully, it is possible to use [tag patterns](https://robotframework.org/manual-test/beta/execution/basics/index.md#tag-patterns) where `*` and `?` are wildcards and `AND`, `OR`, and `NOT` operators can be used for combining individual tags or patterns together:
 
 ```text
 --include feature-4?
@@ -179,7 +179,7 @@ In addition to specifying a tag to match fully, it is possible to use [tag patte
 --include fooNOTbar
 ```
 
-Another way to exclude tests by tags is using the `robot:exclude` [reserved tag](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#reserved-tags). This tag can also be set using a variable, which allows excluding test dynamically during execution.
+Another way to exclude tests by tags is using the `robot:exclude` [reserved tag](https://robotframework.org/manual-test/beta/syntax/tests/index.md#reserved-tags). This tag can also be set using a variable, which allows excluding test dynamically during execution.
 
 ```robotframework
 *** Variables ***
@@ -226,7 +226,7 @@ Options `--include` and `--exclude` can be used in combination with `--suite` an
 
 ### Re-executing failed test cases
 
-Command line option `--rerunfailed (-R)` can be used to select all failed tests from an earlier [output file](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#output-file) for re-execution. This option is useful, for example, if running all tests takes a lot of time and one wants to iteratively fix failing test cases.
+Command line option `--rerunfailed (-R)` can be used to select all failed tests from an earlier [output file](https://robotframework.org/manual-test/beta/execution/results/index.md#output-file) for re-execution. This option is useful, for example, if running all tests takes a lot of time and one wants to iteratively fix failing test cases.
 
 ```text
 robot tests                             # first execute all tests
@@ -239,11 +239,11 @@ It is an error if the output contains no failed tests, but this behavior can be 
 
 > **Tip**
 >
-> Re-execution results and original results can be [merged together](https://robotframework.org/robotframework-manual/beta/execution/post_processing/index.md#merging-results) using the `--merge` command line option.
+> Re-execution results and original results can be [merged together](https://robotframework.org/manual-test/beta/execution/post_processing/index.md#merging-results) using the `--merge` command line option.
 
 ### Re-executing failed test suites
 
-Command line option `--rerunfailedsuites (-S)` can be used to select all failed suites from an earlier [output file](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#output-file) for re-execution. Like `--rerunfailed (-R)`, this option is useful when full test execution takes a lot of time. Note that all tests from a failed test suite will be re-executed, even passing ones. This option is useful when the tests in a test suite depends on each other.
+Command line option `--rerunfailedsuites (-S)` can be used to select all failed suites from an earlier [output file](https://robotframework.org/manual-test/beta/execution/results/index.md#output-file) for re-execution. Like `--rerunfailed (-R)`, this option is useful when full test execution takes a lot of time. Note that all tests from a failed test suite will be re-executed, even passing ones. This option is useful when the tests in a test suite depends on each other.
 
 Behind the scenes this option selects the failed suites as they would have been selected individually with the `--suite` option. It is possible to further fine-tune the list of selected tests by using `--test`, `--suite`, `--include` and `--exclude` options.
 
@@ -257,7 +257,7 @@ By default when no tests match the selection criteria test execution fails with 
 
 Because no outputs are generated, this behavior can be problematic if tests are executed and results processed automatically. Luckily a command line option `--RunEmptySuite` (case-insensitive) can be used to force the suite to be executed also in this case. As a result normal outputs are created but show zero executed tests. The same option can be used also to alter the behavior when an empty directory or a test case file containing no tests is executed.
 
-Similar situation can occur also when processing output files with [Rebot](https://robotframework.org/robotframework-manual/beta/execution/post_processing/index.md#rebot). It is possible that no test match the used filtering criteria or that the output file contained no tests to begin with. By default executing Rebot fails in these cases, but it has a separate `--ProcessEmptySuite` option that can be used to alter the behavior. In practice this option works the same way as `--RunEmptySuite` when running tests.
+Similar situation can occur also when processing output files with [Rebot](https://robotframework.org/manual-test/beta/execution/post_processing/index.md#rebot). It is possible that no test match the used filtering criteria or that the output file contained no tests to begin with. By default executing Rebot fails in these cases, but it has a separate `--ProcessEmptySuite` option that can be used to alter the behavior. In practice this option works the same way as `--RunEmptySuite` when running tests.
 
 > **Note**
 >
@@ -267,7 +267,7 @@ Similar situation can occur also when processing output files with [Rebot](https
 
 ### Setting suite name
 
-When Robot Framework parses test data, [suite names](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-name) are created from file and directory names. The name of the top-level test suite can, however, be overridden with the command line option `--name (-N)`:
+When Robot Framework parses test data, [suite names](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-name) are created from file and directory names. The name of the top-level test suite can, however, be overridden with the command line option `--name (-N)`:
 
 ```text
 robot --name "Custom name" tests.robot
@@ -275,7 +275,7 @@ robot --name "Custom name" tests.robot
 
 ### Setting suite documentation
 
-In addition to [defining documentation in the test data](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#suite-documentation), documentation of the top-level suite can be given from the command line with the option `--doc (-D)`. The value can contain simple [HTML formatting](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#documentation-formatting) and must be quoted if it contains spaces.
+In addition to [defining documentation in the test data](https://robotframework.org/manual-test/beta/syntax/suites/index.md#suite-documentation), documentation of the top-level suite can be given from the command line with the option `--doc (-D)`. The value can contain simple [HTML formatting](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#documentation-formatting) and must be quoted if it contains spaces.
 
 If the given documentation is a relative or absolute path pointing to an existing file, the actual documentation will be read from that file. This is especially convenient if the externally specified documentation is long or contains multiple lines.
 
@@ -294,7 +294,7 @@ robot --doc doc.txt tests.robot    # Documentation read from doc.txt if it exits
 
 ### Setting free suite metadata
 
-[Free suite metadata](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#free-suite-metadata) may also be given from the command line with the option `--metadata (-M)`. The argument must be in the format `name:value`, where `name` the name of the metadata to set and `value` is its value. The value can contain simple [HTML formatting](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md#documentation-formatting) and the whole argument must be quoted if it contains spaces. This option may be used several times to set multiple metadata values.
+[Free suite metadata](https://robotframework.org/manual-test/beta/syntax/suites/index.md#free-suite-metadata) may also be given from the command line with the option `--metadata (-M)`. The argument must be in the format `name:value`, where `name` the name of the metadata to set and `value` is its value. The value can contain simple [HTML formatting](https://robotframework.org/manual-test/beta/appendix/doc_format/index.md#documentation-formatting) and the whole argument must be quoted if it contains spaces. This option may be used several times to set multiple metadata values.
 
 If the given value is a relative or absolute path pointing to an existing file, the actual value will be read from that file. This is especially convenient if the value is long or contains multiple lines. If the value should be a path to an existing file, not read from that file, the value must be separated with a space from the `name:` part.
 
@@ -319,21 +319,21 @@ The command line option `--settag (-G)` can be used to set the given tag to all 
 
 ## Configuring where to search libraries and other extensions
 
-When Robot Framework imports a [test library](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#specifying-library-to-import), [listener](#setting-listeners), or some other Python based extension, it uses the Python interpreter to import the module containing the extension from the system. The list of locations where modules are looked for is called *the module search path*, and its contents can be configured using different approaches explained in this section.
+When Robot Framework imports a [test library](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#specifying-library-to-import), [listener](#setting-listeners), or some other Python based extension, it uses the Python interpreter to import the module containing the extension from the system. The list of locations where modules are looked for is called *the module search path*, and its contents can be configured using different approaches explained in this section.
 
-Robot Framework uses Python's module search path also when importing [resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md#taking-resource-files-into-use) and [variable files](https://robotframework.org/robotframework-manual/beta/syntax/variable_files/index.md#taking-variable-files-into-use) if the specified path does not match any file directly.
+Robot Framework uses Python's module search path also when importing [resource files](https://robotframework.org/manual-test/beta/syntax/resource_files/index.md#taking-resource-files-into-use) and [variable files](https://robotframework.org/manual-test/beta/syntax/variable_files/index.md#taking-variable-files-into-use) if the specified path does not match any file directly.
 
-The module search path being set correctly so that libraries and other extensions are found is a requirement for successful test execution. If you need to customize it using approaches explained below, it is often a good idea to create a custom [start-up script](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md#start-up-script).
+The module search path being set correctly so that libraries and other extensions are found is a requirement for successful test execution. If you need to customize it using approaches explained below, it is often a good idea to create a custom [start-up script](https://robotframework.org/manual-test/beta/execution/basics/index.md#start-up-script).
 
 ### Locations automatically in module search path
 
-Python interpreters have their own standard library as well as a directory where third party modules are installed automatically in the module search path. This means that test libraries [packaged using Python's own packaging system](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#packaging-libraries) are automatically installed so that they can be imported without any additional configuration.
+Python interpreters have their own standard library as well as a directory where third party modules are installed automatically in the module search path. This means that test libraries [packaged using Python's own packaging system](https://robotframework.org/manual-test/beta/extend/libraries/index.md#packaging-libraries) are automatically installed so that they can be imported without any additional configuration.
 
 ### `PYTHONPATH`
 
 Python reads additional locations to be added to the module search path from `PYTHONPATH` environment variables. If you want to specify more than one location in any of them, you need to separate the locations with a colon on UNIX-like machines (e.g. `/opt/libs:$HOME/testlibs`) and with a semicolon on Windows (e.g. `D:\libs;%HOMEPATH%\testlibs`).
 
-Environment variables can be configured permanently system wide or so that they affect only a certain user. Alternatively they can be set temporarily before running a command, something that works extremely well in custom [start-up scripts](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md#start-up-scripts).
+Environment variables can be configured permanently system wide or so that they affect only a certain user. Alternatively they can be set temporarily before running a command, something that works extremely well in custom [start-up scripts](https://robotframework.org/manual-test/beta/execution/basics/index.md#start-up-scripts).
 
 ### Using `--pythonpath` option
 
@@ -361,7 +361,7 @@ Python interpreters store the module search path they use as a list of strings i
 
 ## Setting variables
 
-[Variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#variables) can be set from the command line either [individually](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md#command-line-variables) using the `--variable (-v)` option or through [variable files](https://robotframework.org/robotframework-manual/beta/syntax/variable_files/index.md#variable-files) with the `--variablefile (-V)` option. Variables and variable files are explained in separate chapters, but the following examples illustrate how to use these options:
+[Variables](https://robotframework.org/manual-test/beta/syntax/variables/index.md#variables) can be set from the command line either [individually](https://robotframework.org/manual-test/beta/syntax/variables/index.md#command-line-variables) using the `--variable (-v)` option or through [variable files](https://robotframework.org/manual-test/beta/syntax/variable_files/index.md#variable-files) with the `--variablefile (-V)` option. Variables and variable files are explained in separate chapters, but the following examples illustrate how to use these options:
 
 ```text
 --variable name:value
@@ -381,9 +381,9 @@ The dry run execution may fail for following reasons:
 - Using keywords with wrong number of arguments.
 - Using user keywords that have invalid syntax.
 
-In addition to these failures, normal [execution errors](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md#errors-and-warnings-during-execution) are shown, for example, when test library or resource file imports cannot be resolved.
+In addition to these failures, normal [execution errors](https://robotframework.org/manual-test/beta/execution/basics/index.md#errors-and-warnings-during-execution) are shown, for example, when test library or resource file imports cannot be resolved.
 
-It is possible to disable dry run validation of specific [user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#creating-user-keywords) by adding a special `robot:no-dry-run` [keyword tag](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md#user-keyword-tags) to them. This is useful if a keyword fails in the dry run mode for some reason, but work fine when executed normally.
+It is possible to disable dry run validation of specific [user keywords](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#creating-user-keywords) by adding a special `robot:no-dry-run` [keyword tag](https://robotframework.org/manual-test/beta/syntax/user_keywords/index.md#user-keyword-tags) to them. This is useful if a keyword fails in the dry run mode for some reason, but work fine when executed normally.
 
 ## Randomizing execution order
 
@@ -405,7 +405,7 @@ The test execution order can be randomized using option `--randomize <what>[:<se
 
   Neither execution order of test nor suites is randomized. This value can be used to override the earlier value set with `--randomize`.
 
-It is possible to give a custom seed to initialize the random generator. This is useful if you want to re-run tests using the same order as earlier. The seed is given as part of the value for `--randomize` in format `<what>:<seed>` and it must be an integer. If no seed is given, it is generated randomly. The executed top level test suite automatically gets [metadata](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md#free-suite-metadata) named `Randomized` that tells both what was randomized and what seed was used.
+It is possible to give a custom seed to initialize the random generator. This is useful if you want to re-run tests using the same order as earlier. The seed is given as part of the value for `--randomize` in format `<what>:<seed>` and it must be an integer. If no seed is given, it is generated randomly. The executed top level test suite automatically gets [metadata](https://robotframework.org/manual-test/beta/syntax/suites/index.md#free-suite-metadata) named `Randomized` that tells both what was randomized and what seed was used.
 
 Examples:
 
@@ -420,19 +420,19 @@ If the provided built-in features to modify test data before execution are not e
 
 Pre-run modifiers should be implemented as visitors that can traverse through the executable test suite structure and modify it as needed. The visitor interface is explained as part of the [Robot Framework API documentation](https://robot-framework.readthedocs.org/en/master/autodoc/robot.model.html#module-robot.model.visitor), and it possible to modify executed [test suites](https://robot-framework.readthedocs.org/en/master/autodoc/robot.running.html#robot.running.model.TestSuite), [test cases](https://robot-framework.readthedocs.org/en/master/autodoc/robot.running.html#robot.running.model.TestCase) and [keywords](https://robot-framework.readthedocs.org/en/master/autodoc/robot.running.html#robot.running.model.Keyword) using it. The examples below ought to give an idea of how pre-run modifiers can be used and how powerful this functionality is.
 
-When a pre-run modifier is taken into use on the command line using the `--prerunmodifier` option, it can be specified either as a name of the modifier class or a path to the modifier file. If the modifier is given as a class name, the module containing the class must be in the [module search path](#module-search-path), and if the module name is different than the class name, the given name must include both like `module.ModifierClass`. If the modifier is given as a path, the class name must be same as the file name. For most parts this works exactly like when [importing a test library](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md#specifying-library-to-import).
+When a pre-run modifier is taken into use on the command line using the `--prerunmodifier` option, it can be specified either as a name of the modifier class or a path to the modifier file. If the modifier is given as a class name, the module containing the class must be in the [module search path](#module-search-path), and if the module name is different than the class name, the given name must include both like `module.ModifierClass`. If the modifier is given as a path, the class name must be same as the file name. For most parts this works exactly like when [importing a test library](https://robotframework.org/manual-test/beta/syntax/libraries/index.md#specifying-library-to-import).
 
-If a modifier requires arguments, like the examples below do, they can be specified after the modifier name or path using either a colon (`:`) or a semicolon (`;`) as a separator. If both are used in the value, the one used first is considered to be the actual separator. Starting from Robot Framework 4.0, arguments also support the [named argument syntax](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md#named-argument-syntax) as well as [argument conversion](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#supported-conversions) based on [type hints](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#specifying-argument-types-using-function-annotations) and [default values](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#implicit-argument-types-based-on-default-values) the same way as keywords do.
+If a modifier requires arguments, like the examples below do, they can be specified after the modifier name or path using either a colon (`:`) or a semicolon (`;`) as a separator. If both are used in the value, the one used first is considered to be the actual separator. Starting from Robot Framework 4.0, arguments also support the [named argument syntax](https://robotframework.org/manual-test/beta/syntax/tests/index.md#named-argument-syntax) as well as [argument conversion](https://robotframework.org/manual-test/beta/extend/libraries/index.md#supported-conversions) based on [type hints](https://robotframework.org/manual-test/beta/extend/libraries/index.md#specifying-argument-types-using-function-annotations) and [default values](https://robotframework.org/manual-test/beta/extend/libraries/index.md#implicit-argument-types-based-on-default-values) the same way as keywords do.
 
-If more than one pre-run modifier is needed, they can be specified by using the `--prerunmodifier` option multiple times. If similar modifying is needed before creating logs and reports, [programmatic modification of results](https://robotframework.org/robotframework-manual/beta/execution/results/index.md#programmatic-modification-of-results) can be enabled using the `--prerebotmodifier` option.
+If more than one pre-run modifier is needed, they can be specified by using the `--prerunmodifier` option multiple times. If similar modifying is needed before creating logs and reports, [programmatic modification of results](https://robotframework.org/manual-test/beta/execution/results/index.md#programmatic-modification-of-results) can be enabled using the `--prerebotmodifier` option.
 
 Pre-run modifiers are executed before other configuration affecting the executed test suite and test cases. Most importantly, options related to [selecting test cases](#selecting-test-cases) are processed after modifiers, making it possible to use options like `--include` also with possible dynamically added tests.
 
-Another way to modify tests is using the [listener version 3](https://robotframework.org/robotframework-manual/beta/extend/listeners/index.md#listener-version-3) interface. Modifying the `data` argument passed to the `start_suite` listener method when it is called for the first time has in practice the same effect as using a pre-run modifier. The main difference is that `--include/--exclude` and other such options do not have an effect to the added tests. The main benefit of using listeners is that they allow making modifications dynamically based on what happens during the execution.
+Another way to modify tests is using the [listener version 3](https://robotframework.org/manual-test/beta/extend/listeners/index.md#listener-version-3) interface. Modifying the `data` argument passed to the `start_suite` listener method when it is called for the first time has in practice the same effect as using a pre-run modifier. The main difference is that `--include/--exclude` and other such options do not have an effect to the added tests. The main benefit of using listeners is that they allow making modifications dynamically based on what happens during the execution.
 
 > **Tip**
 >
-> Modifiers are taken into use from the command line exactly the same way as [listeners](https://robotframework.org/robotframework-manual/beta/extend/listeners/index.md#listener-interface). See the [Registering listeners from command line](https://robotframework.org/robotframework-manual/beta/extend/listeners/index.md#registering-listeners-from-command-line) section for more information and examples.
+> Modifiers are taken into use from the command line exactly the same way as [listeners](https://robotframework.org/manual-test/beta/extend/listeners/index.md#listener-interface). See the [Registering listeners from command line](https://robotframework.org/manual-test/beta/extend/listeners/index.md#registering-listeners-from-command-line) section for more information and examples.
 
 ### Example: Select every Xth test
 
@@ -585,11 +585,11 @@ Robot Framework has several built-in console loggers that provide output on diff
 
 - **`dotted`**
 
-  Only show `.` for passed test, `F` for failed tests, `s` for skipped tests and `x` for tests which are skipped because [test execution exit](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md#stopping-test-execution-gracefully). Failed tests are listed separately after execution. This output type makes it easy to see are there any failures during execution even if there would be a lot of tests.
+  Only show `.` for passed test, `F` for failed tests, `s` for skipped tests and `x` for tests which are skipped because [test execution exit](https://robotframework.org/manual-test/beta/execution/tests/index.md#stopping-test-execution-gracefully). Failed tests are listed separately after execution. This output type makes it easy to see are there any failures during execution even if there would be a lot of tests.
 
 - **`quiet`**
 
-  No output except for [errors and warnings](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md#errors-and-warnings).
+  No output except for [errors and warnings](https://robotframework.org/manual-test/beta/extend/libraries/index.md#errors-and-warnings).
 
 - **`none`**
 
@@ -616,11 +616,11 @@ robot --console MyConsole --pythonpath /path/to/consoles tests.robot
 robot --console CustomConsole.py:arg1:arg2 tests.robot
 ```
 
-Custom console loggers receive the same [listener method calls](https://robotframework.org/robotframework-manual/beta/extend/listeners/index.md#listener-interface) as normal listeners. Only methods that are implemented are called — missing methods are silently ignored. This means a minimal console only needs to implement the hooks it is interested in.
+Custom console loggers receive the same [listener method calls](https://robotframework.org/manual-test/beta/extend/listeners/index.md#listener-interface) as normal listeners. Only methods that are implemented are called — missing methods are silently ignored. This means a minimal console only needs to implement the hooks it is interested in.
 
 > **Note**
 >
-> Console loggers should treat the `data` and `result` objects passed to their methods as read-only. Currently live objects are passed so modifications would take effect, but this behavior may change without notice. Use the [Listener interface](https://robotframework.org/robotframework-manual/beta/extend/listeners/index.md#listener-interface) if you need to legitimately modify them.
+> Console loggers should treat the `data` and `result` objects passed to their methods as read-only. Currently live objects are passed so modifications would take effect, but this behavior may change without notice. Use the [Listener interface](https://robotframework.org/manual-test/beta/extend/listeners/index.md#listener-interface) if you need to legitimately modify them.
 >
 > Support for custom console loggers is new in Robot Framework 7.5.
 
@@ -772,4 +772,4 @@ It is possible to configure when markers are used with `--consolemarkers (-K)` o
 
 ## Setting listeners
 
-[Listeners](https://robotframework.org/robotframework-manual/beta/extend/listeners/index.md#listener-interface) can be used to monitor the test execution. When they are taken into use from the command line, they are specified using the `--listener` command line option. The value can either be a path to a listener or a listener name. See the [Listener interface](https://robotframework.org/robotframework-manual/beta/extend/listeners/index.md#listener-interface) section for more details about importing listeners and using them in general.
+[Listeners](https://robotframework.org/manual-test/beta/extend/listeners/index.md#listener-interface) can be used to monitor the test execution. When they are taken into use from the command line, they are specified using the `--listener` command line option. The value can either be a path to a listener or a listener name. See the [Listener interface](https://robotframework.org/manual-test/beta/extend/listeners/index.md#listener-interface) section for more details about importing listeners and using them in general.
