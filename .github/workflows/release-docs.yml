@@ -87,13 +87,24 @@ jobs:
           done
           git push origin gh-pages
 
+      # The old User Guides of earlier releases open from the version menu,
+      # below the Manual's header. See doc/manual/user_guide/shells.py.
+      - name: Update the pages of the old User Guides
+        run: |
+          git worktree add ../gh-pages gh-pages
+          python doc/manual/user_guide/shells.py ../gh-pages
+          git -C ../gh-pages add -A
+          if ! git -C ../gh-pages diff --cached --quiet; then
+            git -C ../gh-pages commit -m "Update the pages of the old User Guides"
+            git -C ../gh-pages push origin gh-pages
+          fi
+
       # llms.txt is looked up at the site root. Publish the latest release there;
       # its links point to the pages of that version. A separate push, so that
       # a failure here leaves the deployed release in place.
       - name: Copy llms.txt to the site root
         if: env.LATEST == 'true'
         run: |
-          git worktree add ../gh-pages gh-pages
           cp ../gh-pages/${{ env.VERSION }}/llms.txt ../gh-pages/${{ env.VERSION }}/llms-full.txt ../gh-pages/
           git -C ../gh-pages add llms.txt llms-full.txt
           if ! git -C ../gh-pages diff --cached --quiet; then

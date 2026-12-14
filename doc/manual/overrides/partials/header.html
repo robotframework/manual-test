@@ -44,7 +44,10 @@
     {% if config.extra.version and config.extra.version.provider == "mike" %}
       <div class="md-header__topic rf-header-version"></div>
     {% endif %}
-    {% if "print-site" in config.plugins %}
+    {#- The old User Guide page (user_guide_shell.html) would print and search
+        the Manual, not the User Guide: no print button, no search. #}
+    {% set user_guide_shell = page and page.meta and page.meta.user_guide_shell %}
+    {% if "print-site" in config.plugins and not user_guide_shell %}
       {#- `target` keeps Material's instant navigation out: the print page
           loads as a page of its own, so its loading hint sees `load`. #}
       <a href="{{ 'print_page/' | url }}" target="_self" class="md-header__button md-icon rf-header-print" title="Print or save as PDF" aria-label="Print or save as PDF">
@@ -64,7 +67,7 @@
     {% endif %}
     {% if "material/search" in config.plugins %}
       {% set search = config.plugins["material/search"] | attr("config") %}
-      {% if search.enabled %}
+      {% if search.enabled and not user_guide_shell %}
         <label class="md-header__button md-icon" for="__search">
           {% set icon = config.theme.icon.search or "material/magnify" %}
           {% include ".icons/" ~ icon ~ ".svg" %}

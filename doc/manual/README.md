@@ -73,6 +73,30 @@ of the last User Guide (7.5.1) are in `user_guide/anchors.json`, extracted with
 `user_guide/extract_anchors.py`. A chapter page or `ANCHORS` target missing from
 the build fails `build`; check the mapping after moving or renaming pages.
 
+## Old User Guides in the version menu
+
+Releases before the Manual have their User Guide in their folder on gh-pages
+(`7.5/RobotFrameworkUserGuide.html`). After each deployment both workflows run
+[`user_guide/shells.py`](user_guide/shells.py), which makes them versions of the
+version menu. It writes `7.5/index.html`, a copy of the page
+`legacy_user_guide/` of the `latest` version (else `dev`), with links and assets
+pointing to that version. The page
+([`overrides/user_guide_shell.html`](overrides/user_guide_shell.html)) shows the
+User Guide in a frame below the header and keeps the frame's fragment in the
+URL (`7.5/#test-setup`). It has no search and print button and no instant
+navigation. The script also adds the releases to `versions.json`, where only
+the newest release of each minor version is not `hidden`. To try it locally,
+deploy to a copy of gh-pages and run the script on a worktree of it:
+
+```sh
+git branch -f shell-test origin/gh-pages
+mike deploy --config-file doc/manual/properdocs.yml -b shell-test dev
+git worktree add ../shell-test shell-test
+python doc/manual/user_guide/shells.py ../shell-test
+git -C ../shell-test add -A && git -C ../shell-test commit -qm "Shells"
+mike serve --config-file doc/manual/properdocs.yml -b shell-test
+```
+
 ## Stylesheets
 
 `properdocs.yml` loads the stylesheets in this order:

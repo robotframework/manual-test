@@ -103,8 +103,10 @@ ANCHORS = {
 
 _ID = re.compile(r'\sid="([^"]+)"')
 # Not targets: the print page and the glossary repeat ids of other pages, the
-# API reference and Libdoc output have ids of their own.
-_SKIP = ("print_page/", "glossary/", "api/", "libraries/", "assets/", "search/")
+# API reference and Libdoc output have ids of their own, the old User Guide page
+# has none.
+_SKIP = ("print_page/", "glossary/", "api/", "libraries/", "assets/", "search/",
+         "legacy_user_guide/")
 
 
 def normalize(id):
