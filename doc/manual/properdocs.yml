@@ -2,7 +2,7 @@ site_name: Robot Framework
 site_description: >-
   Robot Framework is a generic open source automation framework.
   This reference manual covers all its features in detail.
-site_url: https://robotframework.org/robotframework-manual/    # The mike plugin requires the trailing slash.
+site_url: https://robotframework.org/manual-test/    # The mike plugin requires the trailing slash.
 repo_url: https://github.com/robotframework/robotframework
 edit_uri: blob/master/doc/manual/docs/
 copyright: |
@@ -229,7 +229,7 @@ extra:
   # `beta` is deployed by .github/workflows/beta-docs.yml. Remove the whole
   # `beta` entry for the first stable release.
   beta:
-    feedback: https://github.com/robotframework/robotframework-manual/issues
+    feedback: https://github.com/robotframework/manual-test/issues
     user_guide: https://robotframework.org/robotframework/
   # `scope` (where Material stores the palette choice and linked content tabs,
   # shared across versions) is the path of `site_url`, set by site_scope.py.

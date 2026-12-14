@@ -4,7 +4,7 @@ Material stores the palette choice and linked content tabs per `extra.scope`,
 by default the root of each version (`/robotframework/dev/`). The site's path
 (`/robotframework/`) shares them across versions; not `/`, which is shared with
 every other site on robotframework.org. Deriving it keeps `site_url` the only
-place that names the path, so a staging copy (`/robotframework-manual/`) needs
+place that names the path, so a staging copy (`/manual-test/`) needs
 no other change. The outdated-version banner stays per version.
 """
 

@@ -8,7 +8,7 @@ repository root:
 
 ```sh
 python -m pip install -r doc/manual/requirements.txt
-properdocs serve -f doc/manual/properdocs.yml   # http://127.0.0.1:8000/robotframework-manual/
+properdocs serve -f doc/manual/properdocs.yml   # http://127.0.0.1:8000/manual-test/
 DO_NOT_GENERATE_API_DOCS=True properdocs serve -f doc/manual/properdocs.yml
 properdocs build -f doc/manual/properdocs.yml   # into doc/manual/site
 python -m unittest discover -s doc/manual/tests
