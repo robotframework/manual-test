@@ -4,25 +4,31 @@ Robot Framework cannot do anything without libraries. Some generally useful libr
 
 ## Standard libraries
 
-Standard libraries are distributed with Robot Framework as part of a normal installation. Keyword references open in the standalone Libdoc viewer.
+Standard libraries are distributed with Robot Framework as part of a normal installation. Each library's documentation opens here, below the Manual's header and with the version menu. The [standalone pages](#standalone-pages) show it on its own.
 
-| Library                                                                                       | Description                                                                                |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [BuiltIn](https://robotframework.org/manual-test/beta/libraries/BuiltIn.html)                 | Contains generic often needed keywords. Imported automatically and thus always available.  |
-| [Collections](https://robotframework.org/manual-test/beta/libraries/Collections.html)         | Contains keywords for handling lists and dictionaries.                                     |
-| [DateTime](https://robotframework.org/manual-test/beta/libraries/DateTime.html)               | Supports creating and verifying date and time values as well as calculations between them. |
-| [Dialogs](https://robotframework.org/manual-test/beta/libraries/Dialogs.html)                 | Supports pausing the test execution and getting input from users.                          |
-| [OperatingSystem](https://robotframework.org/manual-test/beta/libraries/OperatingSystem.html) | Enables performing various operating system related tasks.                                 |
-| [Process](https://robotframework.org/manual-test/beta/libraries/Process.html)                 | Supports executing processes in the system.                                                |
-| [Remote](https://github.com/robotframework/RemoteInterface)                                   | Part of the remote library interface. Does not have any keywords of its own.               |
-| [Screenshot](https://robotframework.org/manual-test/beta/libraries/Screenshot.html)           | Provides keywords to capture and store screenshots of the desktop.                         |
-| [String](https://robotframework.org/manual-test/beta/libraries/String.html)                   | Library for manipulating strings and verifying their contents.                             |
-| [Telnet](https://robotframework.org/manual-test/beta/libraries/Telnet.html)                   | Supports connecting to Telnet servers and executing commands on the opened connections.    |
-| [XML](https://robotframework.org/manual-test/beta/libraries/XML.html)                         | Library for verifying and modifying XML documents.                                         |
+| Library                                                                                           | Description                                                                                |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [BuiltIn](https://robotframework.org/manual-test/beta/libraries/BuiltIn/index.md)                 | Contains generic often needed keywords. Imported automatically and thus always available.  |
+| [Collections](https://robotframework.org/manual-test/beta/libraries/Collections/index.md)         | Contains keywords for handling lists and dictionaries.                                     |
+| [DateTime](https://robotframework.org/manual-test/beta/libraries/DateTime/index.md)               | Supports creating and verifying date and time values as well as calculations between them. |
+| [Dialogs](https://robotframework.org/manual-test/beta/libraries/Dialogs/index.md)                 | Supports pausing the test execution and getting input from users.                          |
+| [OperatingSystem](https://robotframework.org/manual-test/beta/libraries/OperatingSystem/index.md) | Enables performing various operating system related tasks.                                 |
+| [Process](https://robotframework.org/manual-test/beta/libraries/Process/index.md)                 | Supports executing processes in the system.                                                |
+| [Remote](https://github.com/robotframework/RemoteInterface)                                       | Part of the remote library interface. Does not have any keywords of its own.               |
+| [Screenshot](https://robotframework.org/manual-test/beta/libraries/Screenshot/index.md)           | Provides keywords to capture and store screenshots of the desktop.                         |
+| [String](https://robotframework.org/manual-test/beta/libraries/String/index.md)                   | Library for manipulating strings and verifying their contents.                             |
+| [Telnet](https://robotframework.org/manual-test/beta/libraries/Telnet/index.md)                   | Supports connecting to Telnet servers and executing commands on the opened connections.    |
+| [XML](https://robotframework.org/manual-test/beta/libraries/XML/index.md)                         | Library for verifying and modifying XML documents.                                         |
 
 > **Note**
 >
 > Standard libraries in general work out-of-the-box, but some of them have external dependencies that need to be installed before they can be used. See library documentations themselves for more details about possible dependencies.
+
+### Standalone pages
+
+The library documentation is also available as standalone Libdoc pages, which are handy for offline use and as links from other sites.
+
+[BuiltIn](https://robotframework.org/manual-test/beta/libraries/BuiltIn.html) · [Collections](https://robotframework.org/manual-test/beta/libraries/Collections.html) · [DateTime](https://robotframework.org/manual-test/beta/libraries/DateTime.html) · [Dialogs](https://robotframework.org/manual-test/beta/libraries/Dialogs.html) · [OperatingSystem](https://robotframework.org/manual-test/beta/libraries/OperatingSystem.html) · [Process](https://robotframework.org/manual-test/beta/libraries/Process.html) · [Screenshot](https://robotframework.org/manual-test/beta/libraries/Screenshot.html) · [String](https://robotframework.org/manual-test/beta/libraries/String.html) · [Telnet](https://robotframework.org/manual-test/beta/libraries/Telnet.html) · [XML](https://robotframework.org/manual-test/beta/libraries/XML.html)
 
 ### Spec files
 
