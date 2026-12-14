@@ -9,6 +9,7 @@
     - The URL's fragment opens the User Guide there (7.5/#test-setup) and
       follows its navigation, so links to a section can be shared.
     - Links out of the release's folder open in the window, not in the frame.
+    - The User Guide follows the Manual's colour scheme where it has one.
     - The header has no search and print button (`user_guide_shell` in the
       page's front matter): they would search and print the Manual, not this
       User Guide. Without the search box Material does not load a search index,
@@ -24,13 +25,21 @@
 {% endblock %}
 
 {#- The layout is in the page, not in extra.css: a browser may still have an
-    extra.css cached from before the page existed. The User Guide has no dark
-    colours, so its frame is light in both schemes. #}
+    extra.css cached from before the page existed.
+
+    The frame inherits `color-scheme` from the Manual's palette. In a frame,
+    `prefers-color-scheme` follows it (Chrome, Firefox), so User Guides from
+    4.1.2 on switch to their dark colours with the Manual. Libdoc pages get
+    their `data-theme` from the page script as well, which works everywhere.
+    shells.py marks the frame of an older User Guide, which has only light
+    colours, as light. Old User Guides have no background colour either: the
+    frame's `Canvas` background, white for a light frame, keeps the Manual's
+    dark background from showing through them. #}
 {% block container %}
   <div class="md-content rf-user-guide-shell" data-md-component="content"
        style="position: fixed; inset: 0; z-index: 1">
     <iframe id="rf-user-guide" title="Robot Framework User Guide"
-            style="display: block; width: 100%; height: 100%; border: 0; color-scheme: light"></iframe>
+            style="display: block; width: 100%; height: 100%; border: 0; background-color: Canvas"></iframe>
   </div>
 {% endblock %}
 
@@ -47,6 +56,9 @@
         return;
       }
       const frame = document.getElementById("rf-user-guide");
+      if (frame.dataset.colorScheme) {
+        frame.style.colorScheme = frame.dataset.colorScheme;
+      }
       const folder = new URL(".", location.href).href;
       const version = decodeURIComponent(folder.split("/").at(-2));
       document.title = `Robot Framework User Guide ${version}`;
@@ -73,7 +85,19 @@
           history.replaceState(null, "", location.pathname + frame.contentWindow.location.hash);
         }
       };
+      // Libdoc pages take their theme from `data-theme`, set from
+      // `prefers-color-scheme` when they load. Set it from the Manual's palette.
+      const scheme = () => (frame.dataset.colorScheme
+        || (document.body.dataset.mdColorScheme === "slate" ? "dark" : "light"));
+      const theme = () => {
+        const root = frame.contentDocument?.documentElement;
+        if (root?.hasAttribute("data-theme")) {
+          root.setAttribute("data-theme", scheme());
+        }
+      };
+      new MutationObserver(theme).observe(document.body, {attributeFilter: ["data-md-color-scheme"]});
       frame.addEventListener("load", () => {
+        theme();
         const doc = frame.contentDocument;
         for (const link of doc.querySelectorAll("a[href]")) {
           if (!new URL(link.href, doc.baseURI).href.startsWith(folder)) {

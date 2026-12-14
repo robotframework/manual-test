@@ -56,6 +56,13 @@ class ShellTest(unittest.TestCase):
                                   "features": ["navigation.tabs"]})
 
 
+    def test_frame_of_user_guide_without_dark_colours_is_light(self):
+        page = '<iframe id="rf-user-guide" title="x"></iframe>'
+        self.assertNotIn("data-color-scheme", shells.shell(page, "dev", "7.5"))
+        self.assertIn('<iframe id="rf-user-guide" data-color-scheme="light" title="x">',
+                      shells.shell(page, "dev", "4.1.1", dark=False))
+
+
 class UpdateVersionsTest(unittest.TestCase):
     def visible(self, manual, legacy):
         versions = Versions()

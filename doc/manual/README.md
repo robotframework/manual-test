@@ -88,7 +88,11 @@ pointing to that version. The page
 User Guide in a frame below the header and keeps the frame's fragment in the
 URL (`7.5/#test-setup`). It has no search and print button and no instant
 navigation. Its layout is inline, not in `extra.css`, which a browser may have
-cached from before. The template page itself (`dev/legacy_user_guide/`) leads to
+cached from before. The frame follows the Manual's colour scheme: User Guides
+from 4.1.2 on through `prefers-color-scheme`, which follows the frame's
+`color-scheme`; Libdoc pages through their `data-theme`, which the page sets.
+Older User Guides have only light colours and no background colour; they stay
+light on the frame's `Canvas` background. The template page itself (`dev/legacy_user_guide/`) leads to
 the version's home page. The script also adds the releases to `versions.json`, where only
 the newest release of each minor version is not `hidden`. To try it locally,
 deploy to a copy of gh-pages and run the script on a worktree of it:

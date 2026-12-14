@@ -54,8 +54,12 @@ def rewrite_url(url, source, folder):
     return urlunsplit(("", "", path, parts.query, parts.fragment))
 
 
-def shell(html, source, folder):
-    """The page of `<folder>/`, from the page built in `<source>/legacy_user_guide/`."""
+def shell(html, source, folder, dark=True):
+    """The page of `<folder>/`, from the page built in `<source>/legacy_user_guide/`.
+
+    `dark` tells whether the User Guide has dark colours (`prefers-color-scheme`,
+    from 4.1.2 on). Without them, its frame stays light in the dark scheme.
+    """
     def attribute(match):
         return match.group(1) + rewrite_url(match.group(2), source, folder) + match.group(3)
 
@@ -70,7 +74,15 @@ def shell(html, source, folder):
 
     html = _ATTRIBUTE.sub(attribute, html)
     html = _CONFIG.sub(config, html)
+    if not dark:
+        html = html.replace('<iframe id="rf-user-guide"',
+                            '<iframe id="rf-user-guide" data-color-scheme="light"', 1)
     return _CANONICAL.sub("", html)
+
+
+def has_dark_colours(folder):
+    guide = (folder / "RobotFrameworkUserGuide.html").read_text(encoding="UTF-8", errors="replace")
+    return "prefers-color-scheme: dark" in guide
 
 
 def legacy_folders(site):
@@ -118,8 +130,8 @@ def main(argv=None):
     template = (args.site / source / PAGE / "index.html").read_text(encoding="UTF-8")
     legacy = legacy_folders(args.site)
     for folder in legacy:
-        (args.site / folder / "index.html").write_text(shell(template, source, folder),
-                                                      encoding="UTF-8")
+        page = shell(template, source, folder, has_dark_colours(args.site / folder))
+        (args.site / folder / "index.html").write_text(page, encoding="UTF-8")
     update_versions(versions, legacy)
     versions_file.write_text(versions.dumps() + "\n", encoding="UTF-8")
     print(f"{len(legacy)} old User Guides open with the header of Manual {source}.")
