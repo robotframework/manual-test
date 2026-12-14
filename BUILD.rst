@@ -241,15 +241,11 @@ Creating distributions
 
        invoke library-docs all
 
-   - Create User Guide package::
-
-       doc/userguide/ug2html.py zip
-
-   - Update docs at http://robotframework.org/robotframework/::
-
-        git checkout gh-pages
-        invoke add-docs $VERSION --push
-        git checkout master    # replace master with v*-maintenance if needed!
+   - The Robot Framework Manual at http://robotframework.org/robotframework/
+     is deployed by the `release-docs.yml` workflow when a stable release tag
+     (for example ``v7.6``, not ``v7.6rc1``) is pushed. It publishes the
+     version as ``<major>.<minor>`` and moves the ``latest`` alias. Check that
+     the workflow passed.
 
 Post actions
 ------------

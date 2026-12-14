@@ -435,14 +435,13 @@ Documentation
 With new features adequate documentation is as important as the actual
 functionality. Different documentation is needed depending on the issue.
 
-User Guide
-''''''''''
+Manual
+''''''
 
-Robot Framework's features are explained in the `User Guide
-<http://robotframework.org/robotframework/#user-guide>`_. It is generated
-using a custom script based on the source in `reStructuredText
-<https://docutils.sourceforge.io/rst.html>`_ format. For more details about
-editing and generating it see `<doc/userguide/README.rst>`_.
+Robot Framework's features are explained in the `Robot Framework Manual
+<http://robotframework.org/robotframework/>`_. Its source is Markdown under
+`<doc/manual/docs>`_ and it is built with ProperDocs. For more details about
+editing and building it see `<doc/manual/README.md>`_.
 
 Libraries
 '''''''''

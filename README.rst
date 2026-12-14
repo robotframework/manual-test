@@ -100,16 +100,16 @@ post-processing outputs::
     rebot --name Example output1.xml output2.xml
 
 Run ``robot --help`` and ``rebot --help`` for more information about the command
-line usage. For a complete reference manual see `Robot Framework User Guide`_.
+line usage. For a complete reference see the `Robot Framework Manual`_.
 
 Documentation
 -------------
 
-- `Robot Framework User Guide
-  <http://robotframework.org/robotframework/#user-guide>`_
+- `Robot Framework Manual
+  <http://robotframework.org/robotframework/>`_
 - `Standard libraries
-  <http://robotframework.org/robotframework/#standard-libraries>`_
-- `API documentation <http://robot-framework.readthedocs.org>`_
+  <http://robotframework.org/robotframework/latest/libraries/>`_
+- `API documentation <http://robotframework.org/robotframework/latest/api/>`_
 - `General documentation <http://robotframework.org/>`_
 
 Support and Contact
