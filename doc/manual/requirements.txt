@@ -1,0 +1,20 @@
+# Requirements for building the Robot Framework Manual (doc/manual).
+black  # Needed by mkdocstrings for formatting signatures
+mike
+mkdocs-ezglossary-plugin
+mkdocs-exclude
+mkdocs-gen-files
+mkdocs-literate-nav
+mkdocs-llmstxt
+markdownify~=1.2.4  # Used by mkdocs-llmstxt. Pinned: doc/manual/llms/code_fences.py patches it.
+mkdocs-material[imaging]
+mkdocs-print-site-plugin~=3.0.1  # Print page. Pinned: doc/manual/print/section_pages.py patches its internals.
+mkdocs-section-index
+mkdocstrings[python]
+properdocs
+# Robot Framework lexer 2.0, unreleased; built from robotframework/pygmentslexer.
+# pip resolves the path from the working directory: install from the repository
+# root with `pip install -r doc/manual/requirements.txt`.
+./doc/manual/robotframeworklexer-2.0.0.dev1-py3-none-any.whl
+
+telnetlib-313-and-up; python_version >= '3.13'
