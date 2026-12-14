@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/htmlutils/">
+        <link rel="canonical" href="https://robotframework.org/manual-test/latest/api/robot/libdocpkg/htmlutils/">
       
       
         <link rel="prev" href="../datatypes/">
@@ -84,7 +84,7 @@
     
       <link rel="stylesheet" href="../../../../assets/print.css">
     
-    <script>__md_scope=new URL("/robotframework-manual/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("/manual-test/",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -97,15 +97,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="robot.libdocpkg.htmlutils - Robot Framework" />
 <meta property="og:description" content="Robot Framework is a generic open source automation framework. This reference manual covers all its features in detail." />
-<meta property="og:image" content="https://robotframework.org/robotframework-manual/latest/assets/images/social/api/robot/libdocpkg/htmlutils.png" />
+<meta property="og:image" content="https://robotframework.org/manual-test/latest/assets/images/social/api/robot/libdocpkg/htmlutils.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:url" content="https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/htmlutils/" />
+<meta property="og:url" content="https://robotframework.org/manual-test/latest/api/robot/libdocpkg/htmlutils/" />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="robot.libdocpkg.htmlutils - Robot Framework" />
 <meta property="twitter:description" content="Robot Framework is a generic open source automation framework. This reference manual covers all its features in detail." />
-<meta property="twitter:image" content="https://robotframework.org/robotframework-manual/latest/assets/images/social/api/robot/libdocpkg/htmlutils.png" />
+<meta property="twitter:image" content="https://robotframework.org/manual-test/latest/assets/images/social/api/robot/libdocpkg/htmlutils.png" />
 </head>
   
   
@@ -142,7 +142,7 @@
             
             
   This is a beta of the new Robot Framework Manual.
-  <a href="https://github.com/robotframework/robotframework-manual/issues">Report problems and suggestions</a>.
+  <a href="https://github.com/robotframework/manual-test/issues">Report problems and suggestions</a>.
   The <a href="https://robotframework.org/robotframework/">current User Guide</a> is still available.
 
           </div>
@@ -11251,7 +11251,7 @@
               <summary>Source code in <code>src/robot/libdocpkg/htmlutils.py</code></summary>
               <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#robot.libdocpkg.htmlutils.DocFormatter.html--source--example-0-110">110</a></span>
 <span class="normal"><a href="#robot.libdocpkg.htmlutils.DocFormatter.html--source--example-0-111">111</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="robot.libdocpkg.htmlutils.DocFormatter.html--source--line-0-110"><a id="robot.libdocpkg.htmlutils.DocFormatter.html--source--example-0-110" name="robot.libdocpkg.htmlutils.DocFormatter.html--source--example-0-110"></a><span class="k">def</span><span class="w"> </span><span class="nf">html</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="robot.libdocpkg.htmlutils.DocFormatter.html--source--line-0-111"><a id="robot.libdocpkg.htmlutils.DocFormatter.html--source--example-0-111" name="robot.libdocpkg.htmlutils.DocFormatter.html--source--example-0-111"></a>    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_doc_to_html</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
+</span><span id="robot.libdocpkg.htmlutils.DocFormatter.html--source--line-0-111"><a id="robot.libdocpkg.htmlutils.DocFormatter.html--source--example-0-111" name="robot.libdocpkg.htmlutils.DocFormatter.html--source--example-0-111"></a>    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_doc_to_html</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span> <span class="k">if</span> <span class="n">doc</span> <span class="k">else</span> <span class="s2">""</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>

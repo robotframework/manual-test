@@ -3,11 +3,11 @@
   "name": "Collections",
   "doc": "A library providing keywords for handling lists and dictionaries.\n\n`Collections` is Robot Framework's standard library that provides a\nset of keywords for handling Python lists and dictionaries. This\nlibrary has keywords, for example, for modifying and getting\nvalues from lists and dictionaries (e.g. [Append To List],\n[Get From Dictionary]) and for verifying their contents (e.g.\n[Lists Should Be Equal], [Dictionary Should Contain Value]).\n\n### Table of contents\n\n%TOC%\n\n# Related keywords in BuiltIn\n\nFollowing keywords in the [BuiltIn] library can also be used with\nlists and dictionaries:\n\n|         Keyword Name         | Applicable With |\n| ---------------------------- | --------------- |\n| `Create List`                | lists           |\n| `Create Dictionary`          | dicts           |\n| `Get Length`                 | both            |\n| `Length Should Be`           | both            |\n| `Should Be Empty`            | both            |\n| `Should Not Be Empty`        | both            |\n| `Should Contain`             | both            |\n| `Should Not Contain`         | both            |\n| `Should Contain X Times`     | lists           |\n| `Should Not Contain X Times` | lists           |\n| `Get Count`                  | lists           |\n\n# Using with list-like and dictionary-like objects\n\nList related keywords can in general be used with tuples and other sequences,\nnot only with `list` objects. List keywords that validate something typically\neven work with sets and mappings (with mappings they look only at keys).\nIf keywords that modify lists are used with immutable sequences such as tuples,\nvalues are automatically converted to lists. In such cases the original value\nobviously is not mutated, but these keywords also return the modified value\nand that can be used instead.\n\nDictionary related keywords also generally work with any mapping, not only\nwith `dict` objects. If keywords that modify dictionaries are used with\nimmutable mappings, values are automatically converted to dictionaries.\nOriginal values cannot be modified in these cases either, but modified values\nare returned and can be used instead.\n\nWhat values each keyword actually accepts can be seen from argument types\nand keyword documentation.\n\nReturning values from keywords that modify lists or dictionaries is new\nin Robot Framework 7.4. With earlier version these keywords could only\nbe used with mutable values.\n\n# Ignore case\n\nVarious keywords support ignoring case in comparisons by using the optional\n`ignore_case` argument. Case-insensitivity can be enabled by using\n`ignore_case=True` and it works recursively.\n\nWith dictionaries, it is also possible to use special values `KEYS` and\n`VALUES` to normalize only keys or values, respectively. These options\nthemselves are case-insensitive and also singular forms `KEY` and\n`VALUE` are supported.\n\nIf a dictionary contains keys that normalize to the same value, e.g.\n`{'a': 1, 'A': 2}`, normalizing keys causes an error.\n\nExamples:\n\n```robotframework\n*** Test Cases ***\nIgnore case\n    VAR    @{list1}    abc    DEF\n    VAR    @{list2}    ABC    def\n    Lists Should Be Equal    ${list1}    ${list2}    ignore_case=True\n\nIgnore key/value case\n    VAR    &{dict1}    a=x    b=y    c=z\n    VAR    &{dict2}    A=x    B=y    C=z\n    VAR    &{dict3}    a=X    b=Y    c=Z\n    Dictionaries Should Be Equal    ${dict1}    ${dict2}    ignore_case=KEYS\n    Dictionaries Should Be Equal    ${dict1}    ${dict3}    ignore_case=VALUES\n    Dictionaries Should Be Equal    ${dict1}    ${dict3}    ignore_case=True\n```\n\nNotice that some keywords accept also an older `case_insensitive` argument\nin addition to `ignore_case`. The latter is new in Robot Framework 7.0 and\nshould be used unless there is a need to support older versions. The old\nargument is considered deprecated and will eventually be removed.\n\nStarting from Robot Framework 7.4, case-insensitivity works also with\nbytes, not only with strings.\n\n<!---  Markdown comment to hide library import that eases testing examples.\n       Can be removed if a separate example with the import is added.\n\n```robotframework\n*** Settings ***\nLibrary          Collections\n```\n--->\n\n[BuiltIn]: https://robotframework.org/robotframework/latest/libraries/BuiltIn.html\n[String]: https://robotframework.org/robotframework/latest/libraries/String.html\n[#5762]: https://github.com/robotframework/robotframework/issues/5762",
   "version": "7.5.2.dev1",
-  "generated": "2026-12-14T13:15:41+00:00",
+  "generated": "2026-12-14T13:35:56+00:00",
   "type": "LIBRARY",
   "scope": "GLOBAL",
   "docFormat": "MARKDOWN",
-  "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+  "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
   "lineno": 1576,
   "tags": [],
   "inits": [],
@@ -58,7 +58,7 @@
       "returnDoc": "The modified list.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 56
     },
     {
@@ -114,7 +114,7 @@
       "returnDoc": "A new list containing all items.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 140
     },
     {
@@ -148,7 +148,7 @@
       "returnDoc": "The converted dictionary.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 918
     },
     {
@@ -182,7 +182,7 @@
       "returnDoc": "The converted list.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 39
     },
     {
@@ -231,7 +231,7 @@
       "returnDoc": "A copy of the dictionary.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1106
     },
     {
@@ -280,7 +280,7 @@
       "returnDoc": "A copy of the list.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 554
     },
     {
@@ -374,7 +374,7 @@
       "returnDoc": "The number of occurrences.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 445
     },
     {
@@ -566,7 +566,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1391
     },
     {
@@ -713,7 +713,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1315
     },
     {
@@ -845,7 +845,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1269
     },
     {
@@ -1007,7 +1007,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1505
     },
     {
@@ -1139,7 +1139,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1345
     },
     {
@@ -1271,7 +1271,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1292
     },
     {
@@ -1403,7 +1403,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1368
     },
     {
@@ -1475,7 +1475,7 @@
       "returnDoc": "Dictionary items as a flat list.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1193
     },
     {
@@ -1532,7 +1532,7 @@
       "returnDoc": "Dictionary keys as a list.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1127
     },
     {
@@ -1589,7 +1589,7 @@
       "returnDoc": "Dictionary values as a list.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1162
     },
     {
@@ -1653,7 +1653,7 @@
       "returnDoc": "The value of the given key.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1228
     },
     {
@@ -1704,7 +1704,7 @@
         "IndexError": "If `index` is out of range."
       },
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 347
     },
     {
@@ -1821,7 +1821,7 @@
       "returnDoc": "The index of the value, or `-1` if not found.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 489
     },
     {
@@ -1982,7 +1982,7 @@
       "returnDoc": "The number of matches.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1896
     },
     {
@@ -2151,7 +2151,7 @@
       "returnDoc": "A list containing matching items.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1835
     },
     {
@@ -2253,7 +2253,7 @@
       "returnDoc": "The requested slice.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 389
     },
     {
@@ -2317,7 +2317,7 @@
       "returnDoc": "The modified list.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 92
     },
     {
@@ -2366,7 +2366,7 @@
       "returnDoc": "The modified dictionary.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1074
     },
     {
@@ -2513,7 +2513,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 850
     },
     {
@@ -2623,7 +2623,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 637
     },
     {
@@ -2696,7 +2696,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 695
     },
     {
@@ -2806,7 +2806,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 666
     },
     {
@@ -3028,7 +3028,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 737
     },
     {
@@ -3121,7 +3121,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1547
     },
     {
@@ -3214,7 +3214,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 886
     },
     {
@@ -3278,7 +3278,7 @@
       "returnDoc": "The value of the removed key.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1037
     },
     {
@@ -3312,7 +3312,7 @@
       "returnDoc": "A new list without duplicates.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 308
     },
     {
@@ -3361,7 +3361,7 @@
       "returnDoc": "The modified dictionary.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1001
     },
     {
@@ -3412,7 +3412,7 @@
         "IndexError": "If `index` is out of range."
       },
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 267
     },
     {
@@ -3461,7 +3461,7 @@
       "returnDoc": "The modified list.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 228
     },
     {
@@ -3495,7 +3495,7 @@
       "returnDoc": "The reversed list.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 578
     },
     {
@@ -3561,7 +3561,7 @@
         "IndexError": "If `index` is out of range."
       },
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 165
     },
     {
@@ -3627,7 +3627,7 @@
         "ValueError": "If `key_value_pairs` does not contain an even number\nof arguments."
       },
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 936
     },
     {
@@ -3812,7 +3812,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1690
     },
     {
@@ -3997,7 +3997,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 1786
     },
     {
@@ -4033,7 +4033,7 @@
         "TypeError": "If items are not comparable."
       },
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/Collections.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/Collections.py",
       "lineno": 608
     }
   ],

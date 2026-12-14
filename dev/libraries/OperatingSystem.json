@@ -3,11 +3,11 @@
   "name": "OperatingSystem",
   "doc": "A library providing keywords for operating system related tasks.\n\nOperatingSystem is Robot Framework's standard library that enables various\noperating system related tasks to be performed in the system where Robot\nFramework is running. It can, for example, create and remove files and\ndirectories (e.g. [Create File], [Remove Directory]), check whether files\nor directories exists or contain something (e.g. [File Should Exist],\n[Directory Should Be Empty]), manipulate environment variables (e.g.\n[Set Environment Variable]) and execute commands (e.g. [Run]).\n\n%TOC%\n\n# Path separators\n\nBecause Robot Framework uses the backslash (`\\`) as an escape character\nin its data, using a literal backslash requires duplicating it like\nin `c:\\\\path\\\\file.txt`. That can be inconvenient especially with\nlonger Windows paths, and thus all keywords expecting paths as arguments\nconvert forward slashes to backslashes automatically on Windows. This also\nmeans that paths like `${CURDIR}/path/file.txt` are operating system\nindependent.\n\nNotice that the automatic path separator conversion does not work if\nthe path is only a part of an argument like with the [Run] keyword.\nIn these cases the built-in variable `${/}` that contains `\\` or `/`,\ndepending on the operating system, can be used instead.\n\n# Pattern matching\n\nMany keywords accept arguments as either *glob patterns* or *regular\nexpressions*.\n\n## Glob patterns\n\nSome keywords, for example [List Directory], support\n[glob patterns](https://en.wikipedia.org/wiki/Glob_(programming) \"Wikipedia\")\nthat support the following wildcard characters and character sequences.\n\n|  Pattern   |                   Explanation                            |\n| ---------- | -------------------------------------------------------- |\n| `*`        | Matches any string, even an empty string.                |\n| `?`        | Matches any single character.                            |\n| `[chars]`  | Matches one character in the bracket.                    |\n| `[!chars]` | Matches one character not in the bracket.                |\n| `[a-z]`    | Matches one character from the range in the bracket.     |\n| `[!a-z]`   | Matches one character not from the range in the bracket. |\n\nUnless otherwise noted, matching is case-insensitive on case-insensitive\noperating systems such as Windows.\n\n## Regular expressions\n\nSome keywords, for example [Grep File], support\n[regular expressions](https://en.wikipedia.org/wiki/Regular_expression \"Wikipedia\")\nthat are more powerful but also more complicated than glob patterns.\nThe regular expression support is implemented using Python's\n[re](https://docs.python.org/library/re.html) module and its documentation\nshould be consulted for more information about the syntax.\n\nBecause the backslash character (`\\`) is an escape character in Robot Framework\ndata, possible backslash characters in regular expressions need to be escaped\nwith another backslash like `\\\\d\\\\w+`. Strings that may contain special\ncharacters but should be handled as literal strings, can be escaped with the\n`Regexp Escape` keyword from the [BuiltIn] library.\n\n# Tilde expansion\n\nPaths beginning with `~` or `~username` are expanded to the current or\nspecified user's home directory, respectively. The resulting path is\noperating system dependent, but typically e.g. `~/file.txt` is expanded to\n`C:\\Users\\<user>\\file.txt` on Windows and `/home/<user>/file.txt` on Unixes.\n\n# `pathlib.Path` support\n\nStarting from Robot Framework 6.0, arguments representing paths can be given\nas [pathlib.Path](https://docs.python.org/3/library/pathlib.html) instances\nin addition to strings.\n\nFor backwards compatibility reasons, all keywords returning paths return them\nas strings.\n\n# Example\n\n```robotframework\n*** Settings ***\nLibrary          OperatingSystem\n\n*** Variables ***\n${PATH}          ${CURDIR}/example.txt\n\n*** Test Cases ***\nExample\n    Create File    ${PATH}    Some text\n    File Should Exist    ${PATH}\n    Copy File    ${PATH}    ~/file.txt\n```\n\n[Process]: https://robotframework.org/robotframework/latest/libraries/Process.html \"Process library\"\n[BuiltIn]: https://robotframework.org/robotframework/latest/libraries/BuiltIn.html \"BuiltIn library\"",
   "version": "7.5.2.dev1",
-  "generated": "2026-12-14T13:15:42+00:00",
+  "generated": "2026-12-14T13:35:56+00:00",
   "type": "LIBRARY",
   "scope": "GLOBAL",
   "docFormat": "MARKDOWN",
-  "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+  "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
   "lineno": 40,
   "tags": [],
   "inits": [],
@@ -82,7 +82,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1174
     },
     {
@@ -155,7 +155,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 773
     },
     {
@@ -186,7 +186,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1085
     },
     {
@@ -235,7 +235,7 @@
       "returnDoc": "The resulting destination file path.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 903
     },
     {
@@ -263,7 +263,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1028
     },
     {
@@ -327,7 +327,7 @@
       "returnDoc": "The number of matching directories.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1734
     },
     {
@@ -391,7 +391,7 @@
       "returnDoc": "The number of matching files.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1720
     },
     {
@@ -455,7 +455,7 @@
       "returnDoc": "The number of matching items.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1703
     },
     {
@@ -498,7 +498,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 741
     },
     {
@@ -526,7 +526,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 856
     },
     {
@@ -599,7 +599,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 682
     },
     {
@@ -657,7 +657,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 623
     },
     {
@@ -715,7 +715,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 506
     },
     {
@@ -773,7 +773,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 637
     },
     {
@@ -831,7 +831,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 522
     },
     {
@@ -859,7 +859,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 838
     },
     {
@@ -917,7 +917,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1237
     },
     {
@@ -975,7 +975,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1252
     },
     {
@@ -1033,7 +1033,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 650
     },
     {
@@ -1091,7 +1091,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 474
     },
     {
@@ -1149,7 +1149,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 665
     },
     {
@@ -1207,7 +1207,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 490
     },
     {
@@ -1241,7 +1241,7 @@
       "returnDoc": "The file contents as bytes.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 312
     },
     {
@@ -1305,7 +1305,7 @@
       "returnDoc": "The environment variable value or the given default value.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1134
     },
     {
@@ -1338,7 +1338,7 @@
       "returnDoc": "A dictionary containing the available environment variables.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1271
     },
     {
@@ -1402,7 +1402,7 @@
       "returnDoc": "The file contents as text with platform-independent line breaks.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 256
     },
     {
@@ -1436,7 +1436,7 @@
       "returnDoc": "The file size in bytes.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1602
     },
     {
@@ -1515,7 +1515,7 @@
       "returnDoc": "The modification time as an integer, timestamp string, or list of\nselected time parts depending on `format`.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1503
     },
     {
@@ -1609,7 +1609,7 @@
       "returnDoc": "Matching lines joined with newlines, without a trailing newline.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 329
     },
     {
@@ -1658,7 +1658,7 @@
       "returnDoc": "The constructed and normalized path.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1303
     },
     {
@@ -1715,7 +1715,7 @@
       "returnDoc": "A list of constructed and normalized paths.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1338
     },
     {
@@ -1802,7 +1802,7 @@
       "returnDoc": "A case-sensitively sorted list of matching directories.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1682
     },
     {
@@ -1889,7 +1889,7 @@
       "returnDoc": "A case-sensitively sorted list of matching items.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1618
     },
     {
@@ -1976,7 +1976,7 @@
       "returnDoc": "A case-sensitively sorted list of matching files.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1662
     },
     {
@@ -2075,7 +2075,7 @@
       "returnDoc": "A dictionary containing the available environment variables.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1282
     },
     {
@@ -2139,7 +2139,7 @@
       "returnDoc": "The logged file contents.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 404
     },
     {
@@ -2182,7 +2182,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1118
     },
     {
@@ -2231,7 +2231,7 @@
       "returnDoc": "The resulting destination file path.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1004
     },
     {
@@ -2259,7 +2259,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1071
     },
     {
@@ -2302,7 +2302,7 @@
       "returnDoc": "The normalized path.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1365
     },
     {
@@ -2345,7 +2345,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 875
     },
     {
@@ -2373,7 +2373,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1219
     },
     {
@@ -2401,7 +2401,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 798
     },
     {
@@ -2429,7 +2429,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 821
     },
     {
@@ -2463,7 +2463,7 @@
       "returnDoc": "The command output with a possible trailing newline removed.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 146
     },
     {
@@ -2497,7 +2497,7 @@
       "returnDoc": "The command return code as an integer in range 0-255.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 184
     },
     {
@@ -2546,7 +2546,7 @@
       "returnDoc": "A tuple containing the command return code and output.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 216
     },
     {
@@ -2604,7 +2604,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1155
     },
     {
@@ -2662,7 +2662,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1553
     },
     {
@@ -2720,7 +2720,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 432
     },
     {
@@ -2778,7 +2778,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 447
     },
     {
@@ -2827,7 +2827,7 @@
       "returnDoc": "A tuple containing the path without the extension and the extension\nwithout its leading dot.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1439
     },
     {
@@ -2876,7 +2876,7 @@
       "returnDoc": "A tuple containing the directory and final path component.",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1411
     },
     {
@@ -2904,7 +2904,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 1796
     },
     {
@@ -2962,7 +2962,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 580
     },
     {
@@ -3020,7 +3020,7 @@
       "returnDoc": "",
       "raises": {},
       "tags": [],
-      "source": "/home/runner/work/robotframework-manual/robotframework-manual/src/robot/libraries/OperatingSystem.py",
+      "source": "/home/runner/work/manual-test/manual-test/src/robot/libraries/OperatingSystem.py",
       "lineno": 540
     }
   ],

@@ -6,64 +6,64 @@ Reference manual of Robot Framework, a generic open source automation framework 
 
 ## Manual
 
-- [Manual](https://robotframework.org/robotframework-manual/dev/index.md)
+- [Manual](https://robotframework.org/manual-test/dev/index.md)
 
 ## Install
 
-- [Install](https://robotframework.org/robotframework-manual/dev/install/index.md)
+- [Install](https://robotframework.org/manual-test/dev/install/index.md)
 
 ## Syntax
 
-- [Syntax](https://robotframework.org/robotframework-manual/dev/syntax/index.md)
-- [Test data syntax](https://robotframework.org/robotframework-manual/dev/syntax/data/index.md)
-- [Creating test cases](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md)
-- [Creating tasks](https://robotframework.org/robotframework-manual/dev/syntax/tasks/index.md)
-- [Creating test suites](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md)
-- [Using test libraries](https://robotframework.org/robotframework-manual/dev/syntax/libraries/index.md)
-- [Variables](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md)
-- [Creating user keywords](https://robotframework.org/robotframework-manual/dev/syntax/user_keywords/index.md)
-- [Resource files](https://robotframework.org/robotframework-manual/dev/syntax/resource_files/index.md)
-- [Variable files](https://robotframework.org/robotframework-manual/dev/syntax/variable_files/index.md)
-- [Control structures](https://robotframework.org/robotframework-manual/dev/syntax/control/index.md)
-- [Advanced features](https://robotframework.org/robotframework-manual/dev/syntax/advanced/index.md)
+- [Syntax](https://robotframework.org/manual-test/dev/syntax/index.md)
+- [Test data syntax](https://robotframework.org/manual-test/dev/syntax/data/index.md)
+- [Creating test cases](https://robotframework.org/manual-test/dev/syntax/tests/index.md)
+- [Creating tasks](https://robotframework.org/manual-test/dev/syntax/tasks/index.md)
+- [Creating test suites](https://robotframework.org/manual-test/dev/syntax/suites/index.md)
+- [Using test libraries](https://robotframework.org/manual-test/dev/syntax/libraries/index.md)
+- [Variables](https://robotframework.org/manual-test/dev/syntax/variables/index.md)
+- [Creating user keywords](https://robotframework.org/manual-test/dev/syntax/user_keywords/index.md)
+- [Resource files](https://robotframework.org/manual-test/dev/syntax/resource_files/index.md)
+- [Variable files](https://robotframework.org/manual-test/dev/syntax/variable_files/index.md)
+- [Control structures](https://robotframework.org/manual-test/dev/syntax/control/index.md)
+- [Advanced features](https://robotframework.org/manual-test/dev/syntax/advanced/index.md)
 
 ## Execution
 
-- [Execution](https://robotframework.org/robotframework-manual/dev/execution/index.md)
-- [Basic usage](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md)
-- [Test execution](https://robotframework.org/robotframework-manual/dev/execution/tests/index.md)
-- [Task execution](https://robotframework.org/robotframework-manual/dev/execution/tasks/index.md)
-- [Configuring execution](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md)
-- [Execution artifacts](https://robotframework.org/robotframework-manual/dev/execution/results/index.md)
-- [Post-processing](https://robotframework.org/robotframework-manual/dev/execution/post_processing/index.md)
+- [Execution](https://robotframework.org/manual-test/dev/execution/index.md)
+- [Basic usage](https://robotframework.org/manual-test/dev/execution/basics/index.md)
+- [Test execution](https://robotframework.org/manual-test/dev/execution/tests/index.md)
+- [Task execution](https://robotframework.org/manual-test/dev/execution/tasks/index.md)
+- [Configuring execution](https://robotframework.org/manual-test/dev/execution/configuration/index.md)
+- [Execution artifacts](https://robotframework.org/manual-test/dev/execution/results/index.md)
+- [Post-processing](https://robotframework.org/manual-test/dev/execution/post_processing/index.md)
 
 ## Libraries
 
-- [Libraries](https://robotframework.org/robotframework-manual/dev/libraries/index.md)
+- [Libraries](https://robotframework.org/manual-test/dev/libraries/index.md)
 
 ## Extend
 
-- [Extend](https://robotframework.org/robotframework-manual/dev/extend/index.md)
-- [Creating test libraries](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md)
-- [Dynamic library API](https://robotframework.org/robotframework-manual/dev/extend/dynamic/index.md)
-- [Remote library interface](https://robotframework.org/robotframework-manual/dev/extend/remote/index.md)
-- [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md)
-- [Listener interface](https://robotframework.org/robotframework-manual/dev/extend/listeners/index.md)
-- [Parser interface](https://robotframework.org/robotframework-manual/dev/extend/parsing/index.md)
+- [Extend](https://robotframework.org/manual-test/dev/extend/index.md)
+- [Creating test libraries](https://robotframework.org/manual-test/dev/extend/libraries/index.md)
+- [Dynamic library API](https://robotframework.org/manual-test/dev/extend/dynamic/index.md)
+- [Remote library interface](https://robotframework.org/manual-test/dev/extend/remote/index.md)
+- [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md)
+- [Listener interface](https://robotframework.org/manual-test/dev/extend/listeners/index.md)
+- [Parser interface](https://robotframework.org/manual-test/dev/extend/parsing/index.md)
 
 ## Appendix
 
-- [Appendix](https://robotframework.org/robotframework-manual/dev/appendix/index.md)
-- [Settings](https://robotframework.org/robotframework-manual/dev/appendix/settings/index.md)
-- [Command line options](https://robotframework.org/robotframework-manual/dev/appendix/cli/index.md)
-- [Translations](https://robotframework.org/robotframework-manual/dev/appendix/translations/index.md)
-- [Evaluating expressions](https://robotframework.org/robotframework-manual/dev/appendix/expressions/index.md)
-- [Doc format](https://robotframework.org/robotframework-manual/dev/appendix/doc_format/index.md)
-- [Time format](https://robotframework.org/robotframework-manual/dev/appendix/time_format/index.md)
-- [Registrations](https://robotframework.org/robotframework-manual/dev/appendix/registrations/index.md)
-- [Boolean arguments](https://robotframework.org/robotframework-manual/dev/appendix/boolean_arguments/index.md)
+- [Appendix](https://robotframework.org/manual-test/dev/appendix/index.md)
+- [Settings](https://robotframework.org/manual-test/dev/appendix/settings/index.md)
+- [Command line options](https://robotframework.org/manual-test/dev/appendix/cli/index.md)
+- [Translations](https://robotframework.org/manual-test/dev/appendix/translations/index.md)
+- [Evaluating expressions](https://robotframework.org/manual-test/dev/appendix/expressions/index.md)
+- [Doc format](https://robotframework.org/manual-test/dev/appendix/doc_format/index.md)
+- [Time format](https://robotframework.org/manual-test/dev/appendix/time_format/index.md)
+- [Registrations](https://robotframework.org/manual-test/dev/appendix/registrations/index.md)
+- [Boolean arguments](https://robotframework.org/manual-test/dev/appendix/boolean_arguments/index.md)
 
 ## Glossary
 
-- [Glossary](https://robotframework.org/robotframework-manual/dev/glossary/index.md)
+- [Glossary](https://robotframework.org/manual-test/dev/glossary/index.md)
 

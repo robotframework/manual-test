@@ -17,13 +17,13 @@ This section explains what different execution artifacts can be created and how 
 
 ### Output file
 
-Output files contain all execution results in machine readable XML or JSON format. [Log](#log-file), [report](#report-file) and [xUnit](#xunit) files are typically generated based on them, and they can also be combined and otherwise post-processed with [Rebot](https://robotframework.org/robotframework-manual/dev/execution/post_processing/index.md#rebot). Various external tools also process output files to be able to show detailed execution information.
+Output files contain all execution results in machine readable XML or JSON format. [Log](#log-file), [report](#report-file) and [xUnit](#xunit) files are typically generated based on them, and they can also be combined and otherwise post-processed with [Rebot](https://robotframework.org/manual-test/dev/execution/post_processing/index.md#rebot). Various external tools also process output files to be able to show detailed execution information.
 
 > **Tip**
 >
 > Generating [report](#report-file) and [xUnit](#xunit) files as part of test execution does not require processing output files after execution. Disabling [log](#log-file) generation when running tests can thus save memory.
 
-The command line option `--output (-o)` determines the path where the output file is created. The path is relative to the [output directory](#output-directory) and the default value is `output.xml` when executing tests. When [post-processing outputs](https://robotframework.org/robotframework-manual/dev/execution/post_processing/index.md#post-processing-outputs) with Rebot, new output files are not created unless the `--output` option is explicitly used.
+The command line option `--output (-o)` determines the path where the output file is created. The path is relative to the [output directory](#output-directory) and the default value is `output.xml` when executing tests. When [post-processing outputs](https://robotframework.org/manual-test/dev/execution/post_processing/index.md#post-processing-outputs) with Rebot, new output files are not created unless the `--output` option is explicitly used.
 
 It is possible to disable the output file by using a special value `NONE` with the `--output` option. If no outputs are needed, they should all be explicitly disabled using `--output NONE --report NONE --log NONE`.
 
@@ -37,7 +37,7 @@ Robot Framework supports also JSON outputs and this format is used automatically
 
 > **Note**
 >
-> JSON output files are supported during execution starting from Robot Framework 7.2. [Rebot](https://robotframework.org/robotframework-manual/dev/execution/post_processing/index.md#rebot) can create them based on XML output files already with Robot Framework 7.0.
+> JSON output files are supported during execution starting from Robot Framework 7.2. [Rebot](https://robotframework.org/manual-test/dev/execution/post_processing/index.md#rebot) can create them based on XML output files already with Robot Framework 7.0.
 
 #### Legacy XML format
 
@@ -52,25 +52,25 @@ Log files contain details about the executed test cases in HTML format. They hav
 The command line option `--log (-l)` determines where log files are created. Unless the special value `NONE` is used, log files are always created. The default value is `log.html` and paths are relative to the [output directory](#output-directory).
 
 An example of beginning of a log file.\
-[Open the example log for a passing test](https://robotframework.org/robotframework-manual/dev/execution/results/log_passed.html)
+[Open the example log for a passing test](https://robotframework.org/manual-test/dev/execution/results/log_passed.html)
 
 An example of a log file with failed keyword details visible.\
-[Open the example log with failed keyword](https://robotframework.org/robotframework-manual/dev/execution/results/log_failed.html)
+[Open the example log with failed keyword](https://robotframework.org/manual-test/dev/execution/results/log_failed.html)
 
 An example of a log file with skipped and passed tests.\
-[Open the example log with skipped and passed tests](https://robotframework.org/robotframework-manual/dev/execution/results/log_skipped.html)
+[Open the example log with skipped and passed tests](https://robotframework.org/manual-test/dev/execution/results/log_skipped.html)
 
 ### Report file
 
-Report files contain an overview of the test execution results in HTML format. They have statistics based on tags and executed test suites, as well as a list of all executed test cases. When both reports and logs are generated, the report has links to the log file for easy navigation to more detailed information. It is easy to see the overall test execution status from report, because its background color is green, if all tests pass and bright red if any test fails. Background can also be yellow, which means that all tests were [skipped](https://robotframework.org/robotframework-manual/dev/execution/tests/index.md#skipped).
+Report files contain an overview of the test execution results in HTML format. They have statistics based on tags and executed test suites, as well as a list of all executed test cases. When both reports and logs are generated, the report has links to the log file for easy navigation to more detailed information. It is easy to see the overall test execution status from report, because its background color is green, if all tests pass and bright red if any test fails. Background can also be yellow, which means that all tests were [skipped](https://robotframework.org/manual-test/dev/execution/tests/index.md#skipped).
 
 The command line option `--report (-r)` determines where report files are created. Similarly as with log files, reports files are automatically created unless `NONE` is used as a value, the default value is `report.html` and values are relative to the [output directory](#output-directory).
 
 An example report file of pass test execution.\
-[Open the example report for a pass run](https://robotframework.org/robotframework-manual/dev/execution/results/report_passed.html)
+[Open the example report for a pass run](https://robotframework.org/manual-test/dev/execution/results/report_passed.html)
 
 An example report file of failed test execution.\
-[Open the example report for a failed run](https://robotframework.org/robotframework-manual/dev/execution/results/report_failed.html)
+[Open the example report for a failed run](https://robotframework.org/manual-test/dev/execution/results/report_failed.html)
 
 ### XUnit compatible result file
 
@@ -82,7 +82,7 @@ XUnit result files contain the test execution summary in [xUnit](https://en.wiki
 
 XUnit output files are not created unless the command line option `--xunit (-x)` is used explicitly. This option requires a path to the generated xUnit file, relatively to the [output directory](#output-directory), as a value.
 
-XUnit output files were changed pretty heavily in Robot Framework 5.0. They nowadays contain separate `<testsuite>` elements for each suite, `<testsuite>` elements have `timestamp` attribute, and [suite documentation](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-documentation) and [metadata](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#free-suite-metadata) is stored as `<property>` elements.
+XUnit output files were changed pretty heavily in Robot Framework 5.0. They nowadays contain separate `<testsuite>` elements for each suite, `<testsuite>` elements have `timestamp` attribute, and [suite documentation](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-documentation) and [metadata](https://robotframework.org/manual-test/dev/syntax/suites/index.md#free-suite-metadata) is stored as `<property>` elements.
 
 ### Debug file
 
@@ -128,7 +128,7 @@ The specified colors are used as a value for the `body` element's `background` C
 
 ### Available log levels
 
-Messages in [log files](#log-file) can have different log levels. Some of the messages are written by Robot Framework itself, but also executed keywords can [log information](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#logging-information) using different levels. The available log levels are:
+Messages in [log files](#log-file) can have different log levels. Some of the messages are written by Robot Framework itself, but also executed keywords can [log information](https://robotframework.org/manual-test/dev/extend/libraries/index.md#logging-information) using different levels. The available log levels are:
 
 - **`FAIL`**
 
@@ -136,11 +136,11 @@ Messages in [log files](#log-file) can have different log levels. Some of the me
 
 - **`ERROR`**
 
-  Used for displaying errors. Errors are shown in [the console and in the Test Execution Errors section in log files](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#errors-and-warnings-during-execution), but they do not affect test case statuses. If the [--exitonerror option is enabled](https://robotframework.org/robotframework-manual/dev/execution/tests/index.md#stopping-on-parsing-or-execution-error), errors stop the whole execution, though,
+  Used for displaying errors. Errors are shown in [the console and in the Test Execution Errors section in log files](https://robotframework.org/manual-test/dev/execution/basics/index.md#errors-and-warnings-during-execution), but they do not affect test case statuses. If the [--exitonerror option is enabled](https://robotframework.org/manual-test/dev/execution/tests/index.md#stopping-on-parsing-or-execution-error), errors stop the whole execution, though,
 
 - **`WARN`**
 
-  Used for displaying warnings. Warnings are shown in [the console and in the Test Execution Errors section in log files](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#errors-and-warnings-during-execution), but they do not affect test case statuses.
+  Used for displaying warnings. Warnings are shown in [the console and in the Test Execution Errors section in log files](https://robotframework.org/manual-test/dev/execution/basics/index.md#errors-and-warnings-during-execution), but they do not affect test case statuses.
 
 - **`INFO`**
 
@@ -158,16 +158,16 @@ Messages in [log files](#log-file) can have different log levels. Some of the me
 
 By default, log messages below the `INFO` level are not logged, but this threshold can be changed from the command line using the `--loglevel (-L)` option. This option takes any of the available log levels as an argument, and that level becomes the new threshold level. A special value `NONE` can also be used to disable logging altogether.
 
-It is possible to use the `--loglevel` option also when [post-processing outputs](https://robotframework.org/robotframework-manual/dev/execution/post_processing/index.md#post-processing-outputs) with Rebot. This allows, for example, running tests initially with the `TRACE` level, and generating smaller log files for normal viewing later with the `INFO` level. By default all the messages included during execution will be included also with Rebot. Messages ignored during the execution cannot be recovered.
+It is possible to use the `--loglevel` option also when [post-processing outputs](https://robotframework.org/manual-test/dev/execution/post_processing/index.md#post-processing-outputs) with Rebot. This allows, for example, running tests initially with the `TRACE` level, and generating smaller log files for normal viewing later with the `INFO` level. By default all the messages included during execution will be included also with Rebot. Messages ignored during the execution cannot be recovered.
 
-Another possibility to change the log level is using the [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword `Set Log Level` in the test data. It takes the same arguments as the `--loglevel` option, and it also returns the old level so that it can be restored later, for example, in a [test teardown](https://robotframework.org/robotframework-manual/dev/execution/tests/index.md#test-teardown).
+Another possibility to change the log level is using the [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword `Set Log Level` in the test data. It takes the same arguments as the `--loglevel` option, and it also returns the old level so that it can be restored later, for example, in a [test teardown](https://robotframework.org/manual-test/dev/execution/tests/index.md#test-teardown).
 
 ### Visible log level
 
 If the log file contains messages at `DEBUG` or `TRACE` levels, a visible log level drop down is shown in the upper right corner. This allows users to remove messages below chosen level from the view. This can be useful especially when running test at `TRACE` level.
 
 An example log showing the visible log level drop-down.\
-[Open the example log with the log level selector](https://robotframework.org/robotframework-manual/dev/execution/results/visible_log_level.html)
+[Open the example log with the log level selector](https://robotframework.org/manual-test/dev/execution/results/visible_log_level.html)
 
 By default the drop down will be set at the lowest level in the log file, so that all messages are shown. The default visible log level can be changed using `--loglevel` option by giving the default after the normal log level separated by a colon:
 
@@ -205,7 +205,7 @@ When a deeper suite structure is executed, showing all the test suite levels in 
 
 ### Including and excluding tag statistics
 
-When many tags are used, the `Statistics by Tag` table can become quite congested. If this happens, the command line options `--tagstatinclude` and `--tagstatexclude` can be used to select which tags to display, similarly as `--include` and `--exclude` are used to [select test cases](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md#by-tag-names):
+When many tags are used, the `Statistics by Tag` table can become quite congested. If this happens, the command line options `--tagstatinclude` and `--tagstatexclude` can be used to select which tags to display, similarly as `--include` and `--exclude` are used to [select test cases](https://robotframework.org/manual-test/dev/execution/configuration/index.md#by-tag-names):
 
 ```text
 --tagstatinclude some-tag --tagstatinclude another-tag
@@ -215,7 +215,7 @@ When many tags are used, the `Statistics by Tag` table can become quite congeste
 
 ### Generating combined tag statistics
 
-The command line option `--tagstatcombine` can be used to generate aggregate tags that combine statistics from multiple tags. The combined tags are specified using [tag patterns](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#tag-patterns) where `*` and `?` are supported as wildcards and `AND`, `OR` and `NOT` operators can be used for combining individual tags or patterns together.
+The command line option `--tagstatcombine` can be used to generate aggregate tags that combine statistics from multiple tags. The combined tags are specified using [tag patterns](https://robotframework.org/manual-test/dev/execution/basics/index.md#tag-patterns) where `*` and `?` are supported as wildcards and `AND`, `OR` and `NOT` operators can be used for combining individual tags or patterns together.
 
 The following examples illustrate creating combined tag statistics using different patterns, and the figure below shows a snippet of the resulting `Statistics by Tag` table:
 
@@ -241,7 +241,7 @@ As the above example illustrates, the name of the added combined statistic is, b
 
 You can add external links to the `Statistics by Tag` table by using the command line option `--tagstatlink`. Arguments to this option are given in the format `tag:link:name`, where `tag` specifies the tags to assign the link to, `link` is the link to be created, and `name` is the name to give to the link.
 
-`tag` may be a single tag, but more commonly a [simple pattern](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#simple-patterns) where `*` matches anything and `?` matches any single character. When `tag` is a pattern, the matches to wildcards may be used in `link` and `title` with the syntax `%N`, where "N" is the index of the match starting from 1.
+`tag` may be a single tag, but more commonly a [simple pattern](https://robotframework.org/manual-test/dev/execution/basics/index.md#simple-patterns) where `*` matches anything and `?` matches any single character. When `tag` is a pattern, the matches to wildcards may be used in `link` and `title` with the syntax `%N`, where "N" is the index of the match starting from 1.
 
 The following examples illustrate the usage of this option, and the figure below shows a snippet of the resulting `Statistics by Tag` table when example test data is executed with these options:
 
@@ -255,7 +255,7 @@ Examples of links from tag names.
 
 ### Adding documentation to tags
 
-Tags can be given a documentation with the command line option `--tagdoc`, which takes an argument in the format `tag:doc`. `tag` is the name of the tag to assign the documentation to, and it can also be a [simple pattern](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#simple-patterns) matching multiple tags. `doc` is the assigned documentation.
+Tags can be given a documentation with the command line option `--tagdoc`, which takes an argument in the format `tag:doc`. `tag` is the name of the tag to assign the documentation to, and it can also be a [simple pattern](https://robotframework.org/manual-test/dev/execution/basics/index.md#simple-patterns) matching multiple tags. `doc` is the assigned documentation.
 
 The given documentation is shown with matching tags in the `Test Details by Tag` table, and as a tool tip for these tags in the `Statistics by Tag` table. If one tag gets multiple documentations, they are combined together and separated with an ampersand.
 
@@ -273,13 +273,13 @@ Examples:
 
 ## Removing and flattening keywords
 
-Most of the content of [output files](#output-file) comes from keywords and their log messages. When creating higher level reports, log files are not necessarily needed at all, and in that case keywords and their messages just take space unnecessarily. Log files themselves can also grow overly large, especially if they contain [FOR loops](https://robotframework.org/robotframework-manual/dev/syntax/control/index.md#for-loops) or other constructs that repeat certain keywords multiple times.
+Most of the content of [output files](#output-file) comes from keywords and their log messages. When creating higher level reports, log files are not necessarily needed at all, and in that case keywords and their messages just take space unnecessarily. Log files themselves can also grow overly large, especially if they contain [FOR loops](https://robotframework.org/manual-test/dev/syntax/control/index.md#for-loops) or other constructs that repeat certain keywords multiple times.
 
-In these situations, command line options `--removekeywords` and `--flattenkeywords` can be used to dispose or flatten unnecessary keywords. They can be used both when [executing test cases](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#executing-test-cases) and when [post-processing outputs](https://robotframework.org/robotframework-manual/dev/execution/post_processing/index.md#post-processing-outputs). When used during execution, they only affect the log file, not the XML output file. With `rebot` they affect both logs and possibly generated new output XML files.
+In these situations, command line options `--removekeywords` and `--flattenkeywords` can be used to dispose or flatten unnecessary keywords. They can be used both when [executing test cases](https://robotframework.org/manual-test/dev/execution/basics/index.md#executing-test-cases) and when [post-processing outputs](https://robotframework.org/manual-test/dev/execution/post_processing/index.md#post-processing-outputs). When used during execution, they only affect the log file, not the XML output file. With `rebot` they affect both logs and possibly generated new output XML files.
 
 ### Removing keywords
 
-The `--removekeywords` option removes keywords and their messages altogether. It has the following modes of operation, and it can be used multiple times to enable multiple modes. Keywords that contain [errors or warnings](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#errors-and-warnings) are not removed except when using the `ALL` mode.
+The `--removekeywords` option removes keywords and their messages altogether. It has the following modes of operation, and it can be used multiple times to enable multiple modes. Keywords that contain [errors or warnings](https://robotframework.org/manual-test/dev/extend/libraries/index.md#errors-and-warnings) are not removed except when using the `ALL` mode.
 
 - **`ALL`**
 
@@ -291,11 +291,11 @@ The `--removekeywords` option removes keywords and their messages altogether. It
 
 - **`FOR`**
 
-  Remove all passed iterations from [FOR loops](https://robotframework.org/robotframework-manual/dev/syntax/control/index.md#for-loops) except the last one.
+  Remove all passed iterations from [FOR loops](https://robotframework.org/manual-test/dev/syntax/control/index.md#for-loops) except the last one.
 
 - **`WHILE`**
 
-  Remove all passed iterations from [WHILE loops](https://robotframework.org/robotframework-manual/dev/syntax/control/index.md#while-loops) except the last one.
+  Remove all passed iterations from [WHILE loops](https://robotframework.org/manual-test/dev/syntax/control/index.md#while-loops) except the last one.
 
 - **`WUKS`**
 
@@ -303,11 +303,11 @@ The `--removekeywords` option removes keywords and their messages altogether. It
 
 - **`NAME:<pattern>`**
 
-  Remove data from all keywords matching the given pattern regardless the keyword status. The pattern is matched against the full name of the keyword, prefixed with the possible library or resource file name like `MyLibrary.Keyword Name`. The pattern is case, space, and underscore insensitive, and it supports [simple patterns](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#simple-patterns) with `*`, `?` and `[]` as wildcards.
+  Remove data from all keywords matching the given pattern regardless the keyword status. The pattern is matched against the full name of the keyword, prefixed with the possible library or resource file name like `MyLibrary.Keyword Name`. The pattern is case, space, and underscore insensitive, and it supports [simple patterns](https://robotframework.org/manual-test/dev/execution/basics/index.md#simple-patterns) with `*`, `?` and `[]` as wildcards.
 
 - **`TAG:<pattern>`**
 
-  Remove data from keywords with tags that match the given pattern. Tags are case and space insensitive and they can be specified using [tag patterns](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#tag-patterns) where `*`, `?` and `[]` are supported as wildcards and `AND`, `OR` and `NOT` operators can be used for combining individual tags or patterns together. Can be used both with [library keyword tags](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#keyword-tags) and [user keyword tags](https://robotframework.org/robotframework-manual/dev/syntax/user_keywords/index.md#user-keyword-tags).
+  Remove data from keywords with tags that match the given pattern. Tags are case and space insensitive and they can be specified using [tag patterns](https://robotframework.org/manual-test/dev/execution/basics/index.md#tag-patterns) where `*`, `?` and `[]` are supported as wildcards and `AND`, `OR` and `NOT` operators can be used for combining individual tags or patterns together. Can be used both with [library keyword tags](https://robotframework.org/manual-test/dev/extend/libraries/index.md#keyword-tags) and [user keyword tags](https://robotframework.org/manual-test/dev/syntax/user_keywords/index.md#user-keyword-tags).
 
 Examples:
 
@@ -326,11 +326,11 @@ The `--flattenkeywords` option flattens matching keywords. In practice this mean
 
 - **`FOR`**
 
-  Flatten [FOR loops](https://robotframework.org/robotframework-manual/dev/syntax/control/index.md#for-loops) fully.
+  Flatten [FOR loops](https://robotframework.org/manual-test/dev/syntax/control/index.md#for-loops) fully.
 
 - **`WHILE`**
 
-  Flatten [WHILE loops](https://robotframework.org/robotframework-manual/dev/syntax/control/index.md#while-loops) fully.
+  Flatten [WHILE loops](https://robotframework.org/manual-test/dev/syntax/control/index.md#while-loops) fully.
 
 - **`ITERATION`**
 
@@ -359,7 +359,7 @@ Flattening keywords is done already when the [output file](#output-file) is pars
 
 ### Flattening keyword during execution time
 
-Starting from Robot Framework 6.1, it is possible to enable the keyword flattening during the execution time. This can be done only on an user keyword level by defining the [reserved tag](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#reserved-tags) `robot:flatten` as a [keyword tag](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#keyword-tags). Using this tag will work similarly as the command line option described in the previous chapter, e.g. all content except for log messages is removed from under the keyword having the tag. One important difference is that in this case, the removed content is not written to the output file at all, and thus cannot be accessed at later time.
+Starting from Robot Framework 6.1, it is possible to enable the keyword flattening during the execution time. This can be done only on an user keyword level by defining the [reserved tag](https://robotframework.org/manual-test/dev/syntax/tests/index.md#reserved-tags) `robot:flatten` as a [keyword tag](https://robotframework.org/manual-test/dev/extend/libraries/index.md#keyword-tags). Using this tag will work similarly as the command line option described in the previous chapter, e.g. all content except for log messages is removed from under the keyword having the tag. One important difference is that in this case, the removed content is not written to the output file at all, and thus cannot be accessed at later time.
 
 ```robotframework
 *** Keywords ***
@@ -398,7 +398,7 @@ rebot --expandkeywords tag:example --expandkeywords tag:another output.xml
 
 ## Setting start and end time of execution
 
-When [combining results](https://robotframework.org/robotframework-manual/dev/execution/post_processing/index.md#combining-results) using Rebot, it is possible to set the start and end time of the combined test suite using the options `--starttime` and `--endtime`, respectively. This is convenient, because by default, combined suites do not have these values. When both the start and end time are given, the elapsed time is also calculated based on them. Otherwise the elapsed time is got by adding the elapsed times of the child test suites together.
+When [combining results](https://robotframework.org/manual-test/dev/execution/post_processing/index.md#combining-results) using Rebot, it is possible to set the start and end time of the combined test suite using the options `--starttime` and `--endtime`, respectively. This is convenient, because by default, combined suites do not have these values. When both the start and end time are given, the elapsed time is also calculated based on them. Otherwise the elapsed time is got by adding the elapsed times of the child test suites together.
 
 It is also possible to use the above mentioned options to set start and end times for a single suite when using Rebot. Using these options with a single output always affects the elapsed time of the suite.
 
@@ -426,7 +426,7 @@ Full error messages are always visible in [log files](#log-file) as messages of 
 
 If the provided built-in features to modify results are not enough, Robot Framework makes it possible to do custom modifications programmatically. This is accomplished by creating a model modifier and activating it using the `--prerebotmodifier` option.
 
-This functionality works nearly exactly like [programmatic modification of test data](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md#programmatic-modification-of-test-data) that can be enabled with the `--prerunmodifier` option. The obvious difference is that this time modifiers operate with the [result model](https://robot-framework.readthedocs.org/en/master/autodoc/robot.result.html#module-robot.result.model), not the [running model](https://robot-framework.readthedocs.org/en/master/autodoc/robot.running.html#module-robot.running.model). For example, the following modifier marks all passed tests that have taken more time than allowed as failed:
+This functionality works nearly exactly like [programmatic modification of test data](https://robotframework.org/manual-test/dev/execution/configuration/index.md#programmatic-modification-of-test-data) that can be enabled with the `--prerunmodifier` option. The obvious difference is that this time modifiers operate with the [result model](https://robot-framework.readthedocs.org/en/master/autodoc/robot.result.html#module-robot.result.model), not the [running model](https://robot-framework.readthedocs.org/en/master/autodoc/robot.running.html#module-robot.running.model). For example, the following modifier marks all passed tests that have taken more time than allowed as failed:
 
 ```python
 from robot.api import SuiteVisitor
@@ -466,7 +466,7 @@ Robot Framework has its own plain-text system log where it writes information ab
 
 Normally users never need this information, but it can be useful when investigating problems with test libraries or Robot Framework itself. A system log is not created by default, but it can be enabled by setting the environment variable `ROBOT_SYSLOG_FILE` so that it contains a path to the selected file.
 
-A system log has the same [log levels](#log-levels) as a normal log file, with the exception that instead of `FAIL` it has the `ERROR` level. The threshold level to use can be altered using the `ROBOT_SYSLOG_LEVEL` environment variable like shown in the example below. Possible [unexpected errors and warnings](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#errors-and-warnings-during-execution) are written into the system log in addition to the console and the normal log file.
+A system log has the same [log levels](#log-levels) as a normal log file, with the exception that instead of `FAIL` it has the `ERROR` level. The threshold level to use can be altered using the `ROBOT_SYSLOG_LEVEL` environment variable like shown in the example below. Possible [unexpected errors and warnings](https://robotframework.org/manual-test/dev/execution/basics/index.md#errors-and-warnings-during-execution) are written into the system log in addition to the console and the normal log file.
 
 ```bash
 #!/bin/bash

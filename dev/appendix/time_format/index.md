@@ -1,6 +1,6 @@
 # Time format
 
-Robot Framework has its own time format that is both flexible to use and easy to understand. It is used by several keywords (for example, [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keywords `Sleep` and `Wait Until Keyword Succeeds`), [DateTime](https://robotframework.org/robotframework/latest/libraries/DateTime.html) library, and [timeouts](https://robotframework.org/robotframework-manual/dev/syntax/advanced/index.md#timeouts).
+Robot Framework has its own time format that is both flexible to use and easy to understand. It is used by several keywords (for example, [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keywords `Sleep` and `Wait Until Keyword Succeeds`), [DateTime](https://robotframework.org/robotframework/latest/libraries/DateTime.html) library, and [timeouts](https://robotframework.org/manual-test/dev/syntax/advanced/index.md#timeouts).
 
 ## Time as number
 
@@ -8,7 +8,7 @@ The time can always be given as a plain number, in which case it is interpreted 
 
 > **Note**
 >
-> In some contexts plain numbers can be interpreted otherwise as times. For example, with [WHILE loop limit](https://robotframework.org/robotframework-manual/dev/syntax/control/index.md#limiting-while-loop-iterations) integers denote the maximum iteration count.
+> In some contexts plain numbers can be interpreted otherwise as times. For example, with [WHILE loop limit](https://robotframework.org/manual-test/dev/syntax/control/index.md#limiting-while-loop-iterations) integers denote the maximum iteration count.
 
 ## Time as time string
 

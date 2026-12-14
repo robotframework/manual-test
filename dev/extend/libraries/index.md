@@ -8,7 +8,7 @@ Robot Framework's actual testing capabilities are provided by test libraries. Th
 
 Robot Framework itself is written with [Python](https://python.org) and naturally test libraries extending it can be implemented using the same language. It is also possible to implement libraries with C using [Python C API](https://docs.python.org/c-api/index.html), although it is often easier to interact with C code from Python libraries using [ctypes](https://docs.python.org/library/ctypes.html) module.
 
-Libraries implemented using Python can also act as wrappers to functionality implemented using other programming languages. A good example of this approach is the [Remote library](https://robotframework.org/robotframework-manual/dev/syntax/libraries/index.md#remote-library), and another widely used approaches is running external scripts or tools as separate processes.
+Libraries implemented using Python can also act as wrappers to functionality implemented using other programming languages. A good example of this approach is the [Remote library](https://robotframework.org/manual-test/dev/syntax/libraries/index.md#remote-library), and another widely used approaches is running external scripts or tools as separate processes.
 
 ### Different library APIs
 
@@ -22,7 +22,7 @@ Dynamic API
 
 Dynamic libraries are classes that implement a method to get the names of the keywords they implement, a method to execute a specified keyword with given arguments, and various optional methods for providing more information about the implemented keywords and the library itself. The names of the keywords to implement, as well as how they are executed, can be determined dynamically at runtime, but reporting the status, logging and returning values is done similarly as in the static API.
 
-This chapter concentrates on the static API and there is a separate chapter about the [dynamic library API](https://robotframework.org/robotframework-manual/dev/extend/dynamic/index.md#dynamic-library-api).
+This chapter concentrates on the static API and there is a separate chapter about the [dynamic library API](https://robotframework.org/manual-test/dev/extend/dynamic/index.md#dynamic-library-api).
 
 ## Creating test library class or module
 
@@ -30,7 +30,7 @@ Test libraries can be implemented as Python modules or classes.
 
 ### Library name
 
-As discussed under the [Using test libraries](https://robotframework.org/robotframework-manual/dev/syntax/libraries/index.md#using-test-libraries) section, libraries can be [imported by name or path](https://robotframework.org/robotframework-manual/dev/syntax/libraries/index.md#specifying-library-to-import):
+As discussed under the [Using test libraries](https://robotframework.org/manual-test/dev/syntax/libraries/index.md#using-test-libraries) section, libraries can be [imported by name or path](https://robotframework.org/manual-test/dev/syntax/libraries/index.md#specifying-library-to-import):
 
 ```robotframework
 *** Settings ***
@@ -39,7 +39,7 @@ Library    module.LibraryClass
 Library    path/AnotherLibrary.py
 ```
 
-When a library is imported by a name, the library module must be in the [module search path](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md#module-search-path) and the name can either refer to a library module or to a library class. When a name refers directly to a library class, the name must be in format like `modulename.ClassName`. Paths to libraries always refer to modules.
+When a library is imported by a name, the library module must be in the [module search path](https://robotframework.org/manual-test/dev/execution/configuration/index.md#module-search-path) and the name can either refer to a library module or to a library class. When a name refers directly to a library class, the name must be in format like `modulename.ClassName`. Paths to libraries always refer to modules.
 
 Even when a library import refers to a module, either by a name or by a path, a class in the module, not the module itself, is used as a library in these cases:
 
@@ -55,7 +55,7 @@ Even when a library import refers to a module, either by a name or by a path, a 
 
 > **Tip**
 >
-> If the library name is really long, it is often a good idea to give it a [simpler alias](https://robotframework.org/robotframework-manual/dev/syntax/libraries/index.md#setting-custom-name-to-library) at the import time.
+> If the library name is really long, it is often a good idea to give it a [simpler alias](https://robotframework.org/manual-test/dev/syntax/libraries/index.md#setting-custom-name-to-library) at the import time.
 
 ### Providing arguments to libraries
 
@@ -96,7 +96,7 @@ class AnotherLib:
             do_something_in_other_environments()
 ```
 
-If a library is imported multiple times with different arguments within a single suite, it needs to be given a [custom name](https://robotframework.org/robotframework-manual/dev/syntax/libraries/index.md#setting-custom-name-to-library) or otherwise latter imports are ignored:
+If a library is imported multiple times with different arguments within a single suite, it needs to be given a [custom name](https://robotframework.org/manual-test/dev/syntax/libraries/index.md#setting-custom-name-to-library) or otherwise latter imports are ignored:
 
 ```robotframework
 *** Settings ***
@@ -121,7 +121,7 @@ Test libraries can control when new libraries are created with a class attribute
 
   A new instance is created for every test case. A possible suite setup and suite teardown share yet another instance.
 
-  Prior to Robot Framework 3.2 this value was `TEST CASE`, but nowadays `TEST` is recommended. Because all unrecognized values are considered same as `TEST`, both values work with all versions. For the same reason it is possible to also use value `TASK` if the library is targeted for [RPA](https://robotframework.org/robotframework-manual/dev/syntax/tasks/index.md#rpa) usage more than testing. `TEST` is also the default value if the `ROBOT_LIBRARY_SCOPE` attribute is not set.
+  Prior to Robot Framework 3.2 this value was `TEST CASE`, but nowadays `TEST` is recommended. Because all unrecognized values are considered same as `TEST`, both values work with all versions. For the same reason it is possible to also use value `TASK` if the library is targeted for [RPA](https://robotframework.org/manual-test/dev/syntax/tasks/index.md#rpa) usage more than testing. `TEST` is also the default value if the `ROBOT_LIBRARY_SCOPE` attribute is not set.
 
 - **`SUITE`**
 
@@ -158,7 +158,7 @@ class ExampleLibrary:
 
 ### Library version
 
-When a test library is taken into use, Robot Framework tries to determine its version. This information is then written into the [syslog](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#system-log) to provide debugging information. Library documentation tool [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) also writes this information into the keyword documentations it generates.
+When a test library is taken into use, Robot Framework tries to determine its version. This information is then written into the [syslog](https://robotframework.org/manual-test/dev/execution/results/index.md#system-log) to provide debugging information. Library documentation tool [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) also writes this information into the keyword documentations it generates.
 
 Version information is read from attribute `ROBOT_LIBRARY_VERSION`, similarly as [library scope](#library-scope) is read from `ROBOT_LIBRARY_SCOPE`. If `ROBOT_LIBRARY_VERSION` does not exist, information is tried to be read from `__version__` attribute. These attributes must be class or module attributes, depending whether the library is implemented as a class or a module.
 
@@ -173,11 +173,11 @@ def keyword():
 
 ### Documentation format
 
-Library documentation tool [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) supports documentation in multiple formats. If you want to use something else than Robot Framework's own [documentation formatting](https://robotframework.org/robotframework-manual/dev/appendix/doc_format/index.md#documentation-formatting), you can specify the format in the source code using `ROBOT_LIBRARY_DOC_FORMAT` attribute similarly as [scope](#library-scope) and [version](#library-version) are set with their own `ROBOT_LIBRARY_*` attributes.
+Library documentation tool [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) supports documentation in multiple formats. If you want to use something else than Robot Framework's own [documentation formatting](https://robotframework.org/manual-test/dev/appendix/doc_format/index.md#documentation-formatting), you can specify the format in the source code using `ROBOT_LIBRARY_DOC_FORMAT` attribute similarly as [scope](#library-scope) and [version](#library-version) are set with their own `ROBOT_LIBRARY_*` attributes.
 
 The possible case-insensitive values for documentation format are `ROBOT` (default), `MARKDOWN` ([Markdown](https://en.wikipedia.org/wiki/Markdown)), `reST` ([reStructuredText](https://en.wikipedia.org/wiki/ReStructuredText)), `HTML` and `TEXT` (plain text).
 
-Setting the documentation format is illustrated by the following example that uses Markdown. See the [Documenting libraries](#documenting-libraries) section and the [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) chapter for more information about documenting libraries in general.
+Setting the documentation format is illustrated by the following example that uses Markdown. See the [Documenting libraries](#documenting-libraries) section and the [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) chapter for more information about documenting libraries in general.
 
 ```python
 """A library for *documentation format* demonstration purposes.
@@ -203,9 +203,9 @@ def keyword():
 
 ### Library acting as listener
 
-[Listener interface](https://robotframework.org/robotframework-manual/dev/extend/listeners/index.md#listener-interface) allows external listeners to get notifications about test execution. They are called, for example, when suites, tests, and keywords start and end. Sometimes getting such notifications is also useful for test libraries, and they can register a custom listener by using `ROBOT_LIBRARY_LISTENER` attribute. The value of this attribute should be an instance of the listener to use, possibly the library itself.
+[Listener interface](https://robotframework.org/manual-test/dev/extend/listeners/index.md#listener-interface) allows external listeners to get notifications about test execution. They are called, for example, when suites, tests, and keywords start and end. Sometimes getting such notifications is also useful for test libraries, and they can register a custom listener by using `ROBOT_LIBRARY_LISTENER` attribute. The value of this attribute should be an instance of the listener to use, possibly the library itself.
 
-For more information and examples see [Libraries as listeners](https://robotframework.org/robotframework-manual/dev/extend/listeners/index.md#libraries-as-listeners) section.
+For more information and examples see [Libraries as listeners](https://robotframework.org/manual-test/dev/extend/listeners/index.md#libraries-as-listeners) section.
 
 ### `@library` decorator
 
@@ -433,7 +433,7 @@ In the above example the actual keyword is defined inside the `__getattr__` meth
 
 > **Note**
 >
-> Libraries having the `get_keyword_names` method, but otherwise working the same way as normal static libraries, are sometimes called *hybrid libraries* and this API can be called the *hybrid library API*. The reason is that libraries using the [dynamic library API](https://robotframework.org/robotframework-manual/dev/extend/dynamic/index.md#dynamic-library-api) also specify their keywords using the `get_keyword_names` method, but they also execute keywords differently.
+> Libraries having the `get_keyword_names` method, but otherwise working the same way as normal static libraries, are sometimes called *hybrid libraries* and this API can be called the *hybrid library API*. The reason is that libraries using the [dynamic library API](https://robotframework.org/manual-test/dev/extend/dynamic/index.md#dynamic-library-api) also specify their keywords using the `get_keyword_names` method, but they also execute keywords differently.
 
 > **Note**
 >
@@ -441,7 +441,7 @@ In the above example the actual keyword is defined inside the `__getattr__` meth
 
 #### Using dynamic library API
 
-The [dynamic library API](https://robotframework.org/robotframework-manual/dev/extend/dynamic/index.md#dynamic-library-api) requires explicitly listing the implemented keywords by using the `get_keyword_names` method. That entirely avoids the problem that methods or functions could accidentally be exposed as keywords.
+The [dynamic library API](https://robotframework.org/manual-test/dev/extend/dynamic/index.md#dynamic-library-api) requires explicitly listing the implemented keywords by using the `get_keyword_names` method. That entirely avoids the problem that methods or functions could accidentally be exposed as keywords.
 
 ### Keyword names
 
@@ -457,7 +457,7 @@ def do_nothing():
     pass
 ```
 
-The example below illustrates how the example library above can be used. If you want to try this yourself, make sure that the library is in the [module search path](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md#module-search-path).
+The example below illustrates how the example library above can be used. If you want to try this yourself, make sure that the library is in the [module search path](https://robotframework.org/manual-test/dev/execution/configuration/index.md#module-search-path).
 
 ```robotframework
 *** Settings ***
@@ -496,13 +496,13 @@ def login(username, password):
     ...
 ```
 
-Using this decorator without an argument will have no effect on the exposed keyword name, but will still set the `robot_name` attribute. This allows [marking methods to expose as keywords](https://robotframework.org/robotframework-manual/dev/extend/dynamic/index.md#marking-methods-to-expose-as-keywords) without actually changing keyword names. Methods that have the `robot_name` attribute also create keywords even if the method name itself would start with an underscore.
+Using this decorator without an argument will have no effect on the exposed keyword name, but will still set the `robot_name` attribute. This allows [marking methods to expose as keywords](https://robotframework.org/manual-test/dev/extend/dynamic/index.md#marking-methods-to-expose-as-keywords) without actually changing keyword names. Methods that have the `robot_name` attribute also create keywords even if the method name itself would start with an underscore.
 
 Setting a custom keyword name can also enable library keywords to accept arguments using the [embedded arguments](#embedding-arguments-into-keyword-names) syntax.
 
 ### Keyword tags
 
-Library keywords and [user keywords](https://robotframework.org/robotframework-manual/dev/syntax/user_keywords/index.md#user-keyword-tags) can have tags. Library keywords can define them by setting the `robot_tags` attribute on the method to a list of desired tags. Similarly as when [setting custom name](#setting-custom-name), it is easiest to set this attribute by using the [@keyword decorator](#keyword-decorator):
+Library keywords and [user keywords](https://robotframework.org/manual-test/dev/syntax/user_keywords/index.md#user-keyword-tags) can have tags. Library keywords can define them by setting the `robot_tags` attribute on the method to a list of desired tags. Similarly as when [setting custom name](#setting-custom-name), it is easiest to set this attribute by using the [@keyword decorator](#keyword-decorator):
 
 ```python
 from robot.api.deco import keyword
@@ -541,7 +541,7 @@ def tags_on_own_line(first, second):
     ...
 ```
 
-As the latter example demonstrates, the syntax for defining tags is similar to how Libdoc handles [argument, return value and exception documentation](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#arguments-return-values-exceptions-and-tags).
+As the latter example demonstrates, the syntax for defining tags is similar to how Libdoc handles [argument, return value and exception documentation](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#arguments-return-values-exceptions-and-tags).
 
 > **Note**
 >
@@ -549,7 +549,7 @@ As the latter example demonstrates, the syntax for defining tags is similar to h
 
 ### Keyword arguments
 
-With a static and hybrid API, the information on how many arguments a keyword needs is got directly from the method that implements it. Libraries using the [dynamic library API](https://robotframework.org/robotframework-manual/dev/extend/dynamic/index.md#dynamic-library-api) have other means for sharing this information, so this section is not relevant to them.
+With a static and hybrid API, the information on how many arguments a keyword needs is got directly from the method that implements it. Libraries using the [dynamic library API](https://robotframework.org/manual-test/dev/extend/dynamic/index.md#dynamic-library-api) have other means for sharing this information, so this section is not relevant to them.
 
 The most common and also the simplest situation is when a keyword needs an exact number of arguments. In this case, the method simply take exactly those arguments. For example, a method implementing a keyword with no arguments takes no arguments either, a method implementing a keyword with one argument also takes one argument, and so on.
 
@@ -628,7 +628,7 @@ Varargs
 
 ### Free keyword arguments (`**kwargs`)
 
-Robot Framework supports [Python's \*\*kwargs syntax](https://docs.python.org/tutorial/controlflow.html#keyword-arguments). How to use keywords that accept *free keyword arguments*, also known as *free named arguments*, is [discussed under the Creating test cases section](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#free-named-arguments). In this section we take a look at how to create such keywords.
+Robot Framework supports [Python's \*\*kwargs syntax](https://docs.python.org/tutorial/controlflow.html#keyword-arguments). How to use keywords that accept *free keyword arguments*, also known as *free named arguments*, is [discussed under the Creating test cases section](https://robotframework.org/manual-test/dev/syntax/tests/index.md#free-named-arguments). In this section we take a look at how to create such keywords.
 
 If you are already familiar how kwargs work with Python, understanding how they work with Robot Framework test libraries is rather simple. The example below shows the basic functionality:
 
@@ -645,7 +645,7 @@ Keyword Arguments
     Example Keyword    foo=1    bar=42    # Logs 'foo 1' and 'bar 42'.
 ```
 
-Basically, all arguments at the end of the keyword call that use the [named argument syntax](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#named-argument-syntax) `name=value`, and that do not match any other arguments, are passed to the keyword as kwargs. To avoid using a literal value like `foo=quux` as a free keyword argument, it must be [escaped](https://robotframework.org/robotframework-manual/dev/syntax/data/index.md#escaping) like `foo\=quux`.
+Basically, all arguments at the end of the keyword call that use the [named argument syntax](https://robotframework.org/manual-test/dev/syntax/tests/index.md#named-argument-syntax) `name=value`, and that do not match any other arguments, are passed to the keyword as kwargs. To avoid using a literal value like `foo=quux` as a free keyword argument, it must be [escaped](https://robotframework.org/manual-test/dev/syntax/data/index.md#escaping) like `foo\=quux`.
 
 The following example illustrates how normal arguments, varargs, and kwargs work together:
 
@@ -683,7 +683,7 @@ For a real world example of using a signature exactly like in the above example,
 
 ### Keyword-only arguments
 
-Starting from Robot Framework 3.1, it is possible to use [named-only arguments](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#named-only-arguments) with different keywords. This support is provided by Python's [keyword-only arguments](https://peps.python.org/pep-3102/). Keyword-only arguments are specified after possible `*varargs` or after a dedicated `*` marker when `*varargs` are not needed. Possible `**kwargs` are specified after keyword-only arguments.
+Starting from Robot Framework 3.1, it is possible to use [named-only arguments](https://robotframework.org/manual-test/dev/syntax/tests/index.md#named-only-arguments) with different keywords. This support is provided by Python's [keyword-only arguments](https://peps.python.org/pep-3102/). Keyword-only arguments are specified after possible `*varargs` or after a dedicated `*` marker when `*varargs` are not needed. Possible `**kwargs` are specified after keyword-only arguments.
 
 Example:
 
@@ -710,7 +710,7 @@ Example
 
 ### Positional-only arguments
 
-Python supports so called [positional-only arguments](https://peps.python.org/pep-0570/) that make it possible to specify that an argument can only be given as a [positional argument](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#positional-argument), not as a [named argument](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#named-argument) like `name=value`. Positional-only arguments are specified before normal arguments and a special `/` marker must be used after them:
+Python supports so called [positional-only arguments](https://peps.python.org/pep-0570/) that make it possible to specify that an argument can only be given as a [positional argument](https://robotframework.org/manual-test/dev/syntax/tests/index.md#positional-argument), not as a [named argument](https://robotframework.org/manual-test/dev/syntax/tests/index.md#named-argument) like `name=value`. Positional-only arguments are specified before normal arguments and a special `/` marker must be used after them:
 
 ```python
 def keyword(posonly, /, normal):
@@ -728,7 +728,7 @@ Example
     Keyword    foo    normal=bar
 ```
 
-If a positional-only argument is used with a value that contains an equal sign like `example=usage`, it is not considered to mean [named argument syntax](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#named-argument-syntax) even if the part before the `=` would match the argument name. This rule only applies if the positional-only argument is used in its correct position without other arguments using the name argument syntax before it, though.
+If a positional-only argument is used with a value that contains an equal sign like `example=usage`, it is not considered to mean [named argument syntax](https://robotframework.org/manual-test/dev/syntax/tests/index.md#named-argument-syntax) even if the part before the `=` would match the argument name. This rule only applies if the positional-only argument is used in its correct position without other arguments using the name argument syntax before it, though.
 
 ```robotframework
 *** Test Cases ***
@@ -745,7 +745,7 @@ Positional-only arguments are fully supported starting from Robot Framework 4.0.
 
 Arguments defined in Robot Framework test data are, by default, passed to keywords as Unicode strings. There are, however, several ways to use non-string values as well:
 
-- [Variables](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#variables) can contain any kind of objects as values, and variables used as arguments are passed to keywords as-is.
+- [Variables](https://robotframework.org/manual-test/dev/syntax/variables/index.md#variables) can contain any kind of objects as values, and variables used as arguments are passed to keywords as-is.
 - Keywords can themselves [convert arguments they accept](#manual-argument-conversion) to other types.
 - It is possible to specify argument types explicitly using [function annotations](#specifying-argument-types-using-function-annotations) or the [@keyword decorator](#specifying-argument-types-using-keyword-decorator). In these cases Robot Framework converts arguments automatically.
 - Automatic conversion is also done based on [keyword default values](#implicit-argument-types-based-on-default-values).
@@ -757,7 +757,7 @@ Prior to Robot Framework 4.0, automatic conversion was done only if the given ar
 
 #### Manual argument conversion
 
-If no type information is specified to Robot Framework, all arguments not passed as [variables](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#variables) are given to keywords as Unicode strings. This includes cases like this:
+If no type information is specified to Robot Framework, all arguments not passed as [variables](https://robotframework.org/manual-test/dev/syntax/variables/index.md#variables) are given to keywords as Unicode strings. This includes cases like this:
 
 ```robotframework
 *** Test Cases ***
@@ -807,9 +807,9 @@ def example_keyword(count: int, case_insensitive: bool = True):
 
 See the [Supported conversions](#supported-conversions) section below for a list of types that are automatically converted and what values these types accept. It is an error if an argument having one of the supported types is given a value that cannot be converted. Annotating only some of the arguments is fine.
 
-Annotating arguments with other than the supported types is not an error, and it is also possible to use annotations for other than typing purposes. In those cases no conversion is done, but annotations are nevertheless shown in the documentation generated by [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc).
+Annotating arguments with other than the supported types is not an error, and it is also possible to use annotations for other than typing purposes. In those cases no conversion is done, but annotations are nevertheless shown in the documentation generated by [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc).
 
-Keywords can also have a return type annotation specified using the `->` notation at the end of the signature like `def example() -> int:`. This information is not used for anything during execution, but starting from Robot Framework 7.0 it is shown by [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) for documentation purposes.
+Keywords can also have a return type annotation specified using the `->` notation at the end of the signature like `def example() -> int:`. This information is not used for anything during execution, but starting from Robot Framework 7.0 it is shown by [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) for documentation purposes.
 
 #### Specifying argument types using `@keyword` decorator
 
@@ -841,7 +841,7 @@ def example2(first, second, third):
     ...
 ```
 
-Starting from Robot Framework 7.0, it is possible to specify the keyword return type by using key `'return'` with an appropriate type in the type dictionary. This information is not used for anything during execution, but it is shown by [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) for documentation purposes.
+Starting from Robot Framework 7.0, it is possible to specify the keyword return type by using key `'return'` with an appropriate type in the type dictionary. This information is not used for anything during execution, but it is shown by [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) for documentation purposes.
 
 If any types are specified using the `@keyword` decorator, type information got from [annotations](#specifying-argument-types-using-function-annotations) is ignored with that keyword. Setting `types` to `None` like `@keyword(types=None)` disables type conversion altogether so that also type information got from [default values](#implicit-argument-types-based-on-default-values) is ignored.
 
@@ -889,7 +889,7 @@ The Accepts column specifies which given argument types are converted. If the gi
 
 | Type                                                                                                          | ABC                                                                             | Aliases         | Accepts                                                                                                                                                                                                                                               | Explanation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Examples                                                                                                                                                                                     |
 | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [bool](https://docs.python.org/library/functions.html#bool)                                                   |                                                                                 | boolean         | [str](https://docs.python.org/library/functions.html#func-str), [int](https://docs.python.org/library/functions.html#int), [float](https://docs.python.org/library/functions.html#float), [None](https://docs.python.org/library/constants.html#None) | Strings `TRUE`, `YES`, `ON` and `1` are converted to `True`, the empty string as well as `FALSE`, `NO`, `OFF` and `0` are converted to `False`, and the string `NONE` is converted to `None`. Other strings and other accepted values are passed as-is, allowing keywords to handle them specially if needed. All string comparisons are case-insensitive. True and false strings can be [localized](https://robotframework.org/robotframework-manual/dev/syntax/data/index.md#localized). See the [Translations](https://robotframework.org/robotframework-manual/dev/appendix/translations/index.md#translations) appendix for supported translations.                                                                                                                                                                                          | `TRUE` (converted to `True`) `off` (converted to `False`) `example` (used as-is)                                                                                                             |
+| [bool](https://docs.python.org/library/functions.html#bool)                                                   |                                                                                 | boolean         | [str](https://docs.python.org/library/functions.html#func-str), [int](https://docs.python.org/library/functions.html#int), [float](https://docs.python.org/library/functions.html#float), [None](https://docs.python.org/library/constants.html#None) | Strings `TRUE`, `YES`, `ON` and `1` are converted to `True`, the empty string as well as `FALSE`, `NO`, `OFF` and `0` are converted to `False`, and the string `NONE` is converted to `None`. Other strings and other accepted values are passed as-is, allowing keywords to handle them specially if needed. All string comparisons are case-insensitive. True and false strings can be [localized](https://robotframework.org/manual-test/dev/syntax/data/index.md#localized). See the [Translations](https://robotframework.org/manual-test/dev/appendix/translations/index.md#translations) appendix for supported translations.                                                                                                                                                                                                              | `TRUE` (converted to `True`) `off` (converted to `False`) `example` (used as-is)                                                                                                             |
 | [int](https://docs.python.org/library/functions.html#int)                                                     | [Integral](https://docs.python.org/library/numbers.html#numbers.Integral)       | integer, long   | [str](https://docs.python.org/library/functions.html#func-str), [float](https://docs.python.org/library/functions.html#float)                                                                                                                         | Conversion is done using the [int](https://docs.python.org/library/functions.html#int) built-in function. Floats are accepted only if they can be represented as integers exactly. For example, `1.0` is accepted and `1.1` is not. If converting a string to an integer fails and the type is got implicitly based on a default value, conversion to float is attempted as well. Starting from Robot Framework 4.1, it is possible to use hexadecimal, octal and binary numbers by prefixing values with `0x`, `0o` and `0b`, respectively. Starting from Robot Framework 4.1, spaces and underscores can be used as visual separators for digit grouping purposes. Starting from Robot Framework 7.0, strings representing floats are accepted as long as their decimal part is zero. This includes using the scientific notation like `1e100`. | `42` `-1` `10 000 000` `1e100` `0xFF` `0o777` `0b1010` `0xBAD_C0FFEE` `${1}` `${1.0}`                                                                                                        |
 | [float](https://docs.python.org/library/functions.html#float)                                                 | [Real](https://docs.python.org/library/numbers.html#numbers.Real)               | double          | [str](https://docs.python.org/library/functions.html#func-str), [Real](https://docs.python.org/library/numbers.html#numbers.Real)                                                                                                                     | Conversion is done using the [float](https://docs.python.org/library/functions.html#float) built-in. Starting from Robot Framework 4.1, spaces and underscores can be used as visual separators for digit grouping purposes.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `3.14` `2.9979e8` `10 000.000 01` `10_000.000_01`                                                                                                                                            |
 | [Decimal](https://docs.python.org/library/decimal.html#decimal.Decimal)                                       |                                                                                 |                 | [str](https://docs.python.org/library/functions.html#func-str), [int](https://docs.python.org/library/functions.html#int), [float](https://docs.python.org/library/functions.html#float)                                                              | Conversion is done using the [Decimal](https://docs.python.org/library/decimal.html#decimal.Decimal) class. [Decimal](https://docs.python.org/library/decimal.html#decimal.Decimal) is recommended over [float](https://docs.python.org/library/functions.html#float) when decimal numbers need to be represented exactly. Starting from Robot Framework 4.1, spaces and underscores can be used as visual separators for digit grouping purposes.                                                                                                                                                                                                                                                                                                                                                                                                | `3.14` `10 000.000 01` `10_000.000_01`                                                                                                                                                       |
@@ -898,10 +898,10 @@ The Accepts column specifies which given argument types are converted. If the gi
 | [bytearray](https://docs.python.org/library/functions.html#func-bytearray)                                    |                                                                                 |                 | [str](https://docs.python.org/library/functions.html#func-str), [bytes](https://docs.python.org/library/functions.html#func-bytes)                                                                                                                    | Same conversion as with [bytes](https://docs.python.org/library/functions.html#func-bytes), but the result is a [bytearray](https://docs.python.org/library/functions.html#func-bytearray).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |                                                                                                                                                                                              |
 | [datetime](https://docs.python.org/library/datetime.html#datetime.datetime)                                   |                                                                                 |                 | [str](https://docs.python.org/library/functions.html#func-str), [int](https://docs.python.org/library/functions.html#int), [float](https://docs.python.org/library/functions.html#float)                                                              | String timestamps are expected to be in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) like format `YYYY-MM-DD hh:mm:ss.mmmmmm`, where any non-digit character can be used as a separator or separators can be omitted altogether. Additionally, only the date part is mandatory, all possibly missing time components are considered to be zeros. Special values `NOW` and `TODAY` (case-insensitive) can be used to get the current local `datetime`. This is new in Robot Framework 7.3. Integers and floats are considered to represent seconds since the [Unix epoch](https://en.wikipedia.org/wiki/Unix_time).                                                                                                                                                                                                                          | `2022-02-09T16:39:43.632269` `20220209 16:39` `2022-02-09` `now` (current local date and time) `TODAY` (same as above) `${1644417583.632269}` (Epoch time)                                   |
 | [date](https://docs.python.org/library/datetime.html#datetime.date)                                           |                                                                                 |                 | [str](https://docs.python.org/library/functions.html#func-str)                                                                                                                                                                                        | Same timestamp conversion as with [datetime](https://docs.python.org/library/datetime.html#datetime.datetime), but all time components are expected to be omitted or to be zeros. Special values `NOW` and `TODAY` (case-insensitive) can be used to get the current local `date`. This is new in Robot Framework 7.3.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | `2018-09-12` `20180912` `today` (current local date) `NOW` (same as above)                                                                                                                   |
-| [timedelta](https://docs.python.org/library/datetime.html#datetime.timedelta)                                 |                                                                                 |                 | [str](https://docs.python.org/library/functions.html#func-str), [int](https://docs.python.org/library/functions.html#int), [float](https://docs.python.org/library/functions.html#float)                                                              | Strings are expected to represent a time interval in one of the time formats Robot Framework supports: [time as number](https://robotframework.org/robotframework-manual/dev/appendix/time_format/index.md#time-as-number), [time as time string](https://robotframework.org/robotframework-manual/dev/appendix/time_format/index.md#time-as-time-string) or [time as "timer" string](https://robotframework.org/robotframework-manual/dev/appendix/time_format/index.md#time-as-timer-string). Integers and floats are considered to be seconds.                                                                                                                                                                                                                                                                                                 | `42` (42 seconds) `1 minute 2 seconds` `01:02` (same as above)                                                                                                                               |
+| [timedelta](https://docs.python.org/library/datetime.html#datetime.timedelta)                                 |                                                                                 |                 | [str](https://docs.python.org/library/functions.html#func-str), [int](https://docs.python.org/library/functions.html#int), [float](https://docs.python.org/library/functions.html#float)                                                              | Strings are expected to represent a time interval in one of the time formats Robot Framework supports: [time as number](https://robotframework.org/manual-test/dev/appendix/time_format/index.md#time-as-number), [time as time string](https://robotframework.org/manual-test/dev/appendix/time_format/index.md#time-as-time-string) or [time as "timer" string](https://robotframework.org/manual-test/dev/appendix/time_format/index.md#time-as-timer-string). Integers and floats are considered to be seconds.                                                                                                                                                                                                                                                                                                                               | `42` (42 seconds) `1 minute 2 seconds` `01:02` (same as above)                                                                                                                               |
 | [Path](https://docs.python.org/library/pathlib.html)                                                          | [PathLike](https://docs.python.org/library/os.html#os.PathLike)                 |                 | [str](https://docs.python.org/library/functions.html#func-str)                                                                                                                                                                                        | Strings are converted to [pathlib.Path](https://docs.python.org/library/pathlib.html) objects. On Windows `/` is converted to `\` automatically. New in Robot Framework 6.0.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `/tmp/absolute/path` `relative/path/to/file.ext` `name.txt`                                                                                                                                  |
-| [Enum](https://docs.python.org/library/enum.html#enum.Enum)                                                   |                                                                                 |                 | [str](https://docs.python.org/library/functions.html#func-str)                                                                                                                                                                                        | The specified type must be an enumeration (a subclass of [Enum](https://docs.python.org/library/enum.html#enum.Enum) or [Flag](https://docs.python.org/library/enum.html#enum.Flag)) and given arguments must match its member names. Matching member names is case, space, underscore and hyphen insensitive, but exact matches have precedence over normalized matches. Ignoring hyphens is new in Robot Framework 7.0. Enumeration documentation and members are shown in documentation generated by [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) automatically.                                                                                                                                                                                                                               | `class Direction(Enum):     """Move direction."""     NORTH = auto()     NORTH_WEST = auto()  def kw(arg: Direction):     ...` `NORTH` (Direction.NORTH) `north west` (Direction.NORTH_WEST) |
-| [IntEnum](https://docs.python.org/library/enum.html#enum.IntEnum)                                             |                                                                                 |                 | [str](https://docs.python.org/library/functions.html#func-str), [int](https://docs.python.org/library/functions.html#int)                                                                                                                             | The specified type must be an integer based enumeration (a subclass of [IntEnum](https://docs.python.org/library/enum.html#enum.IntEnum) or [IntFlag](https://docs.python.org/library/enum.html#enum.IntFlag)) and given arguments must match its member names or values. Matching member names works the same way as with `Enum`. Values can be given as integers and as strings that can be converted to integers. Enumeration documentation and members are shown in documentation generated by [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) automatically. New in Robot Framework 4.1.                                                                                                                                                                                                        | `class PowerState(IntEnum):     """Turn system ON or OFF."""     OFF = 0     ON = 1  def kw(arg: PowerState):     ...` `OFF` (PowerState.OFF) `1` (PowerState.ON)                            |
+| [Enum](https://docs.python.org/library/enum.html#enum.Enum)                                                   |                                                                                 |                 | [str](https://docs.python.org/library/functions.html#func-str)                                                                                                                                                                                        | The specified type must be an enumeration (a subclass of [Enum](https://docs.python.org/library/enum.html#enum.Enum) or [Flag](https://docs.python.org/library/enum.html#enum.Flag)) and given arguments must match its member names. Matching member names is case, space, underscore and hyphen insensitive, but exact matches have precedence over normalized matches. Ignoring hyphens is new in Robot Framework 7.0. Enumeration documentation and members are shown in documentation generated by [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) automatically.                                                                                                                                                                                                                                         | `class Direction(Enum):     """Move direction."""     NORTH = auto()     NORTH_WEST = auto()  def kw(arg: Direction):     ...` `NORTH` (Direction.NORTH) `north west` (Direction.NORTH_WEST) |
+| [IntEnum](https://docs.python.org/library/enum.html#enum.IntEnum)                                             |                                                                                 |                 | [str](https://docs.python.org/library/functions.html#func-str), [int](https://docs.python.org/library/functions.html#int)                                                                                                                             | The specified type must be an integer based enumeration (a subclass of [IntEnum](https://docs.python.org/library/enum.html#enum.IntEnum) or [IntFlag](https://docs.python.org/library/enum.html#enum.IntFlag)) and given arguments must match its member names or values. Matching member names works the same way as with `Enum`. Values can be given as integers and as strings that can be converted to integers. Enumeration documentation and members are shown in documentation generated by [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) automatically. New in Robot Framework 4.1.                                                                                                                                                                                                                  | `class PowerState(IntEnum):     """Turn system ON or OFF."""     OFF = 0     ON = 1  def kw(arg: PowerState):     ...` `OFF` (PowerState.OFF) `1` (PowerState.ON)                            |
 | [Literal](https://docs.python.org/library/typing.html#typing.Literal)                                         |                                                                                 |                 | Depends on usage                                                                                                                                                                                                                                      | Only specified values are accepted. Values can be strings, integers, bytes, Booleans, enums and `None`, and used arguments are converted using the value type specific conversion logic. Strings are case, space, underscore and hyphen insensitive, but exact matches have precedence over normalized matches. `Literal` provides similar functionality as `Enum`, but does not support custom documentation. New in Robot Framework 7.0.                                                                                                                                                                                                                                                                                                                                                                                                        | `def kw(arg: Literal['ON', 'OFF']):     ...` `OFF` `on`                                                                                                                                      |
 | [None](https://docs.python.org/library/constants.html#None)                                                   |                                                                                 |                 | [str](https://docs.python.org/library/functions.html#func-str)                                                                                                                                                                                        | String `NONE` (case-insensitive) and the empty string are converted to the Python `None` object. Other values cause an error. Converting the empty string is new in Robot Framework 7.4.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | `None`                                                                                                                                                                                       |
 | [Any](https://docs.python.org/library/typing.html#typing.Any)                                                 |                                                                                 |                 | Anything                                                                                                                                                                                                                                              | Any value is accepted. No conversion is done. New in Robot Framework 6.1.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |                                                                                                                                                                                              |
@@ -914,11 +914,11 @@ The Accepts column specifies which given argument types are converted. If the gi
 | [dict](https://docs.python.org/library/stdtypes.html#dict)                                                    |                                                                                 | dictionary      | [str](https://docs.python.org/library/functions.html#func-str), [Mapping](https://docs.python.org/library/collections.abc.html#collections.abc.Mapping)                                                                                               | Converts strings and mappings to `dict`. Strings must be Python dictionary literals. They are converted to `dict` using the [ast.literal_eval](https://docs.python.org/library/ast.html#ast.literal_eval) function. They can contain any values `ast.literal_eval` supports, including dictionaries and other collections.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | `{'a': 1, 'b': 2}` `{'key': 1, 'nested': {'key': 2}}`                                                                                                                                        |
 | [Mapping](https://docs.python.org/library/collections.abc.html#collections.abc.Mapping)                       |                                                                                 | map             | [str](https://docs.python.org/library/functions.html#func-str), [Mapping](https://docs.python.org/library/collections.abc.html#collections.abc.Mapping)                                                                                               | Same as `dict`, but the original mapping type is preserved. If type is [MutableMapping](https://docs.python.org/library/collections.abc.html#collections.abc.MutableMapping), immutable values are converted to `dict`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |                                                                                                                                                                                              |
 | [TypedDict](https://docs.python.org/library/typing.html#typing.TypedDict)                                     |                                                                                 |                 | [str](https://docs.python.org/library/functions.html#func-str), [Mapping](https://docs.python.org/library/collections.abc.html#collections.abc.Mapping)                                                                                               | Same as `dict`, but dictionary items are also converted to the specified types and items not included in the type spec are not allowed. New in Robot Framework 6.0. Normal `dict` conversion was used earlier.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | `class Config(TypedDict):     width: int     enabled: bool` `{'width': 1600, 'enabled': True}`                                                                                               |
-| [Secret](https://robot-framework.readthedocs.io/en/master/autodoc/robot.utils.html#robot.utils.secret.Secret) |                                                                                 |                 | [Secret](https://robot-framework.readthedocs.io/en/master/autodoc/robot.utils.html#robot.utils.secret.Secret)                                                                                                                                         | Using the [Secret type](#secret-type) as a type hint ensures that only [secret variables](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#secret-variables) are accepted as arguments. New in Robot Framework 7.4.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | `from robot.api.types import Secret  def login(token: Secret):     do_something(token.value)`                                                                                                |
+| [Secret](https://robot-framework.readthedocs.io/en/master/autodoc/robot.utils.html#robot.utils.secret.Secret) |                                                                                 |                 | [Secret](https://robot-framework.readthedocs.io/en/master/autodoc/robot.utils.html#robot.utils.secret.Secret)                                                                                                                                         | Using the [Secret type](#secret-type) as a type hint ensures that only [secret variables](https://robotframework.org/manual-test/dev/syntax/variables/index.md#secret-variables) are accepted as arguments. New in Robot Framework 7.4.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | `from robot.api.types import Secret  def login(token: Secret):     do_something(token.value)`                                                                                                |
 
 > **Note**
 >
-> Starting from Robot Framework 5.0, types that have a converted are automatically shown in [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) outputs.
+> Starting from Robot Framework 5.0, types that have a converted are automatically shown in [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) outputs.
 
 > **Note**
 >
@@ -1069,7 +1069,7 @@ def find_element(locator: Locator):
     ...
 ```
 
-The above has a problem that it is not clear are these type alias declarations or just normal variable assignments. Another problems is that when type information is inspected after the library has been imported, the type alias has already been resolved and Robot Framework only sees its value. This is fine during execution, but library documentation generated with [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) also shows the underlying types like `int` instead of the type alias name like `ID`.
+The above has a problem that it is not clear are these type alias declarations or just normal variable assignments. Another problems is that when type information is inspected after the library has been imported, the type alias has already been resolved and Robot Framework only sees its value. This is fine during execution, but library documentation generated with [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) also shows the underlying types like `int` instead of the type alias name like `ID`.
 
 Both of the above problems can be resolved by using `type` statements introduced in Python 3.12:
 
@@ -1102,7 +1102,7 @@ def login_to_sut(user: str, token: Secret):
     SUT.login(user, token.value)
 ```
 
-The [Secret variables](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#secret-variables) section explains how to create `Secret` objects in the data, on the command line, and elsewhere. In the data that involves using [variable type conversion](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#variable-type-conversion) and, for example, [environment variables](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#environment-variables):
+The [Secret variables](https://robotframework.org/manual-test/dev/syntax/variables/index.md#secret-variables) section explains how to create `Secret` objects in the data, on the command line, and elsewhere. In the data that involves using [variable type conversion](https://robotframework.org/manual-test/dev/syntax/variables/index.md#variable-type-conversion) and, for example, [environment variables](https://robotframework.org/manual-test/dev/syntax/variables/index.md#environment-variables):
 
 ```robotframework
 *** Variables ***
@@ -1421,7 +1421,7 @@ The `library` argument to converter function is optional, i.e. if the converter 
 
 ##### Converter documentation
 
-Information about converters is added to outputs produced by [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) automatically. This information includes the name of the type, accepted values (if specified using type hints) and documentation. Type information is automatically linked to all keywords using these types.
+Information about converters is added to outputs produced by [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) automatically. This information includes the name of the type, accepted values (if specified using type hints) and documentation. Type information is automatically linked to all keywords using these types.
 
 Used documentation is got from the converter function by default. If it does not have any documentation, documentation is got from the type. Both of these approaches to add documentation to converters in the previous example thus produce the same result:
 
@@ -1451,7 +1451,7 @@ Although Robot Framework gets lot of information about keywords automatically, s
 - Setting a [custom name](#setting-custom-name) to a keyword. This is especially useful when using the [embedded argument syntax](#embedding-arguments-into-keyword-names).
 - Setting [keyword tags](#keyword-tags).
 - Setting [type information](#specifying-argument-types-using-keyword-decorator) to enable automatic argument type conversion. Supports also disabling the argument conversion altogether.
-- [Marking methods to expose as keywords](https://robotframework.org/robotframework-manual/dev/extend/dynamic/index.md#marking-methods-to-expose-as-keywords) when using the [dynamic library API](https://robotframework.org/robotframework-manual/dev/extend/dynamic/index.md#dynamic-library-api).
+- [Marking methods to expose as keywords](https://robotframework.org/manual-test/dev/extend/dynamic/index.md#marking-methods-to-expose-as-keywords) when using the [dynamic library API](https://robotframework.org/manual-test/dev/extend/dynamic/index.md#dynamic-library-api).
 
 ### `@not_keyword` decorator
 
@@ -1459,7 +1459,7 @@ The `robot.api.deco.not_keyword` decorator can be used for [disabling functions 
 
 ### Using custom decorators
 
-When implementing keywords, it is sometimes useful to modify them with [Python decorators](https://realpython.com/primer-on-python-decorators/). However, decorators often modify function signatures and can thus confuse Robot Framework's introspection when determining which arguments keywords accept. This is especially problematic when creating library documentation with [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) and when using external tools like [RIDE](https://github.com/robotframework/RIDE). The easiest way to avoid this problem is to apply [functools.wraps](https://docs.python.org/3/library/functools.html#functools.wraps) to the wrapper function inside the decorator. Other solutions include using external modules like [decorator](https://pypi.org/project/decorator/) and [wrapt](https://wrapt.readthedocs.io/en/latest/) that allow creating signature-preserving decorators.
+When implementing keywords, it is sometimes useful to modify them with [Python decorators](https://realpython.com/primer-on-python-decorators/). However, decorators often modify function signatures and can thus confuse Robot Framework's introspection when determining which arguments keywords accept. This is especially problematic when creating library documentation with [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) and when using external tools like [RIDE](https://github.com/robotframework/RIDE). The easiest way to avoid this problem is to apply [functools.wraps](https://docs.python.org/3/library/functools.html#functools.wraps) to the wrapper function inside the decorator. Other solutions include using external modules like [decorator](https://pypi.org/project/decorator/) and [wrapt](https://wrapt.readthedocs.io/en/latest/) that allow creating signature-preserving decorators.
 
 > **Note**
 >
@@ -1467,7 +1467,7 @@ When implementing keywords, it is sometimes useful to modify them with [Python d
 
 ### Embedding arguments into keyword names
 
-Library keywords can also accept *embedded arguments* the same way as [user keywords](https://robotframework.org/robotframework-manual/dev/syntax/user_keywords/index.md#creating-user-keywords). This section mainly covers the Python syntax to use to create such keywords, the embedded arguments syntax itself is covered in detail as part of [user keyword documentation](https://robotframework.org/robotframework-manual/dev/syntax/user_keywords/index.md#embedding-arguments-into-keyword-name).
+Library keywords can also accept *embedded arguments* the same way as [user keywords](https://robotframework.org/manual-test/dev/syntax/user_keywords/index.md#creating-user-keywords). This section mainly covers the Python syntax to use to create such keywords, the embedded arguments syntax itself is covered in detail as part of [user keyword documentation](https://robotframework.org/manual-test/dev/syntax/user_keywords/index.md#embedding-arguments-into-keyword-name).
 
 Library keywords with embedded arguments need to have a [custom name](#setting-custom-name) that is typically set using the [@keyword decorator](#keyword-decorator). Values matching embedded arguments are passed to the function or method implementing the keyword as positional arguments. If the function or method accepts more arguments, they can be passed to the keyword as normal positional or named arguments. Argument names do not need to match the embedded argument names, but that is generally a good convention.
 
@@ -1508,7 +1508,7 @@ def add_copies_to_cart(quantity: int, item: str):
 
 > **Note**
 >
-> Embedding type information to keyword names like `Add ${quantity: int} copies of ${item: str} to cart` similarly as with [user keywords](https://robotframework.org/robotframework-manual/dev/syntax/user_keywords/index.md#argument-conversion-with-embedded-arguments) *is not supported* with library keywords.
+> Embedding type information to keyword names like `Add ${quantity: int} copies of ${item: str} to cart` similarly as with [user keywords](https://robotframework.org/manual-test/dev/syntax/user_keywords/index.md#argument-conversion-with-embedded-arguments) *is not supported* with library keywords.
 
 > **Note**
 >
@@ -1592,7 +1592,7 @@ It is also possible to have HTML formatted error messages by starting the messag
 raise AssertionError("*HTML* <a href='robotframework.org'>Robot Framework</a> rulez!!")
 ```
 
-This method can be used both when raising an exception in a library, like in the example above, and [when users provide an error message in the test data](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#failures).
+This method can be used both when raising an exception in a library, like in the example above, and [when users provide an error message in the test data](https://robotframework.org/manual-test/dev/syntax/tests/index.md#failures).
 
 #### Cutting long messages automatically
 
@@ -1600,7 +1600,7 @@ If the error message is longer than 40 lines, it will be automatically cut from 
 
 #### Tracebacks
 
-The traceback of the exception is also logged using `DEBUG` [log level](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#log-levels). These messages are not visible in log files by default because they are very rarely interesting for normal users. When developing libraries, it is often a good idea to run tests using `--loglevel DEBUG`.
+The traceback of the exception is also logged using `DEBUG` [log level](https://robotframework.org/manual-test/dev/execution/results/index.md#log-levels). These messages are not visible in log files by default because they are very rarely interesting for normal users. When developing libraries, it is often a good idea to run tests using `--loglevel DEBUG`.
 
 ### Exceptions provided by Robot Framework
 
@@ -1620,7 +1620,7 @@ Robot Framework provides some exceptions that libraries can use for reporting fa
 
 - **`SkipExecution`**
 
-  Mark the executed test or task [skipped](https://robotframework.org/robotframework-manual/dev/execution/tests/index.md#skipped). See the [Skipping tests](#skipping-tests) section below for more information.
+  Mark the executed test or task [skipped](https://robotframework.org/manual-test/dev/execution/tests/index.md#skipped). See the [Skipping tests](#skipping-tests) section below for more information.
 
 - **`FatalError`**
 
@@ -1632,7 +1632,7 @@ Robot Framework provides some exceptions that libraries can use for reporting fa
 
 ### Continuable failures
 
-It is possible to [continue test execution even when there are failures](https://robotframework.org/robotframework-manual/dev/execution/tests/index.md#continue-on-failure). The easiest way to do that is using the [provided](#exceptions-provided-by-robot-framework) `robot.api.ContinuableFailure` exception:
+It is possible to [continue test execution even when there are failures](https://robotframework.org/manual-test/dev/execution/tests/index.md#continue-on-failure). The easiest way to do that is using the [provided](#exceptions-provided-by-robot-framework) `robot.api.ContinuableFailure` exception:
 
 ```python
 from robot.api import ContinuableFailure
@@ -1652,7 +1652,7 @@ class MyContinuableError(RuntimeError):
 
 ### Skipping tests
 
-It is possible to [skip](https://robotframework.org/robotframework-manual/dev/execution/tests/index.md#skip) tests with a library keyword. The easiest way to do that is using the [provided](#exceptions-provided-by-robot-framework) `robot.api.SkipExecution` exception:
+It is possible to [skip](https://robotframework.org/manual-test/dev/execution/tests/index.md#skip) tests with a library keyword. The easiest way to do that is using the [provided](#exceptions-provided-by-robot-framework) `robot.api.SkipExecution` exception:
 
 ```python
 from robot.api import SkipExecution
@@ -1672,7 +1672,7 @@ class MySkippingError(RuntimeError):
 
 ### Stopping test execution
 
-It is possible to fail a test case so that [the whole test execution is stopped](https://robotframework.org/robotframework-manual/dev/execution/tests/index.md#stopping-test-execution-gracefully). The easiest way to accomplish this is using the [provided](#exceptions-provided-by-robot-framework) `robot.api.FatalError` exception:
+It is possible to fail a test case so that [the whole test execution is stopped](https://robotframework.org/manual-test/dev/execution/tests/index.md#stopping-test-execution-gracefully). The easiest way to accomplish this is using the [provided](#exceptions-provided-by-robot-framework) `robot.api.FatalError` exception:
 
 ```python
 from robot.api import FatalError
@@ -1692,7 +1692,7 @@ class MyFatalError(RuntimeError):
 
 ### Logging information
 
-Exception messages are not the only way to give information to the users. In addition to them, methods can also send messages to [log files](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#log) simply by writing to the standard output stream (stdout) or to the standard error stream (stderr), and they can even use different [log levels](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#log-levels). Another, and often better, logging possibility is using the [programmatic logging APIs](#programmatic-logging-apis).
+Exception messages are not the only way to give information to the users. In addition to them, methods can also send messages to [log files](https://robotframework.org/manual-test/dev/execution/results/index.md#log) simply by writing to the standard output stream (stdout) or to the standard error stream (stderr), and they can even use different [log levels](https://robotframework.org/manual-test/dev/execution/results/index.md#log-levels). Another, and often better, logging possibility is using the [programmatic logging APIs](#programmatic-logging-apis).
 
 By default, everything written by a method into the standard output is written to the log file as a single entry with the log level `INFO`. Messages written into the standard error are handled similarly otherwise, but they are echoed back to the original stderr after the keyword execution has finished. It is thus possible to use the stderr if you need some messages to be visible on the console where tests are executed.
 
@@ -1702,7 +1702,7 @@ To use other log levels than `INFO`, or to create several messages, specify the 
 
 #### Errors and warnings
 
-Messages with `ERROR` or `WARN` level are automatically written to the console and a separate [Test Execution Errors section](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#errors-and-warnings-during-execution) in the log files. This makes these messages more visible than others and allows using them for reporting important but non-critical problems to users.
+Messages with `ERROR` or `WARN` level are automatically written to the console and a separate [Test Execution Errors section](https://robotframework.org/manual-test/dev/execution/basics/index.md#errors-and-warnings-during-execution) in the log files. This makes these messages more visible than others and allows using them for reporting important but non-critical problems to users.
 
 #### Logging HTML
 
@@ -1721,7 +1721,7 @@ Keywords have a possibility to add an accurate timestamp to the messages they lo
 *HTML:1308435758661* <b>HTML</b> message with timestamp
 ```
 
-As illustrated by the examples below, adding the timestamp is easy. It is, however, even easier to get accurate timestamps using the [programmatic logging APIs](#programmatic-logging-apis). A big benefit of adding timestamps explicitly is that this approach works also with the [remote library interface](https://robotframework.org/robotframework-manual/dev/extend/remote/index.md#remote-library-interface).
+As illustrated by the examples below, adding the timestamp is easy. It is, however, even easier to get accurate timestamps using the [programmatic logging APIs](#programmatic-logging-apis). A big benefit of adding timestamps explicitly is that this approach works also with the [remote library interface](https://robotframework.org/manual-test/dev/extend/remote/index.md#remote-library-interface).
 
 ```python
 import time
@@ -1835,7 +1835,7 @@ The `logging` module has slightly different log levels than Robot Framework. Its
 
 ### Logging during library initialization
 
-Libraries can also log during the test library import and initialization. These messages do not appear in the [log file](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#log-file) like the normal log messages, but are instead written to the [syslog](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#system-log). This allows logging any kind of useful debug information about the library initialization. Messages logged using the `WARN` or `ERROR` levels are also visible in the [test execution errors](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#errors-and-warnings-during-execution) section in the log file.
+Libraries can also log during the test library import and initialization. These messages do not appear in the [log file](https://robotframework.org/manual-test/dev/execution/results/index.md#log-file) like the normal log messages, but are instead written to the [syslog](https://robotframework.org/manual-test/dev/execution/results/index.md#system-log). This allows logging any kind of useful debug information about the library initialization. Messages logged using the `WARN` or `ERROR` levels are also visible in the [test execution errors](https://robotframework.org/manual-test/dev/execution/basics/index.md#errors-and-warnings-during-execution) section in the log file.
 
 Logging during the import and initialization is possible both using the [standard output and error streams](#logging-information) and the [programmatic logging APIs](#programmatic-logging-apis). Both of these are demonstrated below.
 
@@ -1856,9 +1856,9 @@ def keyword():
 
 ### Returning values
 
-The final way for keywords to communicate back to the core framework is returning information retrieved from the system under test or generated by some other means. The returned values can be [assigned to variables](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#return-values-from-keywords) in the test data and then used as inputs for other keywords, even from different test libraries.
+The final way for keywords to communicate back to the core framework is returning information retrieved from the system under test or generated by some other means. The returned values can be [assigned to variables](https://robotframework.org/manual-test/dev/syntax/variables/index.md#return-values-from-keywords) in the test data and then used as inputs for other keywords, even from different test libraries.
 
-Values are returned using the `return` statement in methods. Normally, one value is assigned into one [scalar variable](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#scalar-variables), as illustrated in the example below. This example also illustrates that it is possible to return any objects and to use [extended variable syntax](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#extended-variable-syntax) to access object attributes.
+Values are returned using the `return` statement in methods. Normally, one value is assigned into one [scalar variable](https://robotframework.org/manual-test/dev/syntax/variables/index.md#scalar-variables), as illustrated in the example below. This example also illustrates that it is possible to return any objects and to use [extended variable syntax](https://robotframework.org/manual-test/dev/syntax/variables/index.md#extended-variable-syntax) to access object attributes.
 
 ```python
 from mymodule import MyObject
@@ -1879,7 +1879,7 @@ Returning one value
     Should Be Equal    ${object.name}    Robot
 ```
 
-Keywords can also return values so that they can be assigned into several [scalar variables](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#scalar-variables) at once, into [a list variable](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#list-variables), or into scalar variables and a list variable. All these usages require that returned values are lists or list-like objects.
+Keywords can also return values so that they can be assigned into several [scalar variables](https://robotframework.org/manual-test/dev/syntax/variables/index.md#scalar-variables) at once, into [a list variable](https://robotframework.org/manual-test/dev/syntax/variables/index.md#list-variables), or into scalar variables and a list variable. All these usages require that returned values are lists or list-like objects.
 
 ```python
 def return_two_values():
@@ -1905,7 +1905,7 @@ Returning multiple values
 
 ### Detecting is Robot Framework running
 
-Starting from Robot Framework 6.1, it is easy to detect is Robot Framework running at all and is the dry-run mode active by using the `robot_running` and `dry_run_active` properties of the BuiltIn library. A relatively common use case is that library initializers may want to avoid doing some work if the library is not used during execution but is initialized, for example, by [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc):
+Starting from Robot Framework 6.1, it is easy to detect is Robot Framework running at all and is the dry-run mode active by using the `robot_running` and `dry_run_active` properties of the BuiltIn library. A relatively common use case is that library initializers may want to avoid doing some work if the library is not used during execution but is initialized, for example, by [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc):
 
 ```python
 from robot.libraries.BuiltIn import BuiltIn
@@ -1962,13 +1962,13 @@ class MyLibrary:
         pass
 ```
 
-Python has tools for creating an API documentation of a library documented as above. However, outputs from these tools can be slightly technical for some users. Another alternative is using Robot Framework's own documentation tool [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc). This tool can create a library documentation from libraries using the static library API, such as the ones above, but it also handles libraries using the [dynamic library API](https://robotframework.org/robotframework-manual/dev/extend/dynamic/index.md#dynamic-library-api) as well as [resource files](https://robotframework.org/robotframework-manual/dev/syntax/resource_files/index.md#resource-files).
+Python has tools for creating an API documentation of a library documented as above. However, outputs from these tools can be slightly technical for some users. Another alternative is using Robot Framework's own documentation tool [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc). This tool can create a library documentation from libraries using the static library API, such as the ones above, but it also handles libraries using the [dynamic library API](https://robotframework.org/manual-test/dev/extend/dynamic/index.md#dynamic-library-api) as well as [resource files](https://robotframework.org/manual-test/dev/syntax/resource_files/index.md#resource-files).
 
-The first logical line of a keyword documentation, until the first empty line, is used for a special purpose and should contain a short overall description of the keyword. It is used as a *short documentation* by [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) (for example, as a tool tip) and also shown in the [test logs](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#log-file).
+The first logical line of a keyword documentation, until the first empty line, is used for a special purpose and should contain a short overall description of the keyword. It is used as a *short documentation* by [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) (for example, as a tool tip) and also shown in the [test logs](https://robotframework.org/manual-test/dev/execution/results/index.md#log-file).
 
-Libdoc supports [argument, return value and exception documentation](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#arguments-return-values-exceptions-and-tags) using [Google Style](https://google.github.io/styleguide/pyguide.html#383-functions-and-methods) documentation conventions. The same syntax is supported also by many other documentation tools and IDEs.
+Libdoc supports [argument, return value and exception documentation](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#arguments-return-values-exceptions-and-tags) using [Google Style](https://google.github.io/styleguide/pyguide.html#383-functions-and-methods) documentation conventions. The same syntax is supported also by many other documentation tools and IDEs.
 
-By default documentation is considered to follow Robot Framework's [documentation formatting](https://robotframework.org/robotframework-manual/dev/appendix/doc_format/index.md#documentation-formatting) rules. This simple format allows often used styles like `*bold*` and `_italic_`, tables, lists, links, etc. It is possible to use also [Markdown](https://en.wikipedia.org/wiki/Markdown), [reStructuredText](https://en.wikipedia.org/wiki/ReStructuredText), HTML and plain text formats. See the [Documentation format](#documentation-format) section for information how to set the format in the library source code and [Libdoc](https://robotframework.org/robotframework-manual/dev/extend/libdoc/index.md#libdoc) chapter for more information about the formats in general.
+By default documentation is considered to follow Robot Framework's [documentation formatting](https://robotframework.org/manual-test/dev/appendix/doc_format/index.md#documentation-formatting) rules. This simple format allows often used styles like `*bold*` and `_italic_`, tables, lists, links, etc. It is possible to use also [Markdown](https://en.wikipedia.org/wiki/Markdown), [reStructuredText](https://en.wikipedia.org/wiki/ReStructuredText), HTML and plain text formats. See the [Documentation format](#documentation-format) section for information how to set the format in the library source code and [Libdoc](https://robotframework.org/manual-test/dev/extend/libdoc/index.md#libdoc) chapter for more information about the formats in general.
 
 ### Testing libraries
 
@@ -1982,9 +1982,9 @@ Whether to use a unit- or acceptance-level testing approach depends on the conte
 
 ### Packaging libraries
 
-After a library is implemented, documented, and tested, it still needs to be distributed to the users. With simple libraries consisting of a single file, it is often enough to ask the users to copy that file somewhere and set the [module search path](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md#module-search-path) accordingly. More complicated libraries should be packaged to make the installation easier.
+After a library is implemented, documented, and tested, it still needs to be distributed to the users. With simple libraries consisting of a single file, it is often enough to ask the users to copy that file somewhere and set the [module search path](https://robotframework.org/manual-test/dev/execution/configuration/index.md#module-search-path) accordingly. More complicated libraries should be packaged to make the installation easier.
 
-Since libraries are normal programming code, they can be packaged using normal packaging tools. For information about packaging and distributing Python code see <https://packaging.python.org/>. When such a package is installed using [pip](https://pip.pypa.io) or other tools, it is automatically in the [module search path](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md#module-search-path).
+Since libraries are normal programming code, they can be packaged using normal packaging tools. For information about packaging and distributing Python code see <https://packaging.python.org/>. When such a package is installed using [pip](https://pip.pypa.io) or other tools, it is automatically in the [module search path](https://robotframework.org/manual-test/dev/execution/configuration/index.md#module-search-path).
 
 ### Deprecating keywords
 
@@ -1992,7 +1992,7 @@ Sometimes there is a need to replace existing keywords with new ones or remove t
 
 Keywords can be deprecated by starting their documentation with text `*DEPRECATED`, case-sensitive, and having a closing `*` also on the first line of the documentation. For example, `*DEPRECATED*`, `*DEPRECATED.*`, and `*DEPRECATED in version 1.5.*` are all valid markers.
 
-When a deprecated keyword is executed, a deprecation warning is logged and the warning is shown also in [the console and the Test Execution Errors section in log files](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#errors-and-warnings-during-execution). The deprecation warning starts with text `Keyword '<name>' is deprecated.` and has rest of the [short documentation](#documenting-libraries) after the deprecation marker, if any, afterwards. For example, if the following keyword is executed, there will be a warning like shown below in the log file.
+When a deprecated keyword is executed, a deprecation warning is logged and the warning is shown also in [the console and the Test Execution Errors section in log files](https://robotframework.org/manual-test/dev/execution/basics/index.md#errors-and-warnings-during-execution). The deprecation warning starts with text `Keyword '<name>' is deprecated.` and has rest of the [short documentation](#documenting-libraries) after the deprecation marker, if any, afterwards. For example, if the following keyword is executed, there will be a warning like shown below in the log file.
 
 ```python
 def example_keyword(argument):
@@ -2007,11 +2007,11 @@ def example_keyword(argument):
 | --------------------- | ---- | ----------------------------------------------------------------------------------------- |
 | 20080911 16:00:22.650 | WARN | Keyword 'SomeLibrary.Example Keyword' is deprecated. Use keyword `Other Keyword` instead. |
 
-This deprecation system works with most test libraries and also with [user keywords](https://robotframework.org/robotframework-manual/dev/syntax/user_keywords/index.md#user-keyword-name-and-documentation).
+This deprecation system works with most test libraries and also with [user keywords](https://robotframework.org/manual-test/dev/syntax/user_keywords/index.md#user-keyword-name-and-documentation).
 
 ## Handling Robot Framework's timeouts
 
-Robot Framework has its own [timeouts](https://robotframework.org/robotframework-manual/dev/syntax/advanced/index.md#timeouts) that can be used for stopping keyword execution if a test or a keyword takes too much time. There are two things to take into account related to them.
+Robot Framework has its own [timeouts](https://robotframework.org/manual-test/dev/syntax/advanced/index.md#timeouts) that can be used for stopping keyword execution if a test or a keyword takes too much time. There are two things to take into account related to them.
 
 ### Doing cleanup if timeout occurs
 
@@ -2100,7 +2100,7 @@ Test libraries can use Robot Framework's internal modules, for example, to get i
 
 ### Using BuiltIn library
 
-The safest API to use are methods implementing keywords in the [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) library. Changes to keywords are rare and they are always done so that old usage is first deprecated. One of the most useful methods is `replace_variables` which allows accessing currently available variables. The following example demonstrates how to get `${OUTPUT_DIR}` which is one of the many handy [automatic variables](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#automatic-variables). It is also possible to set new variables from libraries using `set_test_variable`, `set_suite_variable` and `set_global_variable`.
+The safest API to use are methods implementing keywords in the [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) library. Changes to keywords are rare and they are always done so that old usage is first deprecated. One of the most useful methods is `replace_variables` which allows accessing currently available variables. The following example demonstrates how to get `${OUTPUT_DIR}` which is one of the many handy [automatic variables](https://robotframework.org/manual-test/dev/syntax/variables/index.md#automatic-variables). It is also possible to set new variables from libraries using `set_test_variable`, `set_suite_variable` and `set_global_variable`.
 
 ```python
 import os.path
@@ -2149,7 +2149,7 @@ class ExtendedSeleniumLibrary(SeleniumLibrary):
             raise AssertionError(f"Title '{title}' did not start with '{expected}'.")
 ```
 
-A big difference with this approach compared to modifying the original library is that the new library has a different name than the original. A benefit is that you can easily tell that you are using a custom library, but a big problem is that you cannot easily use the new library with the original. First of all your new library will have same keywords as the original meaning that there is always [conflict](https://robotframework.org/robotframework-manual/dev/syntax/advanced/index.md#handling-keywords-with-same-names). Another problem is that the libraries do not share their state.
+A big difference with this approach compared to modifying the original library is that the new library has a different name than the original. A benefit is that you can easily tell that you are using a custom library, but a big problem is that you cannot easily use the new library with the original. First of all your new library will have same keywords as the original meaning that there is always [conflict](https://robotframework.org/manual-test/dev/syntax/advanced/index.md#handling-keywords-with-same-names). Another problem is that the libraries do not share their state.
 
 This approach works well when you start to use a new library and want to add custom enhancements to it from the beginning. Otherwise other mechanisms explained in this section are probably better.
 

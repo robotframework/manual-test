@@ -2,13 +2,13 @@
 
 ## Handling keywords with same names
 
-Keywords that are used with Robot Framework are either [library keywords](https://robotframework.org/robotframework-manual/dev/syntax/libraries/index.md) or [user keywords](https://robotframework.org/robotframework-manual/dev/syntax/user_keywords/index.md#creating-user-keywords). The former come from [standard libraries](https://robotframework.org/robotframework-manual/dev/syntax/libraries/index.md#using-standard-libraries) or [external libraries](https://robotframework.org/robotframework-manual/dev/syntax/libraries/index.md#using-external-libraries), and the latter are either created in the same file where they are used or then imported from [resource files](https://robotframework.org/robotframework-manual/dev/syntax/resource_files/index.md#resource-files). When many keywords are in use, it is quite common that some of them have the same name, and this section describes how to handle possible conflicts in these situations.
+Keywords that are used with Robot Framework are either [library keywords](https://robotframework.org/manual-test/dev/syntax/libraries/index.md) or [user keywords](https://robotframework.org/manual-test/dev/syntax/user_keywords/index.md#creating-user-keywords). The former come from [standard libraries](https://robotframework.org/manual-test/dev/syntax/libraries/index.md#using-standard-libraries) or [external libraries](https://robotframework.org/manual-test/dev/syntax/libraries/index.md#using-external-libraries), and the latter are either created in the same file where they are used or then imported from [resource files](https://robotframework.org/manual-test/dev/syntax/resource_files/index.md#resource-files). When many keywords are in use, it is quite common that some of them have the same name, and this section describes how to handle possible conflicts in these situations.
 
 ### Keyword scopes
 
 When only a keyword name is used and there are several keywords with that name, Robot Framework attempts to determine which keyword has the highest priority based on its scope. The keyword's scope is determined on the basis of how the keyword in question is created:
 
-1. Created as a user keyword in the currently executed [suite file](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-files). These keywords have the highest priority and they are always used, even if there are other keywords with the same name elsewhere.
+1. Created as a user keyword in the currently executed [suite file](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-files). These keywords have the highest priority and they are always used, even if there are other keywords with the same name elsewhere.
 1. Created in a resource file and imported either directly or indirectly from another resource file. This is the second-highest priority.
 1. Created in an external test library. These keywords are used, if there are no user keywords with the same name. However, if there is a keyword with the same name in the standard library, a warning is displayed.
 1. Created in a standard library. These keywords have the lowest priority.
@@ -17,11 +17,11 @@ When only a keyword name is used and there are several keywords with that name, 
 
 Scopes do not help if keywords with same names exists in two different libraries or in two different resource files. In addition to that, scopes do not help if a keyword in library should be used instead of a keyword with the same name in a resource file. In such cases, it is possible to use *the full keyword name*, where the keyword name is prefixed with the name of a library or a resource and a dot is used as a separator.
 
-With library keywords, the full name means using format `LibraryName.Keyword Name`. For example, the keyword `Get File` from the [OperatingSystem](https://robotframework.org/robotframework/latest/libraries/OperatingSystem.html) library can be used as `OperatingSystem.Get File`, even if there was another `Get File` keyword somewhere else. If the library is implemented in a nested module, the full name must contain the full module name like `root.sub.Library.Keyword`. If a [custom name](https://robotframework.org/robotframework-manual/dev/syntax/libraries/index.md#setting-custom-name-to-library) is given to a library when importing it, the specified name must be used also in the full keyword name.
+With library keywords, the full name means using format `LibraryName.Keyword Name`. For example, the keyword `Get File` from the [OperatingSystem](https://robotframework.org/robotframework/latest/libraries/OperatingSystem.html) library can be used as `OperatingSystem.Get File`, even if there was another `Get File` keyword somewhere else. If the library is implemented in a nested module, the full name must contain the full module name like `root.sub.Library.Keyword`. If a [custom name](https://robotframework.org/manual-test/dev/syntax/libraries/index.md#setting-custom-name-to-library) is given to a library when importing it, the specified name must be used also in the full keyword name.
 
 With user keywords in resource files the full name is constructed the same way as with library keywords. The name of the resource is derived from the basename of the resource file without the file extension. For example, a keyword `Some Keyword` in a resource file `example.resource` can be used like `example.Some Keyword`. Note that this syntax does not work if several resource files have the same basename. In such cases, either resource files or keywords must be renamed.
 
-With user keywords in a [suite file](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-files), the full name contains only the keyword name without any prefix.
+With user keywords in a [suite file](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-files), the full name contains only the keyword name without any prefix.
 
 When comparing full keyword names, the library/resource part is case and space-insensitive and the keyword part is case, space and underscore-insensitive.
 
@@ -39,7 +39,7 @@ For more information and examples, see the documentation of the keyword.
 
 ## Timeouts
 
-Sometimes keywords may take exceptionally long time to execute or just hang endlessly. Robot Framework allows you to set timeouts both for [test cases](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#creating-test-cases) and [user keywords](https://robotframework.org/robotframework-manual/dev/syntax/user_keywords/index.md#creating-user-keywords), and if a test or keyword is not finished within the specified time, the keyword that is currently being executed is forcefully stopped.
+Sometimes keywords may take exceptionally long time to execute or just hang endlessly. Robot Framework allows you to set timeouts both for [test cases](https://robotframework.org/manual-test/dev/syntax/tests/index.md#creating-test-cases) and [user keywords](https://robotframework.org/manual-test/dev/syntax/user_keywords/index.md#creating-user-keywords), and if a test or keyword is not finished within the specified time, the keyword that is currently being executed is forcefully stopped.
 
 Stopping keywords in this manner may leave the library, the test environment or the system under test to an unstable state, and timeouts are recommended only when there is no safer option available. In general, libraries should be implemented so that keywords cannot hang or that they have their own timeout mechanism.
 
@@ -49,9 +49,9 @@ The test case timeout can be set either by using the `Test Timeout` setting in t
 
 Using an empty `[Timeout]` means that the test has no timeout even when `Test Timeout` is used. It is also possible to use explicit `NONE` value for this purpose. The timeout is effectively ignored also if its value is zero or negative.
 
-Regardless of where the test timeout is defined, the value given to it contains the duration of the timeout. The duration must be given in Robot Framework's [time format](https://robotframework.org/robotframework-manual/dev/appendix/time_format/index.md#time-format), that is, either directly in seconds like `10` or in a format like `1 minute 30 seconds`. Timeouts can also be specified as [variables](https://robotframework.org/robotframework-manual/dev/syntax/variables/index.md#variables) making it possible to give them, for example, from the command line.
+Regardless of where the test timeout is defined, the value given to it contains the duration of the timeout. The duration must be given in Robot Framework's [time format](https://robotframework.org/manual-test/dev/appendix/time_format/index.md#time-format), that is, either directly in seconds like `10` or in a format like `1 minute 30 seconds`. Timeouts can also be specified as [variables](https://robotframework.org/manual-test/dev/syntax/variables/index.md#variables) making it possible to give them, for example, from the command line.
 
-If there is a timeout and it expires, the keyword that is currently running is stopped and the test case fails. Keywords executed as part of [test teardown](https://robotframework.org/robotframework-manual/dev/execution/tests/index.md#test-teardown) are not interrupted if a test timeout occurs, though, but the test is nevertheless marked failed. If a keyword in teardown may hang, it can be stopped by using [user keyword timeouts](#user-keyword-timeout).
+If there is a timeout and it expires, the keyword that is currently running is stopped and the test case fails. Keywords executed as part of [test teardown](https://robotframework.org/manual-test/dev/execution/tests/index.md#test-teardown) are not interrupted if a test timeout occurs, though, but the test is nevertheless marked failed. If a keyword in teardown may hang, it can be stopped by using [user keyword timeouts](#user-keyword-timeout).
 
 ```robotframework
 *** Settings ***

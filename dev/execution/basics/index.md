@@ -1,6 +1,6 @@
 # Basic usage
 
-Robot Framework test cases are executed from the command line, and the end result is, by default, an [output file](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#output-file) in XML format and an HTML [report](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#report-file) and [log](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#log-file). After the execution, output files can be combined and otherwise [post-processed](https://robotframework.org/robotframework-manual/dev/execution/post_processing/index.md#post-processing-outputs) with the Rebot tool.
+Robot Framework test cases are executed from the command line, and the end result is, by default, an [output file](https://robotframework.org/manual-test/dev/execution/results/index.md#output-file) in XML format and an HTML [report](https://robotframework.org/manual-test/dev/execution/results/index.md#report-file) and [log](https://robotframework.org/manual-test/dev/execution/results/index.md#log-file). After the execution, output files can be combined and otherwise [post-processed](https://robotframework.org/manual-test/dev/execution/post_processing/index.md#post-processing-outputs) with the Rebot tool.
 
 ## Starting test execution
 
@@ -12,13 +12,13 @@ python -m robot [options] data
 python path/to/robot/ [options] data
 ```
 
-Execution is normally started using the `robot` command created as part of [installation](https://robotframework.org/robotframework-manual/dev/install/index.md). Alternatively it is possible to execute the installed `robot` module using the selected Python interpreter. This is especially convenient if Robot Framework has been installed under multiple Python versions. Finally, if you know where the installed `robot` directory exists, it can be executed using Python as well.
+Execution is normally started using the `robot` command created as part of [installation](https://robotframework.org/manual-test/dev/install/index.md). Alternatively it is possible to execute the installed `robot` module using the selected Python interpreter. This is especially convenient if Robot Framework has been installed under multiple Python versions. Finally, if you know where the installed `robot` directory exists, it can be executed using Python as well.
 
 Regardless of execution approach, the path (or paths) to the test data to be executed is given as an argument after the command. Additionally, different command line options can be used to alter the test execution or generated outputs in many ways.
 
 ### Specifying test data to be executed
 
-Robot Framework test cases are created in [files](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-files) and [directories](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-directories), and they are executed by giving the path to the file or directory in question to the selected runner script. The path can be absolute or, more commonly, relative to the directory where tests are executed from. The given file or directory creates the top-level test suite, which, by default, gets its name from the [file or directory name](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-name). Different execution possibilities are illustrated in the examples below. Note that in these examples, as well as in other examples in this section, only the `robot` script is used, but other execution approaches could be used similarly.
+Robot Framework test cases are created in [files](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-files) and [directories](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-directories), and they are executed by giving the path to the file or directory in question to the selected runner script. The path can be absolute or, more commonly, relative to the directory where tests are executed from. The given file or directory creates the top-level test suite, which, by default, gets its name from the [file or directory name](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-name). Different execution possibilities are illustrated in the examples below. Note that in these examples, as well as in other examples in this section, only the `robot` script is used, but other execution approaches could be used similarly.
 
 ```text
 robot tests.robot
@@ -28,7 +28,7 @@ robot c:\robot\tests.robot
 
 > **Note**
 >
-> When executing a [directory](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-directories), all files and directories starting with a dot (`.`) or an underscore (`_`) are ignored and, by default, only files with the `.robot` extension executed. See the [Selecting files to parse](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md#selecting-files-to-parse) section for more details.
+> When executing a [directory](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-directories), all files and directories starting with a dot (`.`) or an underscore (`_`) are ignored and, by default, only files with the `.robot` extension executed. See the [Selecting files to parse](https://robotframework.org/manual-test/dev/execution/configuration/index.md#selecting-files-to-parse) section for more details.
 
 It is also possible to give paths to several test case files or directories at once, separated with spaces. In this case, Robot Framework creates the top-level test suite automatically, and the specified files and directories become its child test suites. The name of the created test suite is got from child suite names by concatenating them together with an ampersand (&) and spaces. For example, the name of the top-level suite in the first example below is `My Tests & Your Tests`. These automatically created names are often quite long and complicated. In most cases, it is thus better to use the `--name` option for overriding it, as in the second example below:
 
@@ -37,7 +37,7 @@ robot my_tests.robot your_tests.robot
 robot --name Example path/to/tests/pattern_*.robot
 ```
 
-Starting from Robot Framework 6.1, it is also possible to define a [test suite initialization file](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-initialization-files) for the automatically created top-level suite. The path to the init file is given similarly to the test case files:
+Starting from Robot Framework 6.1, it is also possible to define a [test suite initialization file](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-initialization-files) for the automatically created top-level suite. The path to the init file is given similarly to the test case files:
 
 ```text
 robot __init__.robot my_tests.robot other_tests.robot
@@ -162,7 +162,7 @@ The above operators can also be used together. The operator precedence, from hig
 
 ### `ROBOT_OPTIONS` and `REBOT_OPTIONS` environment variables
 
-Environment variables `ROBOT_OPTIONS` and `REBOT_OPTIONS` can be used to specify default options for [test execution](#starting-test-execution) and [result post-processing](https://robotframework.org/robotframework-manual/dev/execution/post_processing/index.md#post-processing-outputs), respectively. The options and their values must be defined as a space separated list and they are placed in front of any explicit options on the command line. The main use case for these environment variables is setting global default values for certain options to avoid the need to repeat them every time tests are run or Rebot used.
+Environment variables `ROBOT_OPTIONS` and `REBOT_OPTIONS` can be used to specify default options for [test execution](#starting-test-execution) and [result post-processing](https://robotframework.org/manual-test/dev/execution/post_processing/index.md#post-processing-outputs), respectively. The options and their values must be defined as a space separated list and they are placed in front of any explicit options on the command line. The main use case for these environment variables is setting global default values for certain options to avoid the need to repeat them every time tests are run or Rebot used.
 
 ```bash
 export ROBOT_OPTIONS="--outputdir results --tagdoc 'mytag:Example doc with spaces'"
@@ -198,7 +198,7 @@ There is also a notification on the console whenever a top-level keyword in a te
 
 ### Generated execution artifacts
 
-The command line output is very limited, and separate [files](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#file-types) are normally needed for investigating results further. As the example above shows, three execution artifacts are generated by default. The first one is in XML format and contains all the information about execution in machine readable format. The second is a higher-level report and the third is a more detailed log file. These files and other possible result files are discussed in more detail in the [Execution artifacts](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#execution-artifacts) section.
+The command line output is very limited, and separate [files](https://robotframework.org/manual-test/dev/execution/results/index.md#file-types) are normally needed for investigating results further. As the example above shows, three execution artifacts are generated by default. The first one is in XML format and contains all the information about execution in machine readable format. The second is a higher-level report and the third is a more detailed log file. These files and other possible result files are discussed in more detail in the [Execution artifacts](https://robotframework.org/manual-test/dev/execution/results/index.md#execution-artifacts) section.
 
 ### Return codes
 
@@ -220,7 +220,7 @@ The return code can be set to zero regardless the execution status by using the 
 
 > **Note**
 >
-> Same return codes are also used with [Rebot](https://robotframework.org/robotframework-manual/dev/execution/post_processing/index.md#rebot).
+> Same return codes are also used with [Rebot](https://robotframework.org/manual-test/dev/execution/post_processing/index.md#rebot).
 
 > **Note**
 >
@@ -228,7 +228,7 @@ The return code can be set to zero regardless the execution status by using the 
 
 ### Errors and warnings during execution
 
-During the test execution there can be unexpected problems like failing to import a library or a resource file or a keyword being [deprecated](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#deprecating-keywords). Depending on the severity such problems are categorized as errors or warnings and they are written into the console (using the standard error stream), shown on a separate *Test Execution Errors* section in log files, and also written into Robot Framework's own [system log](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#system-log). Normally these errors and warnings are generated by Robot Framework itself, but libraries can also log [errors and warnings](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#errors-and-warnings). Example below illustrates how errors and warnings look like in the log file.
+During the test execution there can be unexpected problems like failing to import a library or a resource file or a keyword being [deprecated](https://robotframework.org/manual-test/dev/extend/libraries/index.md#deprecating-keywords). Depending on the severity such problems are categorized as errors or warnings and they are written into the console (using the standard error stream), shown on a separate *Test Execution Errors* section in log files, and also written into Robot Framework's own [system log](https://robotframework.org/manual-test/dev/execution/results/index.md#system-log). Normally these errors and warnings are generated by Robot Framework itself, but libraries can also log [errors and warnings](https://robotframework.org/manual-test/dev/extend/libraries/index.md#errors-and-warnings). Example below illustrates how errors and warnings look like in the log file.
 
 |                       |       |                                                                                                                               |
 | --------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -336,7 +336,7 @@ In UNIX-like environments, shell scripts provide a simple but powerful mechanism
 
 ### Shell script example
 
-In this example, the same web tests in the `login` directory are executed with different browsers and the results combined afterwards using [Rebot](https://robotframework.org/robotframework-manual/dev/execution/post_processing/index.md#rebot). The script also accepts command line options itself and simply forwards them to the `robot` command using the handy `$*` variable:
+In this example, the same web tests in the `login` directory are executed with different browsers and the results combined afterwards using [Rebot](https://robotframework.org/manual-test/dev/execution/post_processing/index.md#rebot). The script also accepts command line options itself and simply forwards them to the `robot` command using the handy `$*` variable:
 
 ```bash
 #!/bin/bash
@@ -399,21 +399,21 @@ If the above content would be in a file `example.robot` and that file would be e
 ./example.robot
 ```
 
-This trick does not work when executing a directory but can be handy when executing a single file. It is probably more often useful when [automating tasks](https://robotframework.org/robotframework-manual/dev/syntax/tasks/index.md#creating-tasks) than when automating tests.
+This trick does not work when executing a directory but can be handy when executing a single file. It is probably more often useful when [automating tasks](https://robotframework.org/manual-test/dev/syntax/tasks/index.md#creating-tasks) than when automating tests.
 
 ## Debugging problems
 
-A test case can fail because the system under test does not work correctly, in which case the test has found a bug, or because the test itself is buggy. The error message explaining the failure is shown on the [command line output](#command-line-output) and in the [report file](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#report-file), and sometimes the error message alone is enough to pinpoint the problem. More often that not, however, [log files](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#log) are needed because they have also other log messages and they show which keyword actually failed.
+A test case can fail because the system under test does not work correctly, in which case the test has found a bug, or because the test itself is buggy. The error message explaining the failure is shown on the [command line output](#command-line-output) and in the [report file](https://robotframework.org/manual-test/dev/execution/results/index.md#report-file), and sometimes the error message alone is enough to pinpoint the problem. More often that not, however, [log files](https://robotframework.org/manual-test/dev/execution/results/index.md#log) are needed because they have also other log messages and they show which keyword actually failed.
 
-When a failure is caused by the tested application, the error message and log messages ought to be enough to understand what caused it. If that is not the case, the test library does not provide [enough information](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#communicating-with-robot-framework) and needs to be enhanced. In this situation running the same test manually, if possible, may also reveal more information about the issue.
+When a failure is caused by the tested application, the error message and log messages ought to be enough to understand what caused it. If that is not the case, the test library does not provide [enough information](https://robotframework.org/manual-test/dev/extend/libraries/index.md#communicating-with-robot-framework) and needs to be enhanced. In this situation running the same test manually, if possible, may also reveal more information about the issue.
 
 Failures caused by test cases themselves or by keywords they use can sometimes be hard to debug. If the error message, for example, tells that a keyword is used with wrong number of arguments fixing the problem is obviously easy, but if a keyword is missing or fails in unexpected way finding the root cause can be harder. The first place to look for more information is the [execution errors](#errors-and-warnings-during-execution) section in the log file. For example, an error about a failed test library import may well explain why a test has failed due to a missing keyword.
 
-If the log file does not provide enough information by default, it is possible to execute tests with a lower [log level](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#log-levels). For example tracebacks showing where in the code the failure occurred are logged using the `DEBUG` level, and this information is invaluable when the problem is in an individual library keyword.
+If the log file does not provide enough information by default, it is possible to execute tests with a lower [log level](https://robotframework.org/manual-test/dev/execution/results/index.md#log-levels). For example tracebacks showing where in the code the failure occurred are logged using the `DEBUG` level, and this information is invaluable when the problem is in an individual library keyword.
 
 Logged tracebacks do not contain information about methods inside Robot Framework itself. If you suspect an error is caused by a bug in the framework, you can enable showing internal traces by setting environment variable `ROBOT_INTERNAL_TRACES` to any non-empty value.
 
-If the log file still does not have enough information, it is a good idea to enable the [syslog](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#system-log) and see what information it provides. It is also possible to add some keywords to the test cases to see what is going on. Especially [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keywords `Log` and `Log Variables` are useful. If you need more help, ask on the [Robot Framework forum](https://forum.robotframework.org/).
+If the log file still does not have enough information, it is a good idea to enable the [syslog](https://robotframework.org/manual-test/dev/execution/results/index.md#system-log) and see what information it provides. It is also possible to add some keywords to the test cases to see what is going on. Especially [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keywords `Log` and `Log Variables` are useful. If you need more help, ask on the [Robot Framework forum](https://forum.robotframework.org/).
 
 ### Using the Python debugger (pdb)
 

@@ -6,13 +6,13 @@ This section describes how the test suite structure created from the parsed test
 
 ### Executed suites and tests
 
-Test cases are always executed within a test suite. A test suite created from a [suite file](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-files) has tests directly, whereas suites created from [directories](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-directories) have child test suites which either have tests or their own child suites. By default all the tests in an executed suite are run, but it is possible to [select tests](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md#selecting-test-cases) using options `--test`, `--suite`, `--include` and `--exclude`. Suites containing no tests are ignored.
+Test cases are always executed within a test suite. A test suite created from a [suite file](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-files) has tests directly, whereas suites created from [directories](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-directories) have child test suites which either have tests or their own child suites. By default all the tests in an executed suite are run, but it is possible to [select tests](https://robotframework.org/manual-test/dev/execution/configuration/index.md#selecting-test-cases) using options `--test`, `--suite`, `--include` and `--exclude`. Suites containing no tests are ignored.
 
 The execution starts from the top-level test suite. If the suite has tests they are executed one-by-one, and if it has suites they are executed recursively in depth-first order. When an individual test case is executed, the keywords it contains are run in a sequence. Normally the execution of the current test ends if any of the keywords fails, but it is also possible to [continue after failures](#continue-on-failure). The exact [execution order](#execution-order) and how possible [setups and teardowns](#setups-and-teardowns) affect the execution are discussed in the following sections.
 
 ### Setups and teardowns
 
-Setups and teardowns can be used on [test suite](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-setup-and-teardown), [test case](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#test-setup-and-teardown) and [user keyword](https://robotframework.org/robotframework-manual/dev/syntax/user_keywords/index.md#user-keyword-setup-and-teardown) levels.
+Setups and teardowns can be used on [test suite](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-setup-and-teardown), [test case](https://robotframework.org/manual-test/dev/syntax/tests/index.md#test-setup-and-teardown) and [user keyword](https://robotframework.org/manual-test/dev/syntax/user_keywords/index.md#user-keyword-setup-and-teardown) levels.
 
 #### Suite setup
 
@@ -59,9 +59,9 @@ If there is a need to use certain test suite execution order inside a directory,
 02__another_suite.robot -> Another Suite
 ```
 
-If the alphabetical ordering of test suites inside suites is problematic, a good workaround is giving them separately in the required order. This easily leads to overly long start-up commands, but [argument files](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#argument-files) allow listing files nicely one file per line.
+If the alphabetical ordering of test suites inside suites is problematic, a good workaround is giving them separately in the required order. This easily leads to overly long start-up commands, but [argument files](https://robotframework.org/manual-test/dev/execution/basics/index.md#argument-files) allow listing files nicely one file per line.
 
-It is also possible to [randomize the execution order](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md#randomizing-execution-order) using the `--randomize` option.
+It is also possible to [randomize the execution order](https://robotframework.org/manual-test/dev/execution/configuration/index.md#randomizing-execution-order) using the `--randomize` option.
 
 ## Test and suite statuses
 
@@ -90,9 +90,9 @@ Passing execution in the middle of a test, setup or teardown should be used with
 
 ### FAIL
 
-The most common reason for a test to get the FAIL status is that one of the keywords it contains fails. The keyword itself can fail by [raising an exception](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#reporting-keyword-status) or the keyword can be called incorrectly. Other reasons for failures include syntax errors and the test being empty.
+The most common reason for a test to get the FAIL status is that one of the keywords it contains fails. The keyword itself can fail by [raising an exception](https://robotframework.org/manual-test/dev/extend/libraries/index.md#reporting-keyword-status) or the keyword can be called incorrectly. Other reasons for failures include syntax errors and the test being empty.
 
-If a [suite setup](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-setup-and-teardown) fails, tests in that suite are marked failed without running them. If a [suite teardown](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-setup-and-teardown) fails, tests are marked failed retroactively.
+If a [suite setup](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-setup-and-teardown) fails, tests in that suite are marked failed without running them. If a [suite teardown](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-setup-and-teardown) fails, tests are marked failed retroactively.
 
 ### SKIP
 
@@ -100,7 +100,7 @@ Starting from Robot Framework 4.0, tests can get also SKIP status in addition to
 
 #### Skipping before execution
 
-The command line option `--skip` can be used to skip specified tests without running them at all. It works based on [tags](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#tagging-test-cases) and supports [tag patterns](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#tag-patterns) like `examp??` and `tagANDanother`. If it is used multiple times, all tests matching any of specified tags or tag patterns are skipped:
+The command line option `--skip` can be used to skip specified tests without running them at all. It works based on [tags](https://robotframework.org/manual-test/dev/syntax/tests/index.md#tagging-test-cases) and supports [tag patterns](https://robotframework.org/manual-test/dev/execution/basics/index.md#tag-patterns) like `examp??` and `tagANDanother`. If it is used multiple times, all tests matching any of specified tags or tag patterns are skipped:
 
 ```text
 --skip require-network
@@ -108,7 +108,7 @@ The command line option `--skip` can be used to skip specified tests without run
 --skip python2.* --skip python3.[0-6]
 ```
 
-Tests can also be skipped by tagging the test with the `robot:skip` [reserved tag](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#reserved-tags). This tag can also be set using a variable, which allows skipping test dynamically during execution.
+Tests can also be skipped by tagging the test with the `robot:skip` [reserved tag](https://robotframework.org/manual-test/dev/syntax/tests/index.md#reserved-tags). This tag can also be set using a variable, which allows skipping test dynamically during execution.
 
 ```robotframework
 *** Variables ***
@@ -126,7 +126,7 @@ As variable
    Log    This is not executed by default
 ```
 
-The difference between `--skip` and `--exclude` is that with the latter tests are [omitted from the execution altogether](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md#by-tag-names) and they will not be shown in logs and reports. With the former they are included, but not actually executed, and they will be visible in logs and reports.
+The difference between `--skip` and `--exclude` is that with the latter tests are [omitted from the execution altogether](https://robotframework.org/manual-test/dev/execution/configuration/index.md#by-tag-names) and they will not be shown in logs and reports. With the former they are included, but not actually executed, and they will be visible in logs and reports.
 
 > **Note**
 >
@@ -142,13 +142,13 @@ Tests can get the skip status during execution in various ways:
 
 - Using the [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword `Skip` anywhere in the test case, including setup or teardown. Using `Skip` keyword has two effects: the test gets the SKIP status and rest of the test is not executed. However, if the test has a teardown, it will be run.
 - Using the [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword `Skip If` which takes a condition and skips the test if the condition is true.
-- [Library keywords](https://robotframework.org/robotframework-manual/dev/syntax/libraries/index.md#using-test-libraries) may also trigger skip behavior by using a special exceptions. This is explained the [Skipping tests](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#skipping-tests) section in the [Creating test libraries](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#creating-test-libraries) chapter.
-- If [suite setup](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-setup-and-teardown) is skipped using any of the above means, all tests in the suite are skipped without executing them.
-- If [suite teardown](https://robotframework.org/robotframework-manual/dev/syntax/suites/index.md#suite-setup-and-teardown) is skipped, all tests will be marked skipped retroactively.
+- [Library keywords](https://robotframework.org/manual-test/dev/syntax/libraries/index.md#using-test-libraries) may also trigger skip behavior by using a special exceptions. This is explained the [Skipping tests](https://robotframework.org/manual-test/dev/extend/libraries/index.md#skipping-tests) section in the [Creating test libraries](https://robotframework.org/manual-test/dev/extend/libraries/index.md#creating-test-libraries) chapter.
+- If [suite setup](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-setup-and-teardown) is skipped using any of the above means, all tests in the suite are skipped without executing them.
+- If [suite teardown](https://robotframework.org/manual-test/dev/syntax/suites/index.md#suite-setup-and-teardown) is skipped, all tests will be marked skipped retroactively.
 
 #### Automatically skipping failed tests
 
-The command line option `--skiponfailure` can be used to automatically mark failed tests skipped. It works based on [tags](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#tagging-test-cases) and supports [tag patterns](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#tag-patterns) like the `--skip` option discussed above:
+The command line option `--skiponfailure` can be used to automatically mark failed tests skipped. It works based on [tags](https://robotframework.org/manual-test/dev/syntax/tests/index.md#tagging-test-cases) and supports [tag patterns](https://robotframework.org/manual-test/dev/execution/basics/index.md#tag-patterns) like the `--skip` option discussed above:
 
 ```text
 --skiponfailure not-ready
@@ -200,7 +200,7 @@ If this behavior is not desired, the special `robot:stop-on-failure` and `robot:
 
 ### All top-level keywords are executed when tests have templates
 
-When using [test templates](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#test-templates), all the top-level keywords are executed to make it sure that all the different combinations are covered. In this usage continuing is limited to the top-level keywords, and inside them the execution ends normally if there are non-continuable failures.
+When using [test templates](https://robotframework.org/manual-test/dev/syntax/tests/index.md#test-templates), all the top-level keywords are executed to make it sure that all the different combinations are covered. In this usage continuing is limited to the top-level keywords, and inside them the execution ends normally if there are non-continuable failures.
 
 ```robotframework
 *** Test Cases ***
@@ -214,7 +214,7 @@ If this behavior is not desired, the special `robot:stop-on-failure` and `robot:
 
 ### Special failures from keywords
 
-[Library keywords](https://robotframework.org/robotframework-manual/dev/syntax/libraries/index.md#using-test-libraries) report failures using exceptions, and it is possible to use special exceptions to tell Robot Framework that execution can continue regardless the failure. How these exceptions can be created is explained in the [Continuable failures](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#continuable-failures) section in the [Creating test libraries](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#creating-test-libraries) section.
+[Library keywords](https://robotframework.org/manual-test/dev/syntax/libraries/index.md#using-test-libraries) report failures using exceptions, and it is possible to use special exceptions to tell Robot Framework that execution can continue regardless the failure. How these exceptions can be created is explained in the [Continuable failures](https://robotframework.org/manual-test/dev/extend/libraries/index.md#continuable-failures) section in the [Creating test libraries](https://robotframework.org/manual-test/dev/extend/libraries/index.md#creating-test-libraries) section.
 
 When a test ends and there have been continuable failures, the test will be marked failed. If there are more than one failure, all of them will be enumerated in the final error message:
 
@@ -267,7 +267,7 @@ User Keyword 2
     Log    This is executed
 ```
 
-These tags also affect the continue-on-failure mode with different [control structures](https://robotframework.org/robotframework-manual/dev/syntax/control/index.md#control-structures). For example, the below test case will execute the `Do Something` keyword ten times regardless does it succeed or not:
+These tags also affect the continue-on-failure mode with different [control structures](https://robotframework.org/manual-test/dev/syntax/control/index.md#control-structures). For example, the below test case will execute the `Do Something` keyword ten times regardless does it succeed or not:
 
 ```robotframework
 *** Test Cases ***
@@ -369,7 +369,7 @@ Example
     END
 ```
 
-For more details see the separate [TRY/EXCEPT syntax](https://robotframework.org/robotframework-manual/dev/syntax/control/index.md#tryexcept-syntax) section.
+For more details see the separate [TRY/EXCEPT syntax](https://robotframework.org/manual-test/dev/syntax/control/index.md#tryexcept-syntax) section.
 
 ### BuiltIn keywords
 
@@ -384,7 +384,7 @@ There are several [BuiltIn](https://robotframework.org/robotframework/latest/lib
 
 Sometimes there is a need to stop the test execution before all the tests have finished, but so that logs and reports are created. Different ways how to accomplish this are explained below. In all these cases the remaining test cases are marked failed.
 
-The tests that are automatically failed get `robot:exit` tag and the generated report will include `NOT robot:exit` [combined tag pattern](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#generating-combined-tag-statistics) to easily see those tests that were not skipped. Note that the test in which the exit happened does not get the `robot:exit` tag.
+The tests that are automatically failed get `robot:exit` tag and the generated report will include `NOT robot:exit` [combined tag pattern](https://robotframework.org/manual-test/dev/execution/results/index.md#generating-combined-tag-statistics) to easily see those tests that were not skipped. Note that the test in which the exit happened does not get the `robot:exit` tag.
 
 > **Note**
 >
@@ -402,7 +402,7 @@ On UNIX-like machines it is possible to terminate test execution using signals `
 
 ### Using keywords
 
-The execution can be stopped also by the executed keywords. There is a separate `Fatal Error` [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword for this purpose, and custom keywords can use [fatal exceptions](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#stopping-test-execution) when they fail.
+The execution can be stopped also by the executed keywords. There is a separate `Fatal Error` [BuiltIn](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html) keyword for this purpose, and custom keywords can use [fatal exceptions](https://robotframework.org/manual-test/dev/extend/libraries/index.md#stopping-test-execution) when they fail.
 
 ### Stopping when first test case fails
 
@@ -410,7 +410,7 @@ If option `--exitonfailure (-X)` is used, the whole execution stops immediately 
 
 ### Stopping using `robot:exit-on-failure` tag
 
-If a failed test has a [special](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#reserved-tags) `robot:exit-on-failure` tag, the whole execution stops immediately after that test.
+If a failed test has a [special](https://robotframework.org/manual-test/dev/syntax/tests/index.md#reserved-tags) `robot:exit-on-failure` tag, the whole execution stops immediately after that test.
 
 > **Note**
 >
@@ -418,11 +418,11 @@ If a failed test has a [special](https://robotframework.org/robotframework-manua
 
 ### Stopping on parsing or execution error
 
-Robot Framework separates *failures* caused by failing keywords from *errors* caused by, for example, invalid settings or failed test library imports. By default these errors are reported as [test execution errors](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#errors-and-warnings-during-execution), but errors themselves do not fail tests or affect execution otherwise. If `--exitonerror` option is used, however, all such errors are considered fatal and execution stopped so that remaining tests are marked failed. With parsing errors encountered before execution even starts, this means that no tests are actually run.
+Robot Framework separates *failures* caused by failing keywords from *errors* caused by, for example, invalid settings or failed test library imports. By default these errors are reported as [test execution errors](https://robotframework.org/manual-test/dev/execution/basics/index.md#errors-and-warnings-during-execution), but errors themselves do not fail tests or affect execution otherwise. If `--exitonerror` option is used, however, all such errors are considered fatal and execution stopped so that remaining tests are marked failed. With parsing errors encountered before execution even starts, this means that no tests are actually run.
 
 > **Note**
 >
-> Also logging something with the `ERROR` [log level](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#log-levels) is considered an error and stops the execution if the `--exitonerror` option is used.
+> Also logging something with the `ERROR` [log level](https://robotframework.org/manual-test/dev/execution/results/index.md#log-levels) is considered an error and stops the execution if the `--exitonerror` option is used.
 
 ### Handling teardowns
 

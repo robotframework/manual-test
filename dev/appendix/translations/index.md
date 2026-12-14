@@ -1,8 +1,8 @@
 # Translations
 
-Robot Framework supports translating [section headers](https://robotframework.org/robotframework-manual/dev/syntax/data/index.md#test-data-sections), [settings](https://robotframework.org/robotframework-manual/dev/appendix/settings/index.md#available-settings), [Given/When/Then prefixes](https://robotframework.org/robotframework-manual/dev/syntax/tests/index.md#behavior-driven-style) used in Behavior Driven Development (BDD) as well as [true and false strings](https://robotframework.org/robotframework-manual/dev/extend/libraries/index.md#supported-conversions) used in automatic Boolean argument conversion. This appendix lists all translations for all languages, excluding English, that Robot Framework supports out-of-the-box. Languages are listed alphabetically by the language code.
+Robot Framework supports translating [section headers](https://robotframework.org/manual-test/dev/syntax/data/index.md#test-data-sections), [settings](https://robotframework.org/manual-test/dev/appendix/settings/index.md#available-settings), [Given/When/Then prefixes](https://robotframework.org/manual-test/dev/syntax/tests/index.md#behavior-driven-style) used in Behavior Driven Development (BDD) as well as [true and false strings](https://robotframework.org/manual-test/dev/extend/libraries/index.md#supported-conversions) used in automatic Boolean argument conversion. This appendix lists all translations for all languages, excluding English, that Robot Framework supports out-of-the-box. Languages are listed alphabetically by the language code.
 
-How to actually activate translations is explained in the [Localization](https://robotframework.org/robotframework-manual/dev/syntax/data/index.md#localization) section. That section also explains how to create custom language definitions and how to contribute new translations.
+How to actually activate translations is explained in the [Localization](https://robotframework.org/manual-test/dev/syntax/data/index.md#localization) section. That section also explains how to create custom language definitions and how to contribute new translations.
 
 ## Arabic (ar)
 

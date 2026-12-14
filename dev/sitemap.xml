@@ -1,1175 +1,1175 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/</loc>
+         <loc>https://robotframework.org/manual-test/latest/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/glossary/</loc>
+         <loc>https://robotframework.org/manual-test/latest/glossary/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/legacy_user_guide/</loc>
+         <loc>https://robotframework.org/manual-test/latest/legacy_user_guide/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/nav/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/nav/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/errors/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/errors/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdoc/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdoc/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/pythonpathsetter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/pythonpathsetter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/rebot/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/rebot/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/run/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/run/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/testdoc/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/testdoc/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/version/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/version/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/api/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/api/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/api/console/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/api/console/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/api/deco/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/api/deco/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/api/exceptions/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/api/exceptions/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/api/interfaces/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/api/interfaces/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/api/logger/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/api/logger/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/api/parsing/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/api/parsing/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/api/types/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/api/types/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/conf/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/conf/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/conf/gatherfailed/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/conf/gatherfailed/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/conf/languages/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/conf/languages/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/conf/settings/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/conf/settings/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/htmldata/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/htmldata/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/htmldata/htmlfilewriter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/htmldata/htmlfilewriter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/htmldata/jsonwriter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/htmldata/jsonwriter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/htmldata/template/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/htmldata/template/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/htmldata/common/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/htmldata/common/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/htmldata/lib/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/htmldata/lib/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/htmldata/libdoc/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/htmldata/libdoc/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/htmldata/rebot/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/htmldata/rebot/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/htmldata/testdoc/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/htmldata/testdoc/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/builder/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/builder/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/consoleviewer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/consoleviewer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/datatypes/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/datatypes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/htmlutils/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/htmlutils/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/htmlwriter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/htmlwriter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/jsonbuilder/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/jsonbuilder/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/jsonwriter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/jsonwriter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/languages/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/languages/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/markdownformatter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/markdownformatter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/model/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/model/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/output/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/output/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/robotbuilder/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/robotbuilder/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/standardtypes/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/standardtypes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/writer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/writer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/xmlbuilder/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/xmlbuilder/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libdocpkg/xmlwriter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libdocpkg/xmlwriter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/BuiltIn/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/BuiltIn/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/Collections/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/Collections/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/DateTime/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/DateTime/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/Dialogs/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/Dialogs/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/Easter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/Easter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/OperatingSystem/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/OperatingSystem/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/Process/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/Process/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/Remote/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/Remote/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/Screenshot/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/Screenshot/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/String/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/String/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/Telnet/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/Telnet/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/XML/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/XML/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/dialogs_py/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/dialogs_py/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/libraries/normalizer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/libraries/normalizer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/body/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/body/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/configurer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/configurer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/control/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/control/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/filter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/filter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/fixture/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/fixture/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/itemlist/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/itemlist/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/keyword/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/keyword/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/message/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/message/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/metadata/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/metadata/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/modelobject/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/modelobject/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/modifier/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/modifier/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/namepatterns/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/namepatterns/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/statistics/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/statistics/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/stats/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/stats/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/suitestatistics/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/suitestatistics/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/tags/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/tags/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/tagsetter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/tagsetter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/tagstatistics/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/tagstatistics/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/testcase/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/testcase/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/testsuite/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/testsuite/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/totalstatistics/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/totalstatistics/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/model/visitor/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/model/visitor/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/debugfile/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/debugfile/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/filelogger/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/filelogger/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/jsonlogger/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/jsonlogger/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/librarylogger/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/librarylogger/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/listeners/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/listeners/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/logger/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/logger/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/loggerapi/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/loggerapi/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/loggerhelper/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/loggerhelper/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/loglevel/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/loglevel/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/output/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/output/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/outputfile/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/outputfile/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/pyloggingconf/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/pyloggingconf/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/stdoutlogsplitter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/stdoutlogsplitter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/xmllogger/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/xmllogger/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/console/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/console/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/console/base/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/console/base/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/console/dotted/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/console/dotted/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/console/highlighting/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/console/highlighting/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/console/quiet/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/console/quiet/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/console/types/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/console/types/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/output/console/verbose/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/output/console/verbose/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/suitestructure/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/suitestructure/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/lexer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/lexer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/lexer/blocklexers/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/lexer/blocklexers/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/lexer/context/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/lexer/context/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/lexer/lexer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/lexer/lexer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/lexer/settings/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/lexer/settings/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/lexer/statementlexers/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/lexer/statementlexers/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/lexer/tokenizer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/lexer/tokenizer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/lexer/tokens/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/lexer/tokens/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/model/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/model/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/model/blocks/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/model/blocks/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/model/statements/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/model/statements/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/model/visitor/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/model/visitor/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/parser/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/parser/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/parser/blockparsers/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/parser/blockparsers/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/parser/fileparser/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/parser/fileparser/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/parsing/parser/parser/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/parsing/parser/parser/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/reporting/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/reporting/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/reporting/expandkeywordmatcher/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/reporting/expandkeywordmatcher/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/reporting/jsbuildingcontext/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/reporting/jsbuildingcontext/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/reporting/jsexecutionresult/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/reporting/jsexecutionresult/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/reporting/jsmodelbuilders/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/reporting/jsmodelbuilders/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/reporting/jswriter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/reporting/jswriter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/reporting/logreportwriters/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/reporting/logreportwriters/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/reporting/outputwriter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/reporting/outputwriter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/reporting/resultwriter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/reporting/resultwriter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/reporting/stringcache/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/reporting/stringcache/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/reporting/xunitwriter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/reporting/xunitwriter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/configurer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/configurer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/executionerrors/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/executionerrors/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/executionresult/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/executionresult/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/flattenkeywordmatcher/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/flattenkeywordmatcher/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/keywordremover/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/keywordremover/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/merger/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/merger/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/messagefilter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/messagefilter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/model/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/model/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/modeldeprecation/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/modeldeprecation/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/resultbuilder/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/resultbuilder/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/suiteteardownfailed/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/suiteteardownfailed/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/visitor/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/visitor/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/result/xmlelementhandlers/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/result/xmlelementhandlers/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/bodyrunner/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/bodyrunner/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/context/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/context/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/docstringparser/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/docstringparser/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/dynamicmethods/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/dynamicmethods/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/importer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/importer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/invalidkeyword/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/invalidkeyword/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/keywordfinder/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/keywordfinder/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/keywordimplementation/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/keywordimplementation/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/librarykeyword/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/librarykeyword/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/librarykeywordrunner/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/librarykeywordrunner/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/libraryscopes/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/libraryscopes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/model/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/model/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/namespace/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/namespace/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/outputcapture/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/outputcapture/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/randomizer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/randomizer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/resourcemodel/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/resourcemodel/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/runkwregister/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/runkwregister/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/signalhandler/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/signalhandler/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/status/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/status/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/statusreporter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/statusreporter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/suiterunner/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/suiterunner/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/testlibraries/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/testlibraries/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/userkeywordrunner/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/userkeywordrunner/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/argumentconverter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/argumentconverter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/argumentmapper/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/argumentmapper/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/argumentparser/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/argumentparser/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/argumentresolver/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/argumentresolver/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/argumentspec/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/argumentspec/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/argumentvalidator/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/argumentvalidator/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/customconverters/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/customconverters/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/embedded/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/embedded/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/typealiasresolver/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/typealiasresolver/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/typeconverters/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/typeconverters/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/typeinfo/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/typeinfo/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/typeinfoparser/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/typeinfoparser/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/arguments/validators/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/arguments/validators/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/builder/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/builder/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/builder/builders/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/builder/builders/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/builder/parsers/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/builder/parsers/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/builder/restreader/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/builder/restreader/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/builder/settings/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/builder/settings/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/builder/transformers/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/builder/transformers/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/timeouts/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/timeouts/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/timeouts/nosupport/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/timeouts/nosupport/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/timeouts/posix/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/timeouts/posix/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/timeouts/runner/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/timeouts/runner/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/timeouts/timeout/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/timeouts/timeout/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/running/timeouts/windows/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/running/timeouts/windows/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/application/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/application/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/argumentparser/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/argumentparser/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/asserts/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/asserts/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/charwidth/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/charwidth/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/compress/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/compress/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/connectioncache/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/connectioncache/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/dotdict/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/dotdict/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/encoding/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/encoding/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/encodingsniffer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/encodingsniffer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/error/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/error/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/escaping/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/escaping/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/etreewrapper/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/etreewrapper/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/filereader/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/filereader/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/frange/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/frange/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/htmlformatters/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/htmlformatters/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/importer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/importer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/json/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/json/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/markdown/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/markdown/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/markuputils/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/markuputils/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/markupwriters/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/markupwriters/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/match/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/match/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/misc/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/misc/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/normalizing/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/normalizing/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/notset/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/notset/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/platform/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/platform/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/recommendations/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/recommendations/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/robotenv/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/robotenv/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/robotinspect/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/robotinspect/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/robotio/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/robotio/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/robotpath/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/robotpath/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/robottime/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/robottime/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/robottypes/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/robottypes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/secret/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/secret/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/setter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/setter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/sortable/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/sortable/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/text/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/text/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/typehints/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/typehints/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/utils/unic/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/utils/unic/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/assigner/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/assigner/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/evaluation/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/evaluation/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/filesetter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/filesetter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/finders/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/finders/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/notfound/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/notfound/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/replacer/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/replacer/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/resolvable/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/resolvable/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/scopes/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/scopes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/search/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/search/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/store/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/store/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/tablesetter/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/tablesetter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/api/robot/variables/variables/</loc>
+         <loc>https://robotframework.org/manual-test/latest/api/robot/variables/variables/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/appendix/</loc>
+         <loc>https://robotframework.org/manual-test/latest/appendix/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/appendix/boolean_arguments/</loc>
+         <loc>https://robotframework.org/manual-test/latest/appendix/boolean_arguments/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/appendix/cli/</loc>
+         <loc>https://robotframework.org/manual-test/latest/appendix/cli/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/appendix/doc_format/</loc>
+         <loc>https://robotframework.org/manual-test/latest/appendix/doc_format/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/appendix/expressions/</loc>
+         <loc>https://robotframework.org/manual-test/latest/appendix/expressions/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/appendix/registrations/</loc>
+         <loc>https://robotframework.org/manual-test/latest/appendix/registrations/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/appendix/settings/</loc>
+         <loc>https://robotframework.org/manual-test/latest/appendix/settings/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/appendix/time_format/</loc>
+         <loc>https://robotframework.org/manual-test/latest/appendix/time_format/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/appendix/translations/</loc>
+         <loc>https://robotframework.org/manual-test/latest/appendix/translations/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/execution/</loc>
+         <loc>https://robotframework.org/manual-test/latest/execution/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/execution/basics/</loc>
+         <loc>https://robotframework.org/manual-test/latest/execution/basics/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/execution/post_processing/</loc>
+         <loc>https://robotframework.org/manual-test/latest/execution/post_processing/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/execution/tasks/</loc>
+         <loc>https://robotframework.org/manual-test/latest/execution/tasks/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/execution/tests/</loc>
+         <loc>https://robotframework.org/manual-test/latest/execution/tests/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/execution/configuration/</loc>
+         <loc>https://robotframework.org/manual-test/latest/execution/configuration/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/execution/results/</loc>
+         <loc>https://robotframework.org/manual-test/latest/execution/results/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/extend/</loc>
+         <loc>https://robotframework.org/manual-test/latest/extend/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/extend/dynamic/</loc>
+         <loc>https://robotframework.org/manual-test/latest/extend/dynamic/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/extend/libraries/</loc>
+         <loc>https://robotframework.org/manual-test/latest/extend/libraries/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/extend/listeners/</loc>
+         <loc>https://robotframework.org/manual-test/latest/extend/listeners/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/extend/parsing/</loc>
+         <loc>https://robotframework.org/manual-test/latest/extend/parsing/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/extend/libdoc/</loc>
+         <loc>https://robotframework.org/manual-test/latest/extend/libdoc/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/extend/remote/</loc>
+         <loc>https://robotframework.org/manual-test/latest/extend/remote/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/install/</loc>
+         <loc>https://robotframework.org/manual-test/latest/install/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/libraries/</loc>
+         <loc>https://robotframework.org/manual-test/latest/libraries/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/syntax/</loc>
+         <loc>https://robotframework.org/manual-test/latest/syntax/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/syntax/advanced/</loc>
+         <loc>https://robotframework.org/manual-test/latest/syntax/advanced/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/syntax/control/</loc>
+         <loc>https://robotframework.org/manual-test/latest/syntax/control/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/syntax/data/</loc>
+         <loc>https://robotframework.org/manual-test/latest/syntax/data/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/syntax/libraries/</loc>
+         <loc>https://robotframework.org/manual-test/latest/syntax/libraries/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/syntax/resource_files/</loc>
+         <loc>https://robotframework.org/manual-test/latest/syntax/resource_files/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/syntax/suites/</loc>
+         <loc>https://robotframework.org/manual-test/latest/syntax/suites/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/syntax/tasks/</loc>
+         <loc>https://robotframework.org/manual-test/latest/syntax/tasks/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/syntax/tests/</loc>
+         <loc>https://robotframework.org/manual-test/latest/syntax/tests/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/syntax/user_keywords/</loc>
+         <loc>https://robotframework.org/manual-test/latest/syntax/user_keywords/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/syntax/variable_files/</loc>
+         <loc>https://robotframework.org/manual-test/latest/syntax/variable_files/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://robotframework.org/robotframework-manual/latest/syntax/variables/</loc>
+         <loc>https://robotframework.org/manual-test/latest/syntax/variables/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
 </urlset>

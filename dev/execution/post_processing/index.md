@@ -1,6 +1,6 @@
 # Post-processing outputs
 
-[XML output files](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#output-file) that are generated during the test execution can be post-processed afterwards by the Rebot tool, which is an integral part of Robot Framework. It is used automatically when test reports and logs are generated during the test execution, and using it separately allows creating custom reports and logs as well as combining and merging results.
+[XML output files](https://robotframework.org/manual-test/dev/execution/results/index.md#output-file) that are generated during the test execution can be post-processed afterwards by the Rebot tool, which is an integral part of Robot Framework. It is used automatically when test reports and logs are generated during the test execution, and using it separately allows creating custom reports and logs as well as combining and merging results.
 
 ## Using Rebot
 
@@ -16,15 +16,15 @@ The most common way to use Rebot is using the `rebot` command. Alternatively it 
 
 ### Specifying options and arguments
 
-The basic syntax for using Rebot is exactly the same as when [starting test execution](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#starting-test-execution) and also most of the command line options are identical. The main difference is that arguments to Rebot are [XML output files](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#output-file) instead of test data files or directories.
+The basic syntax for using Rebot is exactly the same as when [starting test execution](https://robotframework.org/manual-test/dev/execution/basics/index.md#starting-test-execution) and also most of the command line options are identical. The main difference is that arguments to Rebot are [XML output files](https://robotframework.org/manual-test/dev/execution/results/index.md#output-file) instead of test data files or directories.
 
 ### Return codes with Rebot
 
-Return codes from Rebot are exactly same as when [running tests](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#return-codes).
+Return codes from Rebot are exactly same as when [running tests](https://robotframework.org/manual-test/dev/execution/basics/index.md#return-codes).
 
 ### Controlling execution mode
 
-Rebot notices have [tests](https://robotframework.org/robotframework-manual/dev/execution/tests/index.md#test-execution) or [tasks](https://robotframework.org/robotframework-manual/dev/execution/tasks/index.md#task-execution) been run, and by default preserves the execution mode. The mode affects logs and reports so that in the former case they will use term *test* like `Test Log` and `Test Statistics`, and in the latter case term *task* like `Task Log` and `Task Statistics`.
+Rebot notices have [tests](https://robotframework.org/manual-test/dev/execution/tests/index.md#test-execution) or [tasks](https://robotframework.org/manual-test/dev/execution/tasks/index.md#task-execution) been run, and by default preserves the execution mode. The mode affects logs and reports so that in the former case they will use term *test* like `Test Log` and `Test Statistics`, and in the latter case term *task* like `Task Log` and `Task Statistics`.
 
 Rebot also supports using `--rpa` or `--norpa` options to set the execution mode explicitly. This is necessary if multiple output files are processed and they have conflicting modes.
 
@@ -55,7 +55,7 @@ rebot output1.xml output2.xml
 rebot outputs/*.xml
 ```
 
-When results are combined, a new top-level test suite is created so that test suites in the given output files are its child suites. This works the same way when [multiple test data files or directories are executed](https://robotframework.org/robotframework-manual/dev/execution/basics/index.md#specifying-test-data-to-be-executed), and also in this case the name of the top-level test suite is created by joining child suite names with an ampersand (&) and spaces. These automatically generated names are not that good, and it is often a good idea to use `--name` to give a more meaningful name:
+When results are combined, a new top-level test suite is created so that test suites in the given output files are its child suites. This works the same way when [multiple test data files or directories are executed](https://robotframework.org/manual-test/dev/execution/basics/index.md#specifying-test-data-to-be-executed), and also in this case the name of the top-level test suite is created by joining child suite names with an ampersand (&) and spaces. These automatically generated names are not that good, and it is often a good idea to use `--name` to give a more meaningful name:
 
 ```text
 rebot --name "Browser Compatibility" firefox.xml opera.xml safari.xml ie.xml
@@ -81,9 +81,9 @@ How merging tests works is explained in the following sections discussing the tw
 
 ### Merging re-executed tests
 
-There is often a need to re-execute a subset of tests, for example, after fixing a bug in the system under test or in the tests themselves. This can be accomplished by [selecting test cases](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md#selecting-test-cases) by names (`--test` and `--suite` options), tags (`--include` and `--exclude`), or by previous status (`--rerunfailed` or `--rerunfailedsuites`).
+There is often a need to re-execute a subset of tests, for example, after fixing a bug in the system under test or in the tests themselves. This can be accomplished by [selecting test cases](https://robotframework.org/manual-test/dev/execution/configuration/index.md#selecting-test-cases) by names (`--test` and `--suite` options), tags (`--include` and `--exclude`), or by previous status (`--rerunfailed` or `--rerunfailedsuites`).
 
-Combining re-execution results with the original results using the default [combining results](#combining-results) approach does not work too well. The main problem is that you get separate test suites and possibly already fixed failures are also shown. In this situation it is better to use `--merge (-R)` option to tell Rebot to merge the results instead. In practice this means that tests from the latter test runs replace tests in the original. An exception to this rule is that [skipped](https://robotframework.org/robotframework-manual/dev/execution/tests/index.md#skipped) tests in latter runs are ignored and original tests preserved.
+Combining re-execution results with the original results using the default [combining results](#combining-results) approach does not work too well. The main problem is that you get separate test suites and possibly already fixed failures are also shown. In this situation it is better to use `--merge (-R)` option to tell Rebot to merge the results instead. In practice this means that tests from the latter test runs replace tests in the original. An exception to this rule is that [skipped](https://robotframework.org/manual-test/dev/execution/tests/index.md#skipped) tests in latter runs are ignored and original tests preserved.
 
 This usage is best illustrated by a practical example using `--rerunfailed` and `--merge` together:
 
@@ -139,7 +139,7 @@ The JSON output file structure is documented in the `result.json` [schema file](
 
 > **Note**
 >
-> Support for JSON output files is new in Robot Framework 7.0. Prior to Robot Framework 7.2 JSON output files contained only information about the executed suite, but nowadays they contain the same result data as [XML output files](https://robotframework.org/robotframework-manual/dev/execution/results/index.md#output-file).
+> Support for JSON output files is new in Robot Framework 7.0. Prior to Robot Framework 7.2 JSON output files contained only information about the executed suite, but nowadays they contain the same result data as [XML output files](https://robotframework.org/manual-test/dev/execution/results/index.md#output-file).
 
 ## Controlling Rebot console output
 
@@ -159,7 +159,7 @@ By default, Rebot reports output file paths and possible errors and warnings on 
 
 The `--quiet` option is a shortcut for `--console quiet`.
 
-In addition to the built-in values, `--console` also accepts [custom console loggers](https://robotframework.org/robotframework-manual/dev/execution/configuration/index.md#custom-console-loggers), using the same mechanism as with `robot`.
+In addition to the built-in values, `--console` also accepts [custom console loggers](https://robotframework.org/manual-test/dev/execution/configuration/index.md#custom-console-loggers), using the same mechanism as with `robot`.
 
 > **Note**
 >
