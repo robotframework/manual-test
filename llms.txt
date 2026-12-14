@@ -1,0 +1,69 @@
+# Robot Framework
+
+> Robot Framework is a generic open source automation framework. This reference manual covers all its features in detail.
+
+Reference manual of Robot Framework, a generic open source automation framework for test automation and robotic process automation (RPA). Each link points to the Markdown version of a manual page; `llms-full.txt` contains all of them in one file. The Python API reference and the standard library documentation are not included.
+
+## Manual
+
+- [Manual](https://robotframework.org/robotframework-manual/beta/index.md)
+
+## Install
+
+- [Install](https://robotframework.org/robotframework-manual/beta/install/index.md)
+
+## Syntax
+
+- [Syntax](https://robotframework.org/robotframework-manual/beta/syntax/index.md)
+- [Test data syntax](https://robotframework.org/robotframework-manual/beta/syntax/data/index.md)
+- [Creating test cases](https://robotframework.org/robotframework-manual/beta/syntax/tests/index.md)
+- [Creating tasks](https://robotframework.org/robotframework-manual/beta/syntax/tasks/index.md)
+- [Creating test suites](https://robotframework.org/robotframework-manual/beta/syntax/suites/index.md)
+- [Using test libraries](https://robotframework.org/robotframework-manual/beta/syntax/libraries/index.md)
+- [Variables](https://robotframework.org/robotframework-manual/beta/syntax/variables/index.md)
+- [Creating user keywords](https://robotframework.org/robotframework-manual/beta/syntax/user_keywords/index.md)
+- [Resource files](https://robotframework.org/robotframework-manual/beta/syntax/resource_files/index.md)
+- [Variable files](https://robotframework.org/robotframework-manual/beta/syntax/variable_files/index.md)
+- [Control structures](https://robotframework.org/robotframework-manual/beta/syntax/control/index.md)
+- [Advanced features](https://robotframework.org/robotframework-manual/beta/syntax/advanced/index.md)
+
+## Execution
+
+- [Execution](https://robotframework.org/robotframework-manual/beta/execution/index.md)
+- [Basic usage](https://robotframework.org/robotframework-manual/beta/execution/basics/index.md)
+- [Test execution](https://robotframework.org/robotframework-manual/beta/execution/tests/index.md)
+- [Task execution](https://robotframework.org/robotframework-manual/beta/execution/tasks/index.md)
+- [Configuring execution](https://robotframework.org/robotframework-manual/beta/execution/configuration/index.md)
+- [Execution artifacts](https://robotframework.org/robotframework-manual/beta/execution/results/index.md)
+- [Post-processing](https://robotframework.org/robotframework-manual/beta/execution/post_processing/index.md)
+
+## Libraries
+
+- [Libraries](https://robotframework.org/robotframework-manual/beta/libraries/index.md)
+
+## Extend
+
+- [Extend](https://robotframework.org/robotframework-manual/beta/extend/index.md)
+- [Creating test libraries](https://robotframework.org/robotframework-manual/beta/extend/libraries/index.md)
+- [Dynamic library API](https://robotframework.org/robotframework-manual/beta/extend/dynamic/index.md)
+- [Remote library interface](https://robotframework.org/robotframework-manual/beta/extend/remote/index.md)
+- [Libdoc](https://robotframework.org/robotframework-manual/beta/extend/libdoc/index.md)
+- [Listener interface](https://robotframework.org/robotframework-manual/beta/extend/listeners/index.md)
+- [Parser interface](https://robotframework.org/robotframework-manual/beta/extend/parsing/index.md)
+
+## Appendix
+
+- [Appendix](https://robotframework.org/robotframework-manual/beta/appendix/index.md)
+- [Settings](https://robotframework.org/robotframework-manual/beta/appendix/settings/index.md)
+- [Command line options](https://robotframework.org/robotframework-manual/beta/appendix/cli/index.md)
+- [Translations](https://robotframework.org/robotframework-manual/beta/appendix/translations/index.md)
+- [Evaluating expressions](https://robotframework.org/robotframework-manual/beta/appendix/expressions/index.md)
+- [Doc format](https://robotframework.org/robotframework-manual/beta/appendix/doc_format/index.md)
+- [Time format](https://robotframework.org/robotframework-manual/beta/appendix/time_format/index.md)
+- [Registrations](https://robotframework.org/robotframework-manual/beta/appendix/registrations/index.md)
+- [Boolean arguments](https://robotframework.org/robotframework-manual/beta/appendix/boolean_arguments/index.md)
+
+## Glossary
+
+- [Glossary](https://robotframework.org/robotframework-manual/beta/glossary/index.md)
+
