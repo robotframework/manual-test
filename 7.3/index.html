@@ -10288,8 +10288,10 @@
             
           
           
-  <div class="md-content rf-user-guide-shell" data-md-component="content">
-    <iframe id="rf-user-guide" title="Robot Framework User Guide"></iframe>
+  <div class="md-content rf-user-guide-shell" data-md-component="content"
+       style="position: fixed; inset: 0; z-index: 1">
+    <iframe id="rf-user-guide" title="Robot Framework User Guide"
+            style="display: block; width: 100%; height: 100%; border: 0; color-scheme: light"></iframe>
   </div>
 
           
@@ -10317,7 +10319,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["announce.dismiss", "content.action.edit", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.suggest", "toc.follow"], "search": "../dev/assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["announce.dismiss", "content.action.edit", "content.code.annotate", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "search.suggest", "toc.follow"], "search": "../dev/assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["latest", "dev"], "provider": "mike"}}</script>
     
     
   
@@ -10341,17 +10343,28 @@
 
   <script>
     (() => {
+      // Only the copies in the releases' folders, which have the folder as
+      // base, are pages to read. The template itself leads to the Manual.
+      if (JSON.parse(document.getElementById("__config").textContent).base !== ".") {
+        location.replace("../");
+        return;
+      }
       const frame = document.getElementById("rf-user-guide");
       const folder = new URL(".", location.href).href;
       const version = decodeURIComponent(folder.split("/").at(-2));
       document.title = `Robot Framework User Guide ${version}`;
 
-      // Under the header and the banners above it, which can be dismissed.
+      // Under the header and the banners above it. The outdated-version banner
+      // appears once versions.json has loaded; the beta notice can be dismissed.
+      const header = document.querySelector(".md-header");
       const fit = () => {
-        const header = document.querySelector(".md-header");
         frame.parentElement.style.top = `${header.getBoundingClientRect().bottom}px`;
       };
-      new ResizeObserver(fit).observe(document.body);
+      const above = new ResizeObserver(fit);
+      for (const element of document.querySelectorAll(
+          '[data-md-component="announce"], [data-md-component="outdated"], .md-header')) {
+        above.observe(element);
+      }
       addEventListener("resize", fit);
       fit();
 
