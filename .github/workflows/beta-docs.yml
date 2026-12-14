@@ -1,0 +1,73 @@
+name: Generate beta docs
+# The Manual's beta release, started by hand: deploys the selected branch
+# (master by default) as the version `beta` with the `latest` alias and makes it
+# the version the site root leads to. `dev` stays the head of master, 7.5.1 the
+# last release with the old User Guide. Remove this workflow, the `beta`
+# version and `extra.beta` with the first Robot Framework release that has the
+# Manual. Its release takes `latest` over (release-docs.yml); point the site
+# root to it with `mike set-default latest`.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# The docs workflows push to gh-pages; run them one at a time.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0    # Fetch all commits/branches.
+
+      - name: Setup Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: 3.x
+
+      - name: Install dependencies
+        run: pip install -r doc/manual/requirements.txt
+
+      - name: Cache
+        uses: actions/cache@v6.1.0
+        with:
+          key: ${{ github.ref }}
+          path: .cache
+
+      # `latest` replaces the old latest/ folder, the User Guide of 7.5.1, which
+      # stays in 7.5.1/. Old links to latest/RobotFrameworkUserGuide.html get
+      # the Manual's redirect page (doc/manual/user_guide/redirect.py).
+      - name: Deploy
+        run: |
+          git config user.name Documentation Bot
+          git config user.email doc-bot@robotframework.org
+          mike deploy --config-file doc/manual/properdocs.yml --push --update-aliases beta latest
+          mike set-default --config-file doc/manual/properdocs.yml --push beta
+
+      # The old User Guides of earlier releases open from the version menu,
+      # below the Manual's header. See doc/manual/user_guide/shells.py.
+      - name: Update the pages of the old User Guides
+        run: |
+          git worktree add ../gh-pages gh-pages
+          python doc/manual/user_guide/shells.py ../gh-pages
+          git -C ../gh-pages add -A
+          if ! git -C ../gh-pages diff --cached --quiet; then
+            git -C ../gh-pages commit -m "Update the pages of the old User Guides"
+            git -C ../gh-pages push origin gh-pages
+          fi
+
+      # llms.txt is looked up at the site root; its links point to beta.
+      - name: Copy llms.txt to the site root
+        run: |
+          cp ../gh-pages/beta/llms.txt ../gh-pages/beta/llms-full.txt ../gh-pages/
+          git -C ../gh-pages add llms.txt llms-full.txt
+          if ! git -C ../gh-pages diff --cached --quiet; then
+            git -C ../gh-pages commit -m "Copy llms.txt of beta to the root"
+            git -C ../gh-pages push origin gh-pages
+          fi

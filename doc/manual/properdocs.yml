@@ -225,8 +225,9 @@ plugins:
 extra:
   homepage: https://robotframework.org/
   # Beta release: keeps search engines out (noindex), marks the header with
-  # "Beta" and shows an announcement bar with a feedback link. Remove the
-  # whole `beta` entry for the first stable release.
+  # "Beta" and shows an announcement bar with a feedback link. The version
+  # `beta` is deployed by .github/workflows/beta-docs.yml. Remove the whole
+  # `beta` entry for the first stable release.
   beta:
     feedback: https://github.com/robotframework/robotframework-manual/issues
     user_guide: https://robotframework.org/robotframework/

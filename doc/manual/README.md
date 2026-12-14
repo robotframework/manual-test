@@ -56,9 +56,12 @@ name="robots" content="noindex">` and the header shows a "Beta" badge after the
 brand, except on phones in portrait (`overrides/main.html`,
 `overrides/partials/header.html`). An announcement bar links to
 `extra.beta.feedback` and `extra.beta.user_guide`; readers can dismiss it
-(`announce.dismiss`), and printouts hide it. Remove the whole `beta` entry for
-the first stable release. A `robots.txt` would not help: it would belong to the
-organisation site at the domain root.
+(`announce.dismiss`), and printouts hide it. The `beta-docs.yml` workflow,
+started by hand, deploys master as the version `beta` with the `latest` alias
+and makes it the default version of the site; `dev` is deployed on every push
+to master. Remove the whole `beta` entry for the first stable release. A
+`robots.txt` would not help: it would belong to the organisation site at the
+domain root.
 
 ## Old User Guide links
 
