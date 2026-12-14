@@ -1,5 +1,6 @@
 ---
-title: Library
+description: "Keyword documentation of a Robot Framework standard library."
+title: Standard library
 template: frame_shell.html
 frame: library
 chapters: false    # No chapters, drawer, search and print button in the header.

@@ -95,6 +95,23 @@ class UpdateVersionsTest(unittest.TestCase):
         self.assertIsNone(versions["7.5.1"].properties)
 
 
+class PreviewTest(unittest.TestCase):
+    def test_title_description_and_url(self):
+        page = """<title>User Guide - Robot Framework Manual</title>
+<meta name="description" content="Template">
+<meta property="og:title" content="User Guide - Robot Framework Manual" />
+<meta property="og:url" content="https://x/m/beta/legacy_user_guide/" />
+<meta property="og:image" content="https://x/m/beta/assets/images/social/legacy_user_guide.png" />
+<meta property="twitter:description" content="Template" />"""
+        html = shells.preview(page, "https://x/m/7.5/", "Guide 7.5", "A & B")
+        self.assertIn("<title>Guide 7.5</title>", html)
+        self.assertIn('<meta name="description" content="A &amp; B">', html)
+        self.assertIn('<meta property="og:title" content="Guide 7.5" />', html)
+        self.assertIn('<meta property="og:url" content="https://x/m/7.5/" />', html)
+        self.assertIn('<meta property="twitter:description" content="A &amp; B" />', html)
+        self.assertIn("social/legacy_user_guide.png", html)
+
+
 class DevFirstTest(unittest.TestCase):
     def test_dev_moves_to_top(self):
         text = json.dumps([{"version": "beta"}, {"version": "dev"}, {"version": "7.5"}])

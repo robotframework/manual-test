@@ -1,4 +1,4 @@
-site_name: Robot Framework
+site_name: Robot Framework Manual
 site_description: >-
   Robot Framework is a generic open source automation framework.
   This reference manual covers all its features in detail.
@@ -17,6 +17,7 @@ hooks:
   - print/section_pages.py    # Print page: chapter contents and links back.
   - print/site_navigation.py    # Print page: tabs, search, sidebars like any page.
   - site_scope.py    # extra.scope from the path of site_url.
+  - social_cards.py    # Link previews: card fonts, version, version's URLs.
   - llms/llmstxt.py    # llms.txt: sections from nav, versioned base URL.
   - llms/code_fences.py    # llms.txt: longer fences for code containing fences.
   - user_guide/redirect.py    # RobotFrameworkUserGuide.html: old User Guide links.
@@ -159,9 +160,10 @@ theme:
 
 plugins:
   - search
+  # Link previews; social_cards.py sets up the layout's fonts and version.
   - social:
-      cards_layout_options:
-        background_color: "#00c0b5"
+      cards_layout_dir: social
+      cards_layout: manual
   - autorefs
   - exclude:
       glob:

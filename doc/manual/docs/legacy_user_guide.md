@@ -1,4 +1,5 @@
 ---
+description: "The User Guide of a Robot Framework release before the Manual."
 title: User Guide
 template: frame_shell.html
 frame: user-guide

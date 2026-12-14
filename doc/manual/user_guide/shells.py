@@ -13,6 +13,7 @@ This script makes them versions of the Manual's version menu:
   Material reads the current version from it. Instant navigation is turned off
   for the pages. Run it again after a deployment to give the pages the Manual's
   current header.
+- The pages get their own title, description and URL for link previews.
 - It writes 7.5/sitemap.xml with these pages, which the version menu needs to
   keep a library's page when switching versions.
 - It adds the releases to versions.json, with `dev` first. The menu shows the newest release of
@@ -46,6 +47,8 @@ _LIBRARY = re.compile(r"\w+")
 _ATTRIBUTE = re.compile(r'(\s(?:href|src)=")([^"]*)(")')
 _CONFIG = re.compile(r'(<script id="__config" type="application/json">)(.*?)(</script>)', re.S)
 _CANONICAL = re.compile(r'\s*<link rel="canonical"[^>]*>')
+_TITLE = re.compile(r"<title>.*?</title>", re.S)
+_META = re.compile(r'(<meta (?:name|property)="([^"]+)" content=")[^"]*(")')
 _RELEASE = re.compile(r"\d+(\.\d+)*")
 
 
@@ -88,6 +91,29 @@ def shell(html, source, folder, dark=True, page=PAGE):
         html = html.replace('<iframe id="rf-frame"',
                             '<iframe id="rf-frame" data-color-scheme="light"', 1)
     return _CANONICAL.sub("", html)
+
+
+def preview(html, url, title, description):
+    """Give the page its own title, description and URL for link previews.
+
+    The page is a copy of a template page, whose tags describe the template.
+    The card image stays the template's: it names no version.
+    """
+    values = {
+        "description": description,
+        "og:title": title, "twitter:title": title,
+        "og:description": description, "twitter:description": description,
+        "og:url": url,
+    }
+
+    def meta(match):
+        value = values.get(match.group(2))
+        if value is None:
+            return match.group(0)
+        return match.group(1) + html_module.escape(value) + match.group(3)
+
+    html = _TITLE.sub(lambda m: f"<title>{html_module.escape(title)}</title>", html, count=1)
+    return _META.sub(meta, html)
 
 
 def has_dark_colours(folder):
@@ -188,6 +214,8 @@ def main(argv=None):
     library_count = 0
     for folder in legacy:
         page = shell(template, source, folder, has_dark_colours(args.site / folder))
+        page = preview(page, f"{url}{folder}/", f"Robot Framework User Guide {folder}",
+                       f"The User Guide of Robot Framework {folder}.")
         (args.site / folder / "index.html").write_text(page, encoding="UTF-8")
         names = libraries(args.site / folder) if library_template else []
         (args.site / folder / "sitemap.xml").write_text(
@@ -197,6 +225,10 @@ def main(argv=None):
             libdoc = args.site / folder / "libraries" / f"{name}.html"
             page = shell(library_template, source, f"{folder}/libraries/{name}",
                          libdoc_has_dark_colours(libdoc), LIBRARY_PAGE)
+            page = preview(page, f"{url}{folder}/libraries/{name}/",
+                           f"{name} - Robot Framework {folder}",
+                           f"Keyword documentation of the {name} standard library "
+                           f"of Robot Framework {folder}.")
             target = args.site / folder / "libraries" / name / "index.html"
             target.parent.mkdir(exist_ok=True)
             target.write_text(page, encoding="UTF-8")

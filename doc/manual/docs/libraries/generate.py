@@ -56,6 +56,7 @@ def generate(name):
 PAGE = """\
 ---
 title: {name}
+description: "Keyword documentation of the {name} standard library of Robot Framework."
 template: frame_shell.html
 frame: library
 hide:
