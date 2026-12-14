@@ -1,7 +1,8 @@
 ---
 title: User Guide
-template: user_guide_shell.html
-user_guide_shell: true    # No chapters, drawer, search and print button in the header.
+template: frame_shell.html
+frame: user-guide
+chapters: false    # No chapters, drawer, search and print button in the header.
 hide:
   - navigation
   - toc

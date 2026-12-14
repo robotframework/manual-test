@@ -106,7 +106,7 @@ _ID = re.compile(r'\sid="([^"]+)"')
 # API reference and Libdoc output have ids of their own, the old User Guide page
 # has none.
 _SKIP = ("print_page/", "glossary/", "api/", "libraries/", "assets/", "search/",
-         "legacy_user_guide/")
+         "legacy_user_guide/", "legacy_library/")
 
 
 def normalize(id):

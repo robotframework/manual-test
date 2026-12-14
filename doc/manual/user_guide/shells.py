@@ -5,13 +5,17 @@ on gh-pages (7.5/RobotFrameworkUserGuide.html, 7.5/libraries/BuiltIn.html).
 This script makes them versions of the Manual's version menu:
 
 - It writes 7.5/index.html, the page `legacy_user_guide/` of a deployed Manual
-  version (`overrides/user_guide_shell.html`) that shows the User Guide below the
-  Manual's header. Links, styles and scripts of the page are rewritten to point
-  to that Manual version; the page's base stays in the release's folder, as
+  version (`overrides/frame_shell.html`) that shows the User Guide below the
+  Manual's header, and 7.5/libraries/BuiltIn/index.html, the page
+  `legacy_library/` that shows 7.5/libraries/BuiltIn.html, for each Libdoc page
+  of the release. Links, styles and scripts of the pages are rewritten to point
+  to that Manual version; the pages' base stays the release's folder, as
   Material reads the current version from it. Instant navigation is turned off
-  for the page. Run it again after a deployment
-  to give the pages the Manual's current header.
-- It adds the releases to versions.json. The menu shows the newest release of
+  for the pages. Run it again after a deployment to give the pages the Manual's
+  current header.
+- It writes 7.5/sitemap.xml with these pages, which the version menu needs to
+  keep a library's page when switching versions.
+- It adds the releases to versions.json, with `dev` first. The menu shows the newest release of
   each minor version, counting Manual releases as well; the others, and
   pre-releases, get mike's `hidden` property. They all stay at their URLs.
 
@@ -26,6 +30,7 @@ The source is the Manual version with the `latest` alias, else `dev`.
 """
 
 import argparse
+import html as html_module
 import json
 import posixpath
 import re
@@ -36,37 +41,42 @@ from urllib.parse import urlsplit, urlunsplit
 from mike.versions import Versions
 
 PAGE = "legacy_user_guide"
+LIBRARY_PAGE = "legacy_library"
+_LIBRARY = re.compile(r"\w+")
 _ATTRIBUTE = re.compile(r'(\s(?:href|src)=")([^"]*)(")')
 _CONFIG = re.compile(r'(<script id="__config" type="application/json">)(.*?)(</script>)', re.S)
 _CANONICAL = re.compile(r'\s*<link rel="canonical"[^>]*>')
 _RELEASE = re.compile(r"\d+(\.\d+)*")
 
 
-def rewrite_url(url, source, folder):
-    """Make a URL of `<source>/legacy_user_guide/` work in `<folder>/`."""
+def rewrite_url(url, source, folder, page=PAGE):
+    """Make a URL of `<source>/<page>/` work in `<folder>/`."""
     parts = urlsplit(url)
     if parts.scheme or parts.netloc or url.startswith(("/", "#")) or not parts.path:
         return url
-    target = posixpath.normpath(posixpath.join(f"/{source}/{PAGE}/", parts.path))
+    target = posixpath.normpath(posixpath.join(f"/{source}/{page}/", parts.path))
     path = posixpath.relpath(target, f"/{folder}")
     if parts.path.endswith(("/", ".")) and not path.endswith("/"):
         path += "/"
     return urlunsplit(("", "", path, parts.query, parts.fragment))
 
 
-def shell(html, source, folder, dark=True):
-    """The page of `<folder>/`, from the page built in `<source>/legacy_user_guide/`.
+def shell(html, source, folder, dark=True, page=PAGE):
+    """The page of `<folder>/`, from the page built in `<source>/<page>/`.
 
-    `dark` tells whether the User Guide has dark colours (`prefers-color-scheme`,
-    from 4.1.2 on). Without them, its frame stays light in the dark scheme.
+    `folder` is a release's folder (7.5) for the User Guide, its library's
+    folder (7.5/libraries/BuiltIn) for a Libdoc page. `dark` tells whether the
+    document has dark colours. Without them, its frame stays light in the dark
+    scheme.
     """
     def attribute(match):
-        return match.group(1) + rewrite_url(match.group(2), source, folder) + match.group(3)
+        return match.group(1) + rewrite_url(match.group(2), source, folder, page) + match.group(3)
 
     def config(match):
         data = json.loads(match.group(2))
-        data["base"] = "."
-        data["search"] = rewrite_url(data["search"], source, folder)
+        # The release's folder, whose name Material takes as the current version.
+        data["base"] = posixpath.relpath("/", f"/{folder.split('/', 1)[1]}") if "/" in folder else "."
+        data["search"] = rewrite_url(data["search"], source, folder, page)
         # Instant navigation would reload the page in place on a change of the
         # fragment, replacing the frame without running the page's script.
         data["features"] = [f for f in data["features"] if not f.startswith("navigation.instant")]
@@ -75,14 +85,25 @@ def shell(html, source, folder, dark=True):
     html = _ATTRIBUTE.sub(attribute, html)
     html = _CONFIG.sub(config, html)
     if not dark:
-        html = html.replace('<iframe id="rf-user-guide"',
-                            '<iframe id="rf-user-guide" data-color-scheme="light"', 1)
+        html = html.replace('<iframe id="rf-frame"',
+                            '<iframe id="rf-frame" data-color-scheme="light"', 1)
     return _CANONICAL.sub("", html)
 
 
 def has_dark_colours(folder):
     guide = (folder / "RobotFrameworkUserGuide.html").read_text(encoding="UTF-8", errors="replace")
     return "prefers-color-scheme: dark" in guide
+
+
+def libdoc_has_dark_colours(path):
+    """Libdoc has a dark theme, set through `data-theme`, from 4.0 on."""
+    return "data-theme" in path.read_text(encoding="UTF-8", errors="replace")
+
+
+def libraries(folder):
+    """Names of the Libdoc pages in `<folder>/libraries/`."""
+    return sorted(path.stem for path in (folder / "libraries").glob("*.html")
+                  if _LIBRARY.fullmatch(path.stem))
 
 
 def legacy_folders(site):
@@ -96,6 +117,37 @@ def legacy_folders(site):
 
 def minor(version):
     return tuple(int(part) for part in version.split(".")[:2])
+
+
+def sitemap(url, pages):
+    """A sitemap of `pages`, relative to the release's folder at `url`.
+
+    Material's version menu opens the current page in the selected version if
+    that version's sitemap has it, else the version's home page.
+    """
+    urls = "".join(f"    <url><loc>{html_module.escape(url + page)}</loc></url>\n"
+                   for page in ["", *pages])
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{urls}</urlset>\n")
+
+
+def site_url(site, source):
+    """The site's URL: the parent of the first entry, the home page, of the
+    source version's sitemap (mike may list it under an alias)."""
+    text = (site / source / "sitemap.xml").read_text(encoding="UTF-8")
+    home = re.search(r"<loc>\s*([^<\s]+)", text).group(1)
+    return home.rstrip("/").rsplit("/", 1)[0] + "/"
+
+
+def dev_first(text):
+    """Put `dev` at the top of the version menu, which lists versions.json in order.
+
+    mike sorts the versions, which puts `dev` after `beta`.
+    """
+    versions = json.loads(text)
+    versions.sort(key=lambda info: info["version"] != "dev")
+    return json.dumps(versions, indent=2)
 
 
 def update_versions(versions, legacy):
@@ -128,13 +180,31 @@ def main(argv=None):
     source = versions.find(args.source or ("latest" if versions.find("latest") else "dev"),
                            strict=True)[0]
     template = (args.site / source / PAGE / "index.html").read_text(encoding="UTF-8")
+    # Manual versions deployed before the library pages have no such page.
+    library_file = args.site / source / LIBRARY_PAGE / "index.html"
+    library_template = library_file.read_text(encoding="UTF-8") if library_file.exists() else None
     legacy = legacy_folders(args.site)
+    url = site_url(args.site, source)
+    library_count = 0
     for folder in legacy:
         page = shell(template, source, folder, has_dark_colours(args.site / folder))
         (args.site / folder / "index.html").write_text(page, encoding="UTF-8")
+        names = libraries(args.site / folder) if library_template else []
+        (args.site / folder / "sitemap.xml").write_text(
+            sitemap(f"{url}{folder}/", [f"libraries/{name}/" for name in names]),
+            encoding="UTF-8")
+        for name in names:
+            libdoc = args.site / folder / "libraries" / f"{name}.html"
+            page = shell(library_template, source, f"{folder}/libraries/{name}",
+                         libdoc_has_dark_colours(libdoc), LIBRARY_PAGE)
+            target = args.site / folder / "libraries" / name / "index.html"
+            target.parent.mkdir(exist_ok=True)
+            target.write_text(page, encoding="UTF-8")
+            library_count += 1
     update_versions(versions, legacy)
-    versions_file.write_text(versions.dumps() + "\n", encoding="UTF-8")
-    print(f"{len(legacy)} old User Guides open with the header of Manual {source}.")
+    versions_file.write_text(dev_first(versions.dumps()) + "\n", encoding="UTF-8")
+    print(f"{len(legacy)} old User Guides and {library_count} Libdoc pages open "
+          f"with the header of Manual {source}.")
 
 
 if __name__ == "__main__":

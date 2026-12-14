@@ -31,6 +31,18 @@ The build also copies the installation page from `INSTALL.md`, generates
 standard library documentation with Libdoc, and generates the API reference
 and its navigation from `src/robot`.
 
+Each standard library gets three files from
+[`docs/libraries/generate.py`](docs/libraries/generate.py): the standalone
+Libdoc page `libraries/BuiltIn.html`, the spec file `libraries/BuiltIn.json`
+and the page `libraries/BuiltIn/`, which shows the Libdoc page in a frame below
+the Manual's header, beside the navigation
+([`overrides/frame_shell.html`](overrides/frame_shell.html)). The frame keeps
+its fragment in the URL (`libraries/BuiltIn/#Log`), follows the colour scheme
+and opens links to another library's Libdoc page on that library's page. The
+pages are listed under "Standard libraries" in `nav`; a library added to the
+script needs an entry there too. They are not printed and not in `llms.txt`
+(`print-site` `exclude`).
+
 The standard library docstrings are written for Libdoc, which renders a
 library as one document. Their links to keywords, to sections of the library
 introduction and to reference link definitions in the library docstring don't
@@ -84,7 +96,7 @@ Releases before the Manual have their User Guide in their folder on gh-pages
 version menu. It writes `7.5/index.html`, a copy of the page
 `legacy_user_guide/` of the `latest` version (else `dev`), with links and assets
 pointing to that version. The page
-([`overrides/user_guide_shell.html`](overrides/user_guide_shell.html)) shows the
+([`overrides/frame_shell.html`](overrides/frame_shell.html)) shows the
 User Guide in a frame below the header and keeps the frame's fragment in the
 URL (`7.5/#test-setup`). It shows no chapters of the Manual: no tabs and no
 drawer. It has no search and print button and no instant navigation. Its layout is inline, not in `extra.css`, which a browser may have
@@ -93,7 +105,12 @@ from 4.1.2 on through `prefers-color-scheme`, which follows the frame's
 `color-scheme`; Libdoc pages through their `data-theme`, which the page sets.
 Older User Guides have only light colours and no background colour; they stay
 light on the frame's `Canvas` background. The template page itself (`dev/legacy_user_guide/`) leads to
-the version's home page. The script also adds the releases to `versions.json`, where only
+the version's home page. The script likewise writes `7.5/libraries/BuiltIn/index.html`
+for each Libdoc page of a release, from the page `legacy_library/`: the Libdoc
+page in a frame, without the Manual's chapters, so the version menu can switch
+between a library's versions (`dev/libraries/BuiltIn/` and back). Libdoc
+pages before 4.0 have no dark theme and stay light. The template page
+(`dev/legacy_library/`) leads to the version's libraries. The script also adds the releases to `versions.json`, where only
 the newest release of each minor version is not `hidden`. To try it locally,
 deploy to a copy of gh-pages and run the script on a worktree of it:
 
@@ -201,7 +218,8 @@ the window has room for it beside the full 1000px article.
 [mkdocs-print-site-plugin](https://timvink.github.io/mkdocs-print-site-plugin/)
 renders all manual pages into one page at `print_page/`, except the Python API.
 The Libraries chapter is included; the Libdoc keyword references it links to
-are separate pages and are not printed. Readers print it or save it as a PDF
+are separate pages, and the library pages showing them are excluded: neither
+is printed. Readers print it or save it as a PDF
 from the browser; the printer icon in the header (`partials/header.html`)
 links to it. The plugin must stay the last one in `properdocs.yml`.
 

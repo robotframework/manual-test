@@ -56,10 +56,18 @@ class ShellTest(unittest.TestCase):
                                   "features": ["navigation.tabs"]})
 
 
-    def test_frame_of_user_guide_without_dark_colours_is_light(self):
-        page = '<iframe id="rf-user-guide" title="x"></iframe>'
+    def test_library_page(self):
+        page = self.PAGE.replace("legacy_user_guide", "legacy_library")
+        html = shells.shell(page, "dev", "7.5/libraries/BuiltIn", page="legacy_library")
+        self.assertIn('href="../../../dev/syntax/"', html)
+        config = json.loads(re.search(r'json">(.*?)</script>', html, re.S).group(1))
+        self.assertEqual(config["base"], "../..")
+        self.assertEqual(config["search"], "../../../dev/assets/search.js")
+
+    def test_frame_without_dark_colours_is_light(self):
+        page = '<iframe id="rf-frame" title="x"></iframe>'
         self.assertNotIn("data-color-scheme", shells.shell(page, "dev", "7.5"))
-        self.assertIn('<iframe id="rf-user-guide" data-color-scheme="light" title="x">',
+        self.assertIn('<iframe id="rf-frame" data-color-scheme="light" title="x">',
                       shells.shell(page, "dev", "4.1.1", dark=False))
 
 
@@ -87,6 +95,13 @@ class UpdateVersionsTest(unittest.TestCase):
         self.assertIsNone(versions["7.5.1"].properties)
 
 
+class DevFirstTest(unittest.TestCase):
+    def test_dev_moves_to_top(self):
+        text = json.dumps([{"version": "beta"}, {"version": "dev"}, {"version": "7.5"}])
+        self.assertEqual([v["version"] for v in json.loads(shells.dev_first(text))],
+                         ["dev", "beta", "7.5"])
+
+
 class LegacyFoldersTest(unittest.TestCase):
     def test_folders_with_user_guide_and_without_search_index(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -97,6 +112,33 @@ class LegacyFoldersTest(unittest.TestCase):
             (site / "dev/search").mkdir()
             (site / "dev/search/search_index.json").touch()
             self.assertEqual(shells.legacy_folders(site), ["7.5"])
+
+
+class LibrariesTest(unittest.TestCase):
+    def test_libdoc_pages_of_a_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self.assertEqual(shells.libraries(folder), [])
+            (folder / "libraries").mkdir()
+            for name in ["BuiltIn.html", "XML.html", "BuiltIn.json", "index-old.html"]:
+                (folder / "libraries" / name).touch()
+            self.assertEqual(shells.libraries(folder), ["BuiltIn", "XML"])
+
+
+class SitemapTest(unittest.TestCase):
+    def test_home_page_and_libraries(self):
+        xml = shells.sitemap("https://x/m/7.5/", ["libraries/BuiltIn/"])
+        self.assertEqual(re.findall(r"<loc>(.*?)</loc>", xml),
+                         ["https://x/m/7.5/", "https://x/m/7.5/libraries/BuiltIn/"])
+
+    def test_site_url_from_sitemap_of_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            (site / "beta").mkdir()
+            (site / "beta/sitemap.xml").write_text(
+                "<urlset><url>\n <loc>https://x/m/latest/</loc></url>"
+                "<url><loc>https://x/m/latest/syntax/</loc></url></urlset>")
+            self.assertEqual(shells.site_url(site, "beta"), "https://x/m/")
 
 
 if __name__ == "__main__":

@@ -11,20 +11,20 @@
    The title keeps data-md-component="header-topic" so instant navigation
    replaces it, and with it the chapter, on every page change.
    See doc/manual/README.md for the layout decision and theme upgrade checks. #}
-{#- The page of an old User Guide (user_guide_shell.html) shows a release
-    without the Manual's chapters: no tabs and no drawer, whose navigation
-    would lead into the Manual. Its search and print button would search and
-    print the Manual: they are left out too. #}
-{% set user_guide_shell = page and page.meta and page.meta.user_guide_shell %}
+{#- Pages of a release before the Manual (frame_shell.html, `chapters: false`)
+    show it without the Manual's chapters: no tabs and no drawer, whose
+    navigation would lead into the Manual. Their search and print button would
+    search and print the Manual: they are left out too. #}
+{% set no_chapters = page and page.meta and page.meta.chapters is sameas false %}
 {% set class = "md-header" %}
-{% if "navigation.tabs.sticky" in features and not user_guide_shell %}
+{% if "navigation.tabs.sticky" in features and not no_chapters %}
   {% set class = class ~ " md-header--shadow md-header--lifted" %}
 {% elif "navigation.tabs" not in features %}
   {% set class = class ~ " md-header--shadow" %}
 {% endif %}
 <header class="{{ class }}" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
-    {% if not user_guide_shell %}
+    {% if not no_chapters %}
       <label class="md-header__button md-icon" for="__drawer">
         {% set icon = config.theme.icon.menu or "material/menu" %}
         {% include ".icons/" ~ icon ~ ".svg" %}
@@ -51,7 +51,7 @@
     {% if config.extra.version and config.extra.version.provider == "mike" %}
       <div class="md-header__topic rf-header-version"></div>
     {% endif %}
-    {% if "print-site" in config.plugins and not user_guide_shell %}
+    {% if "print-site" in config.plugins and not no_chapters %}
       {#- `target` keeps Material's instant navigation out: the print page
           loads as a page of its own, so its loading hint sees `load`. #}
       <a href="{{ 'print_page/' | url }}" target="_self" class="md-header__button md-icon rf-header-print" title="Print or save as PDF" aria-label="Print or save as PDF">
@@ -71,7 +71,7 @@
     {% endif %}
     {% if "material/search" in config.plugins %}
       {% set search = config.plugins["material/search"] | attr("config") %}
-      {% if search.enabled and not user_guide_shell %}
+      {% if search.enabled and not no_chapters %}
         <label class="md-header__button md-icon" for="__search">
           {% set icon = config.theme.icon.search or "material/magnify" %}
           {% include ".icons/" ~ icon ~ ".svg" %}
@@ -85,7 +85,7 @@
       </div>
     {% endif %}
   </nav>
-  {% if "navigation.tabs.sticky" in features and not user_guide_shell %}
+  {% if "navigation.tabs.sticky" in features and not no_chapters %}
     {% if "navigation.tabs" in features %}
       {% include "partials/tabs.html" %}
     {% endif %}
