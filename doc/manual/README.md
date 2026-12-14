@@ -86,8 +86,8 @@ version menu. It writes `7.5/index.html`, a copy of the page
 pointing to that version. The page
 ([`overrides/user_guide_shell.html`](overrides/user_guide_shell.html)) shows the
 User Guide in a frame below the header and keeps the frame's fragment in the
-URL (`7.5/#test-setup`). It has no search and print button and no instant
-navigation. Its layout is inline, not in `extra.css`, which a browser may have
+URL (`7.5/#test-setup`). It shows no chapters of the Manual: no tabs and no
+drawer. It has no search and print button and no instant navigation. Its layout is inline, not in `extra.css`, which a browser may have
 cached from before. The frame follows the Manual's colour scheme: User Guides
 from 4.1.2 on through `prefers-color-scheme`, which follows the frame's
 `color-scheme`; Libdoc pages through their `data-theme`, which the page sets.

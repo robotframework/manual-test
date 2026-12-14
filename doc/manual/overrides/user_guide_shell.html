@@ -10,10 +10,11 @@
       follows its navigation, so links to a section can be shared.
     - Links out of the release's folder open in the window, not in the frame.
     - The User Guide follows the Manual's colour scheme where it has one.
-    - The header has no search and print button (`user_guide_shell` in the
-      page's front matter): they would search and print the Manual, not this
-      User Guide. Without the search box Material does not load a search index,
-      which the release's folder does not have.
+    - The header shows no chapters of the Manual, no drawer, no search and no
+      print button (`user_guide_shell` in the page's front matter): they would
+      lead into, search and print the Manual, not this User Guide. Without the
+      search box Material does not load a search index, which the release's
+      folder does not have.
 -#}
 {% extends "main.html" %}
 
@@ -35,6 +36,9 @@
     colours, as light. Old User Guides have no background colour either: the
     frame's `Canvas` background, white for a light frame, keeps the Manual's
     dark background from showing through them. #}
+{#- No navigation: the header has no drawer button (partials/header.html). #}
+{% block site_nav %}{% endblock %}
+
 {% block container %}
   <div class="md-content rf-user-guide-shell" data-md-component="content"
        style="position: fixed; inset: 0; z-index: 1">

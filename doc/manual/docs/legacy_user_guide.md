@@ -1,7 +1,7 @@
 ---
 title: User Guide
 template: user_guide_shell.html
-user_guide_shell: true    # No search and print button in the header.
+user_guide_shell: true    # No chapters, drawer, search and print button in the header.
 hide:
   - navigation
   - toc

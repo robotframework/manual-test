@@ -11,18 +11,25 @@
    The title keeps data-md-component="header-topic" so instant navigation
    replaces it, and with it the chapter, on every page change.
    See doc/manual/README.md for the layout decision and theme upgrade checks. #}
+{#- The page of an old User Guide (user_guide_shell.html) shows a release
+    without the Manual's chapters: no tabs and no drawer, whose navigation
+    would lead into the Manual. Its search and print button would search and
+    print the Manual: they are left out too. #}
+{% set user_guide_shell = page and page.meta and page.meta.user_guide_shell %}
 {% set class = "md-header" %}
-{% if "navigation.tabs.sticky" in features %}
+{% if "navigation.tabs.sticky" in features and not user_guide_shell %}
   {% set class = class ~ " md-header--shadow md-header--lifted" %}
 {% elif "navigation.tabs" not in features %}
   {% set class = class ~ " md-header--shadow" %}
 {% endif %}
 <header class="{{ class }}" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
-    <label class="md-header__button md-icon" for="__drawer">
-      {% set icon = config.theme.icon.menu or "material/menu" %}
-      {% include ".icons/" ~ icon ~ ".svg" %}
-    </label>
+    {% if not user_guide_shell %}
+      <label class="md-header__button md-icon" for="__drawer">
+        {% set icon = config.theme.icon.menu or "material/menu" %}
+        {% include ".icons/" ~ icon ~ ".svg" %}
+      </label>
+    {% endif %}
     <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
       {% include "partials/logo.html" %}
     </a>
@@ -44,9 +51,6 @@
     {% if config.extra.version and config.extra.version.provider == "mike" %}
       <div class="md-header__topic rf-header-version"></div>
     {% endif %}
-    {#- The old User Guide page (user_guide_shell.html) would print and search
-        the Manual, not the User Guide: no print button, no search. #}
-    {% set user_guide_shell = page and page.meta and page.meta.user_guide_shell %}
     {% if "print-site" in config.plugins and not user_guide_shell %}
       {#- `target` keeps Material's instant navigation out: the print page
           loads as a page of its own, so its loading hint sees `load`. #}
@@ -81,7 +85,7 @@
       </div>
     {% endif %}
   </nav>
-  {% if "navigation.tabs.sticky" in features %}
+  {% if "navigation.tabs.sticky" in features and not user_guide_shell %}
     {% if "navigation.tabs" in features %}
       {% include "partials/tabs.html" %}
     {% endif %}
