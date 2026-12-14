@@ -84,7 +84,9 @@ pointing to that version. The page
 ([`overrides/user_guide_shell.html`](overrides/user_guide_shell.html)) shows the
 User Guide in a frame below the header and keeps the frame's fragment in the
 URL (`7.5/#test-setup`). It has no search and print button and no instant
-navigation. The script also adds the releases to `versions.json`, where only
+navigation. Its layout is inline, not in `extra.css`, which a browser may have
+cached from before. The template page itself (`dev/legacy_user_guide/`) leads to
+the version's home page. The script also adds the releases to `versions.json`, where only
 the newest release of each minor version is not `hidden`. To try it locally,
 deploy to a copy of gh-pages and run the script on a worktree of it:
 
