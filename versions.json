@@ -1,15 +1,15 @@
 [
   {
+    "version": "dev",
+    "title": "dev",
+    "aliases": []
+  },
+  {
     "version": "beta",
     "title": "beta",
     "aliases": [
       "latest"
     ]
-  },
-  {
-    "version": "dev",
-    "title": "dev",
-    "aliases": []
   },
   {
     "version": "7.5.1",
