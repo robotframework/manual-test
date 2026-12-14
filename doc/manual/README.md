@@ -60,6 +60,19 @@ brand, except on phones in portrait (`overrides/main.html`,
 the first stable release. A `robots.txt` would not help: it would belong to the
 organisation site at the domain root.
 
+## Old User Guide links
+
+The User Guide was one page, `RobotFrameworkUserGuide.html`, and many links
+point to its anchors, also through the `latest/` alias. The
+[redirect hook](user_guide/redirect.py) writes a page of that name into every
+build. It sends each User Guide anchor to the same or a similarly written id on
+the Manual page of its chapter, to the top of that page if there is none, and
+links without a known anchor to the home page. `CHAPTERS` there maps User Guide
+sections to Manual pages, `ANCHORS` covers content with a new name. The anchors
+of the last User Guide (7.5.1) are in `user_guide/anchors.json`, extracted with
+`user_guide/extract_anchors.py`. A chapter page or `ANCHORS` target missing from
+the build fails `build`; check the mapping after moving or renaming pages.
+
 ## Stylesheets
 
 `properdocs.yml` loads the stylesheets in this order:
