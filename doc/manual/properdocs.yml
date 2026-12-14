@@ -229,7 +229,7 @@ extra:
   # `beta` is deployed by .github/workflows/beta-docs.yml. Remove the whole
   # `beta` entry for the first stable release.
   beta:
-    feedback: https://github.com/robotframework/manual-test/issues
+    feedback: https://github.com/pekkaklarck/manual/issues
     user_guide: https://robotframework.org/robotframework/
   # `scope` (where Material stores the palette choice and linked content tabs,
   # shared across versions) is the path of `site_url`, set by site_scope.py.
