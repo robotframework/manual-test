@@ -243,9 +243,11 @@ Creating distributions
 
    - The Robot Framework Manual at http://robotframework.org/robotframework/
      is deployed by the `release-docs.yml` workflow when a stable release tag
-     (for example ``v7.6``, not ``v7.6rc1``) is pushed. It publishes the
-     version as ``<major>.<minor>`` and moves the ``latest`` alias. Check that
-     the workflow passed.
+     (for example ``v7.6`` or ``v7.6.1``, not ``v7.6rc1``) is pushed. It
+     publishes the release under its version (``7.6.1``), hides earlier patch
+     releases of the same minor version from the version menu and moves the
+     ``latest`` alias if it is the newest release. Check that the workflow
+     passed.
 
 Post actions
 ------------

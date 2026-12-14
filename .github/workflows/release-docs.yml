@@ -39,10 +39,13 @@ jobs:
           path: .cache
 
       - name: Get version
-        # Turn tag names like 'v7.1' and 'v7.1.1' into two component version numbers like '7.1'.
-        run: echo "VERSION=$(echo $GITHUB_REF_NAME | cut -c 2- | cut -d . -f 1,2 )" >> $GITHUB_ENV
+        # Tag names like 'v7.6' and 'v7.6.1' become versions like '7.6' and '7.6.1',
+        # named like the old User Guide folders. MINOR is '7.6' for both.
+        run: |
+          echo "VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_ENV
+          echo "MINOR=$(echo ${GITHUB_REF_NAME#v} | cut -d . -f 1,2)" >> $GITHUB_ENV
 
-      # gh-pages also holds the old User Guide of each release (7.5/, 7.4.2/,
+      # gh-pages also holds the old User Guide of each release (7.5/, 7.5.1/,
       # ...), which mike would delete when deploying a version of the same name.
       # A mike build has a search index; an old User Guide folder does not.
       - name: Refuse to overwrite an old User Guide
@@ -53,16 +56,42 @@ jobs:
             exit 1
           fi
 
+      # `latest` moves only to a newer release, not to a fix of an older line
+      # such as 7.5.3 after 7.6. Versions not made of numbers, like `dev`, and
+      # the old User Guide folders do not count.
+      - name: Is it the latest release
+        run: |
+          newest=$( { mike list --config-file doc/manual/properdocs.yml --json | jq -r '.[].version'; echo "${{ env.VERSION }}"; } |
+                    grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -n 1)
+          echo "LATEST=$([ "$newest" = "${{ env.VERSION }}" ] && echo true || echo false)" >> $GITHUB_ENV
+
       - name: Deploy
         run: |
           git config user.name Documentation Bot
           git config user.email doc-bot@robotframework.org
-          mike deploy --config-file doc/manual/properdocs.yml --push --update-aliases ${{ env.VERSION }} latest
+          if [ "${{ env.LATEST }}" = true ]; then
+            mike deploy --config-file doc/manual/properdocs.yml --push --update-aliases ${{ env.VERSION }} latest
+          else
+            mike deploy --config-file doc/manual/properdocs.yml --push ${{ env.VERSION }}
+          fi
+
+      # The version menu lists the latest patch release of each minor version.
+      # Earlier ones stay published, also under their URLs, but are hidden.
+      - name: Hide earlier patch releases from the version menu
+        run: |
+          for version in $(mike list --config-file doc/manual/properdocs.yml --json | jq -r '.[].version'); do
+            if [ "$version" != "${{ env.VERSION }}" ] &&
+               { [ "$version" = "${{ env.MINOR }}" ] || [[ "$version" == "${{ env.MINOR }}".* ]]; }; then
+              mike props --config-file doc/manual/properdocs.yml "$version" --set hidden=true
+            fi
+          done
+          git push origin gh-pages
 
       # llms.txt is looked up at the site root. Publish the latest release there;
       # its links point to the pages of that version. A separate push, so that
       # a failure here leaves the deployed release in place.
       - name: Copy llms.txt to the site root
+        if: env.LATEST == 'true'
         run: |
           git worktree add ../gh-pages gh-pages
           cp ../gh-pages/${{ env.VERSION }}/llms.txt ../gh-pages/${{ env.VERSION }}/llms-full.txt ../gh-pages/
