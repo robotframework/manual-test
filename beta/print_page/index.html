@@ -28719,13 +28719,13 @@ it.</p>
 a line <code>Language: &lt;value&gt;</code> (case-insensitive) before any of the section
 headers. The value after the colon is interpreted the same way as with
 the <code class="option">--language</code> option:</p>
-<div class="language-text highlight" id="syntax-data-__highlight_16"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#syntax-data-example-15-1">1</a></span>
+<div class="language-robotframework highlight" id="syntax-data-__highlight_16"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#syntax-data-example-15-1">1</a></span>
 <span class="normal"><a href="#syntax-data-example-15-2">2</a></span>
 <span class="normal"><a href="#syntax-data-example-15-3">3</a></span>
-<span class="normal"><a href="#syntax-data-example-15-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="syntax-data-line-15-1"><a id="syntax-data-example-15-1" name="example-15-1"></a>Language: Finnish
+<span class="normal"><a href="#syntax-data-example-15-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="syntax-data-line-15-1"><a id="syntax-data-example-15-1" name="example-15-1"></a><span class="cp">Language: Finnish</span>
 </span><span id="syntax-data-line-15-2"><a id="syntax-data-example-15-2" name="example-15-2"></a>
-</span><span id="syntax-data-line-15-3"><a id="syntax-data-example-15-3" name="example-15-3"></a>*** Asetukset ***
-</span><span id="syntax-data-line-15-4"><a id="syntax-data-example-15-4" name="example-15-4"></a>Dokumentaatio        Example using Finnish.
+</span><span id="syntax-data-line-15-3"><a id="syntax-data-example-15-3" name="example-15-3"></a><span class="gh">*** Asetukset ***</span>
+</span><span id="syntax-data-line-15-4"><a id="syntax-data-example-15-4" name="example-15-4"></a><span class="kn">Dokumentaatio</span><span class="w">        </span><span class="sd">Example using Finnish.</span>
 </span></code></pre></div></td></tr></table></div>
 <p>If there is a need to enable multiple languages, the <code>Language:</code> line
 can be repeated. These configuration lines cannot be in comments so something like
@@ -31083,7 +31083,7 @@ option after the last value:</p>
 </span><span id="syntax-variables-line-18-4"><a id="syntax-variables-example-18-4" name="example-18-4"></a><span class="p">${</span><span class="nv">MULTILINE</span><span class="p">}</span><span class="w">    </span><span class="s">First line.</span>
 </span><span id="syntax-variables-line-18-5"><a id="syntax-variables-example-18-5" name="example-18-5"></a><span class="p">...</span><span class="w">             </span><span class="s">Second line.</span>
 </span><span id="syntax-variables-line-18-6"><a id="syntax-variables-example-18-6" name="example-18-6"></a><span class="p">...</span><span class="w">             </span><span class="s">Third line.</span>
-</span><span id="syntax-variables-line-18-7"><a id="syntax-variables-example-18-7" name="example-18-7"></a><span class="p">...</span><span class="w">             </span><span class="na">separator</span><span class="o">=</span><span class="s">\n</span>
+</span><span id="syntax-variables-line-18-7"><a id="syntax-variables-example-18-7" name="example-18-7"></a><span class="p">...</span><span class="w">             </span><span class="na">separator</span><span class="o">=</span><span class="se">\n</span>
 </span></code></pre></div></td></tr></table></div>
 <p>The <code>separator</code> option is new in Robot Framework 7.0, but also older versions
 support configuring the separator. With them the first value can contain a
@@ -31438,7 +31438,7 @@ the <a href="#syntax-variables-variable-section">Variable section</a>.</p>
 </span><span id="syntax-variables-line-32-9"><a id="syntax-variables-example-32-9" name="example-32-9"></a><span class="w">     </span><span class="k">VAR</span><span class="w">    </span><span class="p">${</span><span class="nv">multiline</span><span class="p">}</span><span class="w">    </span><span class="s">This is another longer value.</span>
 </span><span id="syntax-variables-line-32-10"><a id="syntax-variables-example-32-10" name="example-32-10"></a><span class="w">     </span><span class="p">...</span><span class="w">                    </span><span class="s">This time there is a custom separator.</span>
 </span><span id="syntax-variables-line-32-11"><a id="syntax-variables-example-32-11" name="example-32-11"></a><span class="w">     </span><span class="p">...</span><span class="w">                    </span><span class="s">As the result this becomes a multiline string.</span>
-</span><span id="syntax-variables-line-32-12"><a id="syntax-variables-example-32-12" name="example-32-12"></a><span class="w">     </span><span class="p">...</span><span class="w">                    </span><span class="na">separator</span><span class="o">=</span><span class="s">\n</span>
+</span><span id="syntax-variables-line-32-12"><a id="syntax-variables-example-32-12" name="example-32-12"></a><span class="w">     </span><span class="p">...</span><span class="w">                    </span><span class="na">separator</span><span class="o">=</span><span class="se">\n</span>
 </span></code></pre></div></td></tr></table></div>
 <h4 aria-level="5" id="syntax-variables-creating-lists-and-dictionaries">Creating lists and dictionaries<a class="headerlink" href="#syntax-variables-creating-lists-and-dictionaries" title="Permanent link">&para;</a></h4>
 <p>List and dictionary variables are created similarly as scalar variables,
