@@ -121,17 +121,17 @@
 
   
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Test data syntax - Robot Framework Manual dev" />
+<meta property="og:title" content="Test data syntax - Robot Framework Manual" />
 <meta property="og:description" content="The overall syntax of Robot Framework data: files and directories, sections, supported file formats, parsing rules, localization, and style." />
 <meta property="og:image" content="https://robotframework.org/manual-test/dev/assets/images/social/syntax/data.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://robotframework.org/manual-test/dev/syntax/data/" />
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:title" content="Test data syntax - Robot Framework Manual dev" />
-<meta property="twitter:description" content="The overall syntax of Robot Framework data: files and directories, sections, supported file formats, parsing rules, localization, and style." />
-<meta property="twitter:image" content="https://robotframework.org/manual-test/dev/assets/images/social/syntax/data.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Test data syntax - Robot Framework Manual" />
+<meta name="twitter:description" content="The overall syntax of Robot Framework data: files and directories, sections, supported file formats, parsing rules, localization, and style." />
+<meta name="twitter:image" content="https://robotframework.org/manual-test/dev/assets/images/social/syntax/data.png" />
 </head>
   
   
@@ -12456,13 +12456,13 @@ it.</p>
 a line <code>Language: &lt;value&gt;</code> (case-insensitive) before any of the section
 headers. The value after the colon is interpreted the same way as with
 the <code class="option">--language</code> option:</p>
-<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1">1</a></span>
+<div class="language-robotframework highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#example-15-1">1</a></span>
 <span class="normal"><a href="#example-15-2">2</a></span>
 <span class="normal"><a href="#example-15-3">3</a></span>
-<span class="normal"><a href="#example-15-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-15-1"><a id="example-15-1" name="example-15-1"></a>Language: Finnish
+<span class="normal"><a href="#example-15-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="line-15-1"><a id="example-15-1" name="example-15-1"></a><span class="cp">Language: Finnish</span>
 </span><span id="line-15-2"><a id="example-15-2" name="example-15-2"></a>
-</span><span id="line-15-3"><a id="example-15-3" name="example-15-3"></a>*** Asetukset ***
-</span><span id="line-15-4"><a id="example-15-4" name="example-15-4"></a>Dokumentaatio        Example using Finnish.
+</span><span id="line-15-3"><a id="example-15-3" name="example-15-3"></a><span class="gh">*** Asetukset ***</span>
+</span><span id="line-15-4"><a id="example-15-4" name="example-15-4"></a><span class="kn">Dokumentaatio</span><span class="w">        </span><span class="sd">Example using Finnish.</span>
 </span></code></pre></div></td></tr></table></div>
 <p>If there is a need to enable multiple languages, the <code>Language:</code> line
 can be repeated. These configuration lines cannot be in comments so something like
